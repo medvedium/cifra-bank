@@ -129,7 +129,8 @@ export interface PrivateServiceItem {
         } | null
         media: {
             src: string
-            title?: string
+            poster: string
+            title?: string | null
         } | null
     }
 }

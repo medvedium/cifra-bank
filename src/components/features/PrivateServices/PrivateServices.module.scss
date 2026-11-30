@@ -13,6 +13,16 @@
 	margin-top: fluid(24px, 48px);
 }
 
+.stage {
+	--services-peek: 108px;
+	--services-track-gap: 24px;
+	--services-fade: 83px;
+
+	&[data-expanded] {
+		height: 644px;
+	}
+}
+
 .grid {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
@@ -22,127 +32,100 @@
 	list-style: none;
 }
 
-.servicesCard {
-	position: relative;
-	padding: 24px;
-	border-radius: var(--border-radius);
-	min-height: 310px;
-	height: 100%;
-	background-color: var(--background-secondary);
+.track {
 	display: flex;
-	flex-direction: column;
-	gap: 88px;
-	border: 0;
-	text-align: left;
-	overflow: hidden;
-	transition: transform 0.3s ease;
-
-	.coverImage, .shade {
-		position: absolute;
-		inset: 0;
-		opacity: 0;
-		transition: opacity 0.3s ease;
-		pointer-events: none;
-	}
-
-	.coverImage {
-		object-fit: cover;
-		width: 100%;
-		height: 100%;
-		z-index: -1;
-		transition: opacity 0.3s ease;
-	}
-
-	.shade {
-		background: linear-gradient(to top, #000, transparent);
-		z-index: -1;
-	}
-
-	.maximizeIcon {
-		opacity: 0;
-		transition: opacity .3s ease;
-		flex-shrink: 0;
-	}
-
-	.cardTitle {
-		font-size: 24px;
-		font-weight: 500;
-		margin-bottom: 8px;
-
-		display: flex;
-		justify-content: space-between;
-		align-items: flex-start;
-
-		.isMobile & {
-			margin-bottom: 4px;
-			font-size: 20px;
-		}
-	}
-
-	.cardSubtitle {
-		font-size: 18px;
-		color: var(--text-secondary);
-
-		.isMobile & {
-			font-size: 16px;
-		}
-	}
-
-
-	.cardIcon {
-		width: 50px;
-		height: 50px;
-		flex-shrink: 0;
-		z-index: 1;
-
-		.isMobile & {
-			width: 40px;
-			height: 40px;
-		}
-	}
-
-
-	&.isMobile {
-		padding: 16px;
-		color: #ffffff;
-		min-height: auto;
-		gap: 32px;
-		flex: 1;
-
-		.coverImage,
-		.shade,
-		.maximizeIcon {
-			opacity: 1;
-			z-index: 0;
-		}
-
-		.cardTitle,
-		.cardSubtitle {
-			color: #ffffff;
-			position: relative;
-			z-index: 1;
-		}
-	}
-
+	gap: var(--services-track-gap);
+	height: 100%;
+	width: 100%;
 }
 
-@media (hover: hover) and (pointer: fine) {
-	.servicesCard:not(.isMobile):hover {
-		color: #ffffff;
-		background: linear-gradient(1deg, #000 0.45%, rgba(102, 102, 102, 0.40) 98.9%);
-		box-shadow: 0 14px 14px 0 rgba(58, 58, 59, 0.13), 0 4px 8px 0 rgba(58, 58, 59, 0.15);
-		cursor: pointer;
-		transform: translateY(-4px);
+.expanded {
+	// cover : panel = 460 : 600 как в макете — сужаются вместе
+	display: grid;
+	grid-template-columns: minmax(0, 460fr) minmax(0, 600fr);
+	gap: 8px;
+	flex: 1;
+	min-width: 0;
+	height: 100%;
+}
 
-		.coverImage,
-		.shade,
-		.maximizeIcon {
-			opacity: 1;
-		}
+.panel {
+	min-width: 0;
+	height: 100%;
+	padding: 24px;
+	border-radius: var(--border-radius);
+	background-color: var(--background-secondary);
+	overflow: auto;
+}
 
-		.cardSubtitle {
-			color: #ffffff;
-		}
+// Окно 108px: видны только соседние карточки, не cover/panel
+.peek {
+	position: relative;
+	flex-shrink: 0;
+	width: var(--services-peek);
+	height: 100%;
+	overflow: hidden;
+
+	&::after {
+		content: '';
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: var(--services-fade);
+		pointer-events: none;
+		z-index: 2;
+	}
+
+	.stage[data-stack='right'] &::after {
+		right: 0;
+		background: linear-gradient(
+			to left,
+			color-mix(in srgb, var(--background-main) 78%, transparent) 21.635%,
+			transparent
+		);
+	}
+
+	.stage[data-stack='left'] &::after {
+		left: 0;
+		background: linear-gradient(
+			to right,
+			color-mix(in srgb, var(--background-main) 78%, transparent) 21.635%,
+			transparent
+		);
+	}
+}
+
+.rest {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	display: grid;
+	grid-template-columns: repeat(4, 282px);
+	grid-template-rows: repeat(2, 1fr);
+	gap: 24px;
+	width: max-content;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	.stage[data-stack='right'] & {
+		left: 0;
+	}
+
+	// Слева показываем правый край сетки (карточки у expanded)
+	.stage[data-stack='left'] & {
+		right: 0;
+		direction: rtl;
+	}
+}
+
+.restItem {
+	min-height: 0;
+	direction: ltr;
+
+	> * {
+		height: 100%;
+		min-height: 0;
 	}
 }
 

@@ -1,18 +1,20 @@
 'use client'
 
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { Swiper as SwiperType } from 'swiper'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Grid } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/grid'
 import styles from './PrivateServices.module.scss'
-import type { PrivateService, PrivateServiceItem } from '@/lib/content/types'
-import { ServiceIcon } from '@/components/features/PrivateServices/Icons'
-import Image from 'next/image'
-import { MaximizeIcon, PrivateLeftArrowIcon, PrivateRightArrowIcon } from '@/components/ui/Icons'
+import type { PrivateService } from '@/lib/content/types'
+import { PrivateLeftArrowIcon, PrivateRightArrowIcon } from '@/components/ui/Icons'
+import ServiceCard from '@/components/features/PrivateServices/ServiceCard/ServiceCard'
+import ServiceCover from '@/components/features/PrivateServices/ServiceCover/ServiceCover'
+import ServiceCardPanel from '@/components/features/PrivateServices/ServiceCardPanel/ServiceCardPanel'
 
 const MOBILE_QUERY = '(max-width: 990.98px)'
+const PROGRESS_MIN = 0.2
 
 function subscribeMobile(onChange: () => void) {
     const mql = window.matchMedia(MOBILE_QUERY)
@@ -32,43 +34,10 @@ interface PrivateServicesProps {
     data: PrivateService
 }
 
-function ServiceCard({ item, variant }: { item: PrivateServiceItem; variant?: 'mobile' }) {
-    return (
-        <button
-            className={`${styles.servicesCard} ${variant === 'mobile' ? styles.isMobile : ''}`}
-            type="button"
-        >
-            <Image
-                src={item.cover.mobile.src}
-                alt=""
-                width={item.cover.mobile.width}
-                height={item.cover.mobile.height}
-                className={styles.coverImage}
-            />
-            <div
-                className={styles.shade}
-                aria-hidden
-            />
-            <ServiceIcon
-                name={item.icon}
-                className={styles.cardIcon}
-            />
-            <div className={styles.cardContent}>
-                <p className={styles.cardTitle}>
-                    {item.title}
-                    <MaximizeIcon className={styles.maximizeIcon} />
-                </p>
-                <p className={styles.cardSubtitle}>{item.description}</p>
-            </div>
-        </button>
-    )
-}
-
 export default function PrivateServices({ data }: PrivateServicesProps) {
     const isMobile = useIsMobile()
     const swiperRef = useRef<SwiperType | null>(null)
 
-    const PROGRESS_MIN = 0.2
     function mapProgress(raw: number) {
         return PROGRESS_MIN + raw * (1 - PROGRESS_MIN)
     }
@@ -77,12 +46,54 @@ export default function PrivateServices({ data }: PrivateServicesProps) {
     const [isPrevDisabled, setIsPrevDisabled] = useState(true)
     const [isNextDisabled, setIsNextDisabled] = useState(false)
 
+    const [activeSlug, setActiveSlug] = useState<string | null>(null)
+    const active = data.items.find((i) => i.slug === activeSlug) ?? null
+    const activeIndex = data.items.findIndex((i) => i.slug === activeSlug)
+    const stackSide = activeIndex >= 0 && activeIndex % 4 === 3 ? 'left' : 'right'
+    const restItems = active ? data.items.filter((i) => i.slug !== activeSlug) : []
+
     function syncNavigation(swiper: SwiperType) {
         if (swiper) {
             setIsPrevDisabled(swiper.isBeginning)
             setIsNextDisabled(swiper.isEnd)
         }
     }
+
+    function handleSelect(slug: string) {
+        setActiveSlug((prev) => (prev === slug ? null : slug))
+    }
+
+    useEffect(() => {
+        if (activeSlug === null) return
+
+        function onKeyDown(e: KeyboardEvent) {
+            if (e.key === 'Escape') {
+                setActiveSlug(null)
+            }
+        }
+        document.addEventListener('keydown', onKeyDown)
+        return () => {
+            document.removeEventListener('keydown', onKeyDown)
+        }
+    }, [activeSlug])
+
+    const restList = (
+        <div className={styles.peek}>
+            <ul className={styles.rest}>
+                {restItems.map((item) => (
+                    <li
+                        key={item.slug}
+                        className={styles.restItem}
+                    >
+                        <ServiceCard
+                            item={item}
+                            onSelect={handleSelect}
+                        />
+                    </li>
+                ))}
+            </ul>
+        </div>
+    )
 
     return (
         <div className="container">
@@ -110,7 +121,6 @@ export default function PrivateServices({ data }: PrivateServicesProps) {
                             onSlideChange={(swiper) => {
                                 syncNavigation(swiper)
                             }}
-
                             breakpoints={{
                                 460: {
                                     slidesPerView: 2,
@@ -133,6 +143,8 @@ export default function PrivateServices({ data }: PrivateServicesProps) {
                                     <ServiceCard
                                         item={item}
                                         variant="mobile"
+                                        isActive={item.slug === activeSlug}
+                                        onSelect={handleSelect}
                                     />
                                 </SwiperSlide>
                             ))}
@@ -163,15 +175,47 @@ export default function PrivateServices({ data }: PrivateServicesProps) {
                                 <PrivateRightArrowIcon />
                             </button>
                         </div>
+                        {active && (
+                            <ServiceCardPanel
+                                item={active}
+                                onClose={() => setActiveSlug(null)}
+                            />
+                        )}
                     </>
                 ) : (
-                    <ul className={styles.grid}>
-                        {data.items.map((item) => (
-                            <li key={item.slug}>
-                                <ServiceCard item={item} />
-                            </li>
-                        ))}
-                    </ul>
+                    <div
+                        className={styles.stage}
+                        data-expanded={active ? 'true' : undefined}
+                        data-stack={active ? stackSide : undefined}
+                    >
+                        {active ? (
+                            <div className={styles.track}>
+                                {stackSide === 'left' && restList}
+                                <div className={styles.expanded}>
+                                    <ServiceCover item={active} />
+                                    <div className={styles.panel}>
+                                        <ServiceCardPanel
+                                            item={active}
+                                            onClose={() => setActiveSlug(null)}
+                                        />
+                                    </div>
+                                </div>
+                                {stackSide === 'right' && restList}
+                            </div>
+                        ) : (
+                            <ul className={styles.grid}>
+                                {data.items.map((item) => (
+                                    <li key={item.slug}>
+                                        <ServiceCard
+                                            item={item}
+                                            onSelect={handleSelect}
+                                            isActive={false}
+                                        />
+                                    </li>
+                                ))}
+                            </ul>
+                        )}
+                    </div>
                 )}
             </div>
         </div>

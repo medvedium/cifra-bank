@@ -238,10 +238,14 @@ html:has([data-palette='private']) {
     --color-background: var(--background-main);
     --color-foreground: var(--text-main);
     --background-progress: #dad6d1;
-	--background-progress-fill: #717174;
+    --background-progress-fill: #717174;
 
-	--icon-active: #717174;
-	--icon-inactive: #dad6d1;
+    --icon-active: #717174;
+    --icon-inactive: #dad6d1;
+
+    --informer-border: #dad6d1;
+
+    --contacts-link: #1c1c1d;
 
     // Stroke/Accent из макета Private Banking
     --accent: #2d7d2f;

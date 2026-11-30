@@ -1,0 +1,68 @@
+.media {
+	position: relative;
+	display: block;
+	flex: 1 1 auto;
+	min-height: 180px;
+	margin-top: auto;
+	padding: 0;
+	border: 0;
+	border-radius: var(--border-radius);
+	overflow: hidden;
+	cursor: pointer;
+	text-align: left;
+	color: #fff;
+
+	@media (hover: hover) {
+		&:hover .play {
+			transform: translate(-50%, -50%) scale(1.1);
+
+		}
+	}
+}
+
+.poster {
+	object-fit: cover;
+}
+
+.shade {
+	position: absolute;
+	inset: 0;
+	background: rgba(28, 28, 28, 0.4);
+	pointer-events: none;
+}
+
+.play {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background-color: #fff;
+	color: var(--text-main);
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+	transition: transform 0.2s ease-in-out;
+
+}
+
+.playIcon {
+	width: 24px;
+	height: 24px;
+	margin-left: 2px;
+}
+
+.title {
+	position: absolute;
+	left: 32px;
+	bottom: 32px;
+	z-index: 1;
+	font-family: var(--font-heading), sans-serif;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 28px;
+	pointer-events: none;
+}

@@ -79,6 +79,7 @@
                     "contacts": null,
                     "media": {
                         "src": "/assets/images/private/img-private-sport-i-krasota-mobile.png",
+                        "poster": "/assets/images/private/img-private-sport-i-krasota.png",
                         "title": "Как использовать Fitmost"
                     }
                 }
@@ -88,7 +89,7 @@
                 "title": "Страхование",
                 "description": "Защита от непредвиденных расходов дома и в поездках",
                 "icon": "shield",
-                "logo": "/assets/images/private/img-private-strahovanie-logo.svg",
+                "logo": null,
                 "cover": {
                     "desktop": {
                         "src": "/assets/images/private/img-private-strahovanie.png",
@@ -133,7 +134,7 @@
                 "title": "Персональный менеджер",
                 "description": "Персональная поддержка в решении финансовых вопросов",
                 "icon": "person",
-                "logo": "/assets/images/private/img-private-personalny-manager-logo.svg",
+                "logo": null,
                 "cover": {
                     "desktop": {
                         "src": "/assets/images/private/img-private-personalny-manager.png",
@@ -259,7 +260,8 @@
                     "informer": null,
                     "contacts": null,
                     "media": {
-                        "src": "/assets/images/private/img-private-sport-i-krasota-mobile.png"
+                        "src": "/assets/images/private/img-private-sport-i-krasota-mobile.png",
+                        "poster": "/assets/images/private/img-private-sport-i-krasota.png"
                     }
                 }
             },
@@ -268,7 +270,7 @@
                 "title": "Консьерж-сервис",
                 "description": "Помощь в решении личных и деловых вопросов",
                 "icon": "bell",
-                "logo": "/assets/images/private/img-private-konserzh-servis-logo.svg",
+                "logo": null,
                 "cover": {
                     "desktop": {
                         "src": "/assets/images/private/img-private-konserzh-servis.png",
@@ -321,7 +323,7 @@
                 "title": "Курс валют",
                 "description": "Индивидуальные условия обмена иностранных валют",
                 "icon": "exchange",
-                "logo": "/assets/images/private/img-private-kurs-valut-logo.svg",
+                "logo": null,
                 "cover": {
                     "desktop": {
                         "src": "/assets/images/private/img-private-kurs-valut.png",
@@ -356,7 +358,7 @@
                 "title": "·ON·PASS",
                 "description": "Доступ в бизнес-залы аэропортов России и за рубежом",
                 "icon": "armchair",
-                "logo": "/assets/images/private/img-private-on-pass-logo.svg",
+                "logo": null,
                 "cover": {
                     "desktop": {
                         "src": "/assets/images/private/img-private-on-pass.png",
@@ -394,7 +396,8 @@
                     "informer": null,
                     "contacts": null,
                     "media": {
-                        "src": "/assets/images/private/img-private-sport-i-krasota-mobile.png"
+                        "src": "/assets/images/private/img-private-sport-i-krasota-mobile.png",
+                        "poster": "/assets/images/private/img-private-sport-i-krasota.png"
                     }
                 }
             }
