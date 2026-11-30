@@ -26,11 +26,380 @@
         }
     },
     "anchors": [
-        { "id": "vozmozhnosti", "label": "Возможности" },
-        { "id": "vklady", "label": "Вклады" },
-        { "id": "nakopitelny-schet", "label": "Накопительный счёт" },
-        { "id": "partnery", "label": "Партнеры Lifestyle" }
+        { "id": "possibilities", "label": "Возможности" },
+        { "id": "deposits", "label": "Вклады" },
+        { "id": "cumulative", "label": "Накопительный счёт" },
+        { "id": "partners", "label": "Партнеры Lifestyle" }
     ],
+    "services": {
+        "id": "possibilities",
+        "title": "Для тех, кто хочет большего",
+        "subtitle": "Сервисы и специальные условия для клиентов Private",
+        "items": [
+            {
+                "slug": "sport-i-krasota",
+                "title": "Спорт и красота",
+                "description": "Абонемент в фитнес-клубы и wellness-пространства",
+                "icon": "lotus",
+                "logo": "/assets/images/private/img-private-sport-i-krasota-logo.svg",
+                "cover": {
+                    "desktop": {
+                        "src": "/assets/images/private/img-private-sport-i-krasota.png",
+                        "width": 1920,
+                        "height": 906
+                    },
+                    "mobile": {
+                        "src": "/assets/images/private/img-private-sport-i-krasota-mobile.png",
+                        "width": 750,
+                        "height": 375
+                    }
+                },
+                "details": {
+                    "title": "Чем можно заняться \n с абонементом «Фитмост»",
+                    "body": {
+                        "kind": "bullets",
+                        "columns": 2,
+                        "items": [
+                            "Пилатес",
+                            "Spa",
+                            "Сайклинг",
+                            "Маникюр и педикюр",
+                            "Эпиляция",
+                            "Фитнес-клубы",
+                            "Йога",
+                            "Массаж",
+                            "Бассейны",
+                            "Яхтинг",
+                            "Косметология",
+                            "Здоровая спина",
+                            "Тренажёрные залы"
+                        ]
+                    },
+                    "informer": null,
+                    "contacts": null,
+                    "media": {
+                        "src": "/assets/images/private/img-private-sport-i-krasota-mobile.png",
+                        "title": "Как использовать Fitmost"
+                    }
+                }
+            },
+            {
+                "slug": "strahovanie",
+                "title": "Страхование",
+                "description": "Защита от непредвиденных расходов дома и в поездках",
+                "icon": "shield",
+                "logo": "/assets/images/private/img-private-strahovanie-logo.svg",
+                "cover": {
+                    "desktop": {
+                        "src": "/assets/images/private/img-private-strahovanie.png",
+                        "width": 1920,
+                        "height": 906
+                    },
+                    "mobile": {
+                        "src": "/assets/images/private/img-private-strahovanie-mobile.png",
+                        "width": 750,
+                        "height": 375
+                    }
+                },
+                "details": {
+                    "title": "Откройте для себя преимущества страхования для путешествующих",
+                    "body": {
+                        "kind": "features",
+                        "items": [
+                            {
+                                "icon": "medicine",
+                                "title": "Медицинские расходы",
+                                "text": "Оперативно организуем медицинскую помощь и возместим расходы на покупку лекарств в путешествии"
+                            },
+                            {
+                                "icon": "plane",
+                                "title": "Задержка вылета",
+                                "text": "Получите компенсацию в случае задержки авиарейса по техническим причинам или погодным условиям"
+                            },
+                            {
+                                "icon": "case",
+                                "title": "Личные вещи",
+                                "text": "Компенсируем стоимость личных вещей в случае кражи, грабежа, разбоя или повреждения по неосторожности"
+                            }
+                        ]
+                    },
+                    "informer": null,
+                    "contacts": null,
+                    "media": null
+                }
+            },
+            {
+                "slug": "personalny-manager",
+                "title": "Персональный менеджер",
+                "description": "Персональная поддержка в решении финансовых вопросов",
+                "icon": "person",
+                "logo": "/assets/images/private/img-private-personalny-manager-logo.svg",
+                "cover": {
+                    "desktop": {
+                        "src": "/assets/images/private/img-private-personalny-manager.png",
+                        "width": 1920,
+                        "height": 906
+                    },
+                    "mobile": {
+                        "src": "/assets/images/private/img-private-personalny-manager-mobile.png",
+                        "width": 750,
+                        "height": 375
+                    }
+                },
+                "details": {
+                    "title": "Персональный менеджер для ваших финансовых задач",
+                    "body": {
+                        "kind": "bullets",
+                        "columns": 1,
+                        "items": [
+                            "Проконсультирует о тонкостях доступных привилегий",
+                            "Поможет быстро оформить премиальные продукты",
+                            "Расскажет о спецпредложениях банка и партнёров",
+                            "Окажет сопровождение клиентов - юридических лиц"
+                        ]
+                    },
+                    "informer": null,
+                    "contacts": null,
+                    "media": null
+                }
+            },
+            {
+                "slug": "uridicheskie-uslugi",
+                "title": "Юридические услуги",
+                "description": "Финансовые, юридические и налоговые решения",
+                "icon": "judge",
+                "logo": "/assets/images/private/img-private-uridicheskie-uslugi-logo.svg",
+                "cover": {
+                    "desktop": {
+                        "src": "/assets/images/private/img-private-uridicheskie-uslugi.png",
+                        "width": 1920,
+                        "height": 906
+                    },
+                    "mobile": {
+                        "src": "/assets/images/private/img-private-uridicheskie-uslugi-mobile.png",
+                        "width": 750,
+                        "height": 375
+                    }
+                },
+                "details": {
+                    "title": "Создаем условия для вашего образа жизни",
+                    "body": {
+                        "kind": "features",
+                        "items": [
+                            {
+                                "icon": "judge",
+                                "title": "Решение любых налоговых и юридических вопросов",
+                                "text": "Предоставляем консультации по российскому и международному налогообложению"
+                            },
+                            {
+                                "icon": "document",
+                                "title": "Налоговая и валютная отчетность",
+                                "text": "Снизим риски неправильного и несвоевременного исполнения обязательств"
+                            },
+                            {
+                                "icon": "gear",
+                                "title": "Управление финансами",
+                                "text": "Создаем международную инфраструктуру для управления вашим капиталом"
+                            },
+                            {
+                                "icon": "handshake",
+                                "title": "Планирование преемственности",
+                                "text": "Доступ к широкому спектру инструментов. Анализ рисков для вашего бизнеса и будущего наследников"
+                            }
+                        ]
+                    },
+                    "informer": "С Цифра Private Banking вы можете мыслить о будущем спокойно, живя в настоящем, благодаря поддержке Wellborn Legacy",
+                    "contacts": {
+                        "phone": "+7 495 798-10-20",
+                        "email": "info@wellborn-legacy.com"
+                    },
+                    "media": null
+                }
+            },
+            {
+                "slug": "bisnes-taksi",
+                "title": "Бизнес-такси",
+                "description": "Комфортные поездки на автомобилях бизнес-класса",
+                "icon": "taxi",
+                "logo": "/assets/images/private/img-private-bisnes-taksi-logo.svg",
+                "cover": {
+                    "desktop": {
+                        "src": "/assets/images/private/img-private-bisnes-taksi.png",
+                        "width": 1920,
+                        "height": 906
+                    },
+                    "mobile": {
+                        "src": "/assets/images/private/img-private-bisnes-taksi-mobile.png",
+                        "width": 750,
+                        "height": 375
+                    }
+                },
+                "details": {
+                    "title": "Откройте для себя преимущества поездок на такси премиум класса",
+                    "body": {
+                        "kind": "features",
+                        "items": [
+                            {
+                                "icon": "taxi",
+                                "title": "Комфортный сервис",
+                                "text": "Удобный и быстрый способ вызова машины в Яндекс.GO"
+                            },
+                            {
+                                "icon": "pin",
+                                "title": "Такси в удобном для вас месте",
+                                "text": "Сервис заказа такси работает более чем в 700 городах России"
+                            },
+                            {
+                                "icon": "free",
+                                "title": "Бесплатные поездки",
+                                "text": "2 поездки на общую сумму 5 000 ₽ каждый календарный месяц"
+                            }
+                        ]
+                    },
+                    "informer": null,
+                    "contacts": null,
+                    "media": {
+                        "src": "/assets/images/private/img-private-sport-i-krasota-mobile.png"
+                    }
+                }
+            },
+            {
+                "slug": "konserzh-servis",
+                "title": "Консьерж-сервис",
+                "description": "Помощь в решении личных и деловых вопросов",
+                "icon": "bell",
+                "logo": "/assets/images/private/img-private-konserzh-servis-logo.svg",
+                "cover": {
+                    "desktop": {
+                        "src": "/assets/images/private/img-private-konserzh-servis.png",
+                        "width": 1920,
+                        "height": 906
+                    },
+                    "mobile": {
+                        "src": "/assets/images/private/img-private-konserzh-servis-mobile.png",
+                        "width": 750,
+                        "height": 375
+                    }
+                },
+                "details": {
+                    "title": "Преимущества консьерж-сервиса Sincura Vipservice",
+                    "body": {
+                        "kind": "features",
+                        "items": [
+                            {
+                                "icon": "clock",
+                                "title": "Консультации 24/7",
+                                "text": "Юридические, налоговые финансовые консультации и другие бизнес-услуги"
+                            },
+                            {
+                                "icon": "bell",
+                                "title": "Комфортный сервис",
+                                "text": "Поиск необходимой информации, заказ цветов, организация досуга в России и зарубежом"
+                            },
+                            {
+                                "icon": "person",
+                                "title": "Персональная поддержка",
+                                "text": "Подбор сотрудников для дома и бизнеса, специальные предложения от компаний-партнёров, а также исполнение других персональных запросов"
+                            },
+                            {
+                                "icon": "earth",
+                                "title": "Отдых и путешествия",
+                                "text": "Покупка билетов, бронь отелей и ресторанов на особых условиях, помощь в аренде авто, анонсы событий и мероприятий"
+                            }
+                        ]
+                    },
+                    "informer": "Задайте вопрос или поставьте задачу \n Сотрудники консьерж-сервиса на связи 24/7",
+                    "contacts": {
+                        "phone": "+7 495 798-10-20",
+                        "email": "info@wellborn-legacy.com"
+                    },
+                    "media": null
+                }
+            },
+            {
+                "slug": "kurs-valut",
+                "title": "Курс валют",
+                "description": "Индивидуальные условия обмена иностранных валют",
+                "icon": "exchange",
+                "logo": "/assets/images/private/img-private-kurs-valut-logo.svg",
+                "cover": {
+                    "desktop": {
+                        "src": "/assets/images/private/img-private-kurs-valut.png",
+                        "width": 1920,
+                        "height": 906
+                    },
+                    "mobile": {
+                        "src": "/assets/images/private/img-private-kurs-valut-mobile.png",
+                        "width": 750,
+                        "height": 375
+                    }
+                },
+                "details": {
+                    "title": "Преимущества обмена",
+                    "body": {
+                        "kind": "bullets",
+                        "columns": 1,
+                        "items": [
+                            "Персональные курсы обмена валют",
+                            "Возможность обмена основных мировых валют",
+                            "Оперативное проведение конверсионных операций",
+                            "Сопровождение сделки персональным менеджером"
+                        ]
+                    },
+                    "informer": null,
+                    "contacts": null,
+                    "media": null
+                }
+            },
+            {
+                "slug": "on-pass",
+                "title": "·ON·PASS",
+                "description": "Доступ в бизнес-залы аэропортов России и за рубежом",
+                "icon": "armchair",
+                "logo": "/assets/images/private/img-private-on-pass-logo.svg",
+                "cover": {
+                    "desktop": {
+                        "src": "/assets/images/private/img-private-on-pass.png",
+                        "width": 1920,
+                        "height": 906
+                    },
+                    "mobile": {
+                        "src": "/assets/images/private/img-private-on-pass-mobile.png",
+                        "width": 750,
+                        "height": 375
+                    }
+                },
+                "details": {
+                    "title": "Откройте преимущества \n с ·ON·PASS",
+                    "body": {
+                        "kind": "features",
+                        "items": [
+                            {
+                                "icon": "armchair",
+                                "title": "Ожидание рейса с комфортом",
+                                "text": "Ваша карта дает вам свободный доступ в закрытые зоны отдыха вне зависимости от маршрута, авиакомпании или класса билета"
+                            },
+                            {
+                                "icon": "search",
+                                "title": "Без ограничений",
+                                "text": "Посещайте бизнес-залы так часто, как вам необходимо, и приводите с собой гостей"
+                            },
+                            {
+                                "icon": "people",
+                                "title": "Для всей семьи",
+                                "text": "Для вас и держателей дополнительных карт, даже если они путешествуют без вас"
+                            }
+                        ]
+                    },
+                    "informer": null,
+                    "contacts": null,
+                    "media": {
+                        "src": "/assets/images/private/img-private-sport-i-krasota-mobile.png"
+                    }
+                }
+            }
+        ]
+    },
     "partners": [
         {
             "slug": "yuridicheskie-uslugi-i-nalogovyy-konsalting",

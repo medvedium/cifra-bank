@@ -1,0 +1,185 @@
+@use '@/styles/breakpoints' as *;
+
+.title {
+	text-align: center;
+}
+
+.subtitle {
+	text-align: center;
+	color: var(--text-secondary);
+}
+
+.services {
+	margin-top: fluid(24px, 48px);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.servicesCard {
+	position: relative;
+	padding: 24px;
+	border-radius: var(--border-radius);
+	min-height: 310px;
+	height: 100%;
+	background-color: var(--background-secondary);
+	display: flex;
+	flex-direction: column;
+	gap: 88px;
+	border: 0;
+	text-align: left;
+	overflow: hidden;
+	transition: transform 0.3s ease;
+
+	.coverImage, .shade {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transition: opacity 0.3s ease;
+		pointer-events: none;
+	}
+
+	.coverImage {
+		object-fit: cover;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+		transition: opacity 0.3s ease;
+	}
+
+	.shade {
+		background: linear-gradient(to top, #000, transparent);
+		z-index: -1;
+	}
+
+	.maximizeIcon {
+		opacity: 0;
+		transition: opacity .3s ease;
+		flex-shrink: 0;
+	}
+
+	.cardTitle {
+		font-size: 24px;
+		font-weight: 500;
+		margin-bottom: 8px;
+
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+
+		.isMobile & {
+			margin-bottom: 4px;
+			font-size: 20px;
+		}
+	}
+
+	.cardSubtitle {
+		font-size: 18px;
+		color: var(--text-secondary);
+
+		.isMobile & {
+			font-size: 16px;
+		}
+	}
+
+
+	.cardIcon {
+		width: 50px;
+		height: 50px;
+		flex-shrink: 0;
+		z-index: 1;
+
+		.isMobile & {
+			width: 40px;
+			height: 40px;
+		}
+	}
+
+
+	&.isMobile {
+		padding: 16px;
+		color: #ffffff;
+		min-height: auto;
+		gap: 32px;
+		flex: 1;
+
+		.coverImage,
+		.shade,
+		.maximizeIcon {
+			opacity: 1;
+			z-index: 0;
+		}
+
+		.cardTitle,
+		.cardSubtitle {
+			color: #ffffff;
+			position: relative;
+			z-index: 1;
+		}
+	}
+
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.servicesCard:not(.isMobile):hover {
+		color: #ffffff;
+		background: linear-gradient(1deg, #000 0.45%, rgba(102, 102, 102, 0.40) 98.9%);
+		box-shadow: 0 14px 14px 0 rgba(58, 58, 59, 0.13), 0 4px 8px 0 rgba(58, 58, 59, 0.15);
+		cursor: pointer;
+		transform: translateY(-4px);
+
+		.coverImage,
+		.shade,
+		.maximizeIcon {
+			opacity: 1;
+		}
+
+		.cardSubtitle {
+			color: #ffffff;
+		}
+	}
+}
+
+.swiper {
+	:global(.swiper-slide) {
+		height: auto !important; // Swiper Grid ставит inline height при rows: 2
+		display: flex;
+	}
+}
+
+.swiperControls {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 24px;
+	margin-top: 24px;
+}
+
+.swiperPrev,
+.swiperNext {
+	border: none;
+	background-color: transparent;
+	color: var(--icon-active);
+
+	&[disabled] {
+		color: var(--icon-inactive);
+	}
+}
+
+.swiperProgressBar {
+	flex-grow: 1;
+	background-color: var(--background-progress);
+	height: 2px;
+	display: flex;
+}
+
+.swiperProgressBarFill {
+	background-color: var(--background-progress-fill);
+	transition: width 0.3s ease;
+}

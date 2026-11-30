@@ -3,6 +3,7 @@ import { buildPageMetadata } from '@/lib/seo/metadata'
 import { getPrivateBankingPage } from '@/lib/content/loader'
 import Link from 'next/link'
 import HeroPrivate from '@/components/features/HeroPrivate'
+import PrivateServices from '@/components/features/PrivateServices'
 
 export async function generateMetadata(): Promise<Metadata> {
     const page = await getPrivateBankingPage()
@@ -18,20 +19,72 @@ export default async function Home() {
                 data-header="overlay"
                 heroItem={page.hero}
             />
-            <div className="container">
-                <ul>
-                    {page.partners.map((partner) => (
-                        <li key={partner.slug}>
-                            <Link
-                                style={{ color: 'var(--color-foreground)' }}
-                                href={`/partners/${partner.slug}`}
-                            >
-                                {partner.title}
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            </div>
+            <section
+                className="section"
+                id={page.services.id}
+            >
+                <PrivateServices data={page.services} />
+            </section>
+            <section className="section">
+                <div className="container">
+                    <h2 className="section-title">Вклады</h2>
+                </div>
+            </section>
+            <section className="section">
+                <div className="container">
+                    <h2 className="section-title">Специальные предложения</h2>
+                </div>
+            </section>
+            <section className="section">
+                <div className="container">
+                    <h2 className="section-title">Мультивалютная карта Мир Supreme</h2>
+                </div>
+            </section>
+            <section className="section">
+                <div className="container">
+                    <h2 className="section-title">Партнеры Lifestyle</h2>
+                    <ul>
+                        {page.partners.map((partner) => (
+                            <li key={partner.slug}>
+                                <Link
+                                    style={{ color: 'var(--color-foreground)' }}
+                                    href={`/partners/${partner.slug}`}
+                                >
+                                    {partner.title}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
+            <section className="section">
+                <div className="container">
+                    <h2 className="section-title">
+                        Баннер
+                    </h2>
+                </div>
+            </section>
+            <section className="section">
+                <div className="container">
+                    <h2 className="section-title">
+                        Получить консультацию
+                    </h2>
+                </div>
+            </section>
+            <section className="section">
+                <div className="container">
+                    <h2 className="section-title">
+                        Полезно знать
+                    </h2>
+                </div>
+            </section>
+            <section className="section">
+                <div className="container">
+                    <h2 className="section-title">
+                        Документы
+                    </h2>
+                </div>
+            </section>
         </>
     )
 }
