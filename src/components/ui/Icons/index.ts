@@ -19,6 +19,11 @@ export {
     ChevronLeftIcon,
     ChevronRightIcon,
     CalculatorFooterIcon,
+    MaximizeIcon,
+    PrivateLeftArrowIcon,
+    PrivateRightArrowIcon,
+    PrivateCloseIcon,
+    PrivatePlayIcon,
     storeIcons,
     socialIcons
 } from './Icons'

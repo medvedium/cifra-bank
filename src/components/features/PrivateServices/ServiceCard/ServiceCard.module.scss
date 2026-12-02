@@ -1,0 +1,123 @@
+@use '@/styles/breakpoints' as *;
+
+.card {
+	position: relative;
+	padding: 24px;
+	border-radius: var(--border-radius);
+	min-height: 310px;
+	height: 100%;
+	background-color: var(--background-secondary);
+	display: flex;
+	flex-direction: column;
+	gap: 88px;
+	border: 0;
+	text-align: left;
+	overflow: hidden;
+	transition: transform 0.3s ease;
+
+	.coverImage,
+	.shade {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transition: opacity 0.3s ease;
+		pointer-events: none;
+	}
+
+	.coverImage {
+		object-fit: cover;
+		width: 100%;
+		height: 100%;
+		z-index: -1;
+		transition: opacity 0.3s ease;
+	}
+
+	.shade {
+		background: linear-gradient(to top, #000, transparent);
+		z-index: -1;
+	}
+
+	.maximizeIcon {
+		opacity: 0;
+		transition: opacity 0.3s ease;
+		flex-shrink: 0;
+	}
+
+	.title {
+		font-size: fluid(20px, 24px, 991px, 1200px);
+		font-weight: 500;
+		margin-bottom: 8px;
+
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+
+		.isMobile & {
+			margin-bottom: 4px;
+			font-size: 20px;
+		}
+	}
+
+	.subtitle {
+		font-size: fluid(16px, 18px, 991px, 1200px);
+		color: var(--text-secondary);
+
+		.isMobile & {
+			font-size: 16px;
+		}
+	}
+
+	.icon {
+		width: 50px;
+		height: 50px;
+		flex-shrink: 0;
+		z-index: 1;
+
+		.isMobile & {
+			width: 40px;
+			height: 40px;
+		}
+	}
+
+	&.isMobile {
+		padding: 16px;
+		color: #ffffff;
+		min-height: auto;
+		gap: 32px;
+		flex: 1;
+
+		.coverImage,
+		.shade,
+		.maximizeIcon {
+			opacity: 1;
+			z-index: 0;
+		}
+
+		.title,
+		.subtitle {
+			color: #ffffff;
+			position: relative;
+			z-index: 1;
+		}
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.card:not(.isMobile):hover {
+		color: #ffffff;
+		background: linear-gradient(1deg, #000 0.45%, rgba(102, 102, 102, 0.40) 98.9%);
+		box-shadow: 0 14px 14px 0 rgba(58, 58, 59, 0.13), 0 4px 8px 0 rgba(58, 58, 59, 0.15);
+		cursor: pointer;
+		transform: translateY(-4px);
+
+		.coverImage,
+		.shade,
+		.maximizeIcon {
+			opacity: 1;
+		}
+
+		.subtitle {
+			color: #ffffff;
+		}
+	}
+}

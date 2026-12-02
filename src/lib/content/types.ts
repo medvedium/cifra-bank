@@ -105,11 +105,54 @@ export interface PrivatePartner {
     partnerName: string
 }
 
+export type PrivateServiceBody =
+    | { kind: 'bullets'; columns: 1 | 2; items: string[] }
+    | { kind: 'features'; items: { icon: string; title: string; text?: string }[] }
+
+export interface PrivateServiceItem {
+    slug: string
+    title: string
+    description: string
+    descriptionMobile: string
+    icon: string
+    logo: {
+        src: string
+        width: number
+        height: number
+    } | null
+    cover: {
+        desktop: ImageSource
+        mobile: ImageSource
+    }
+    details: {
+        title: string
+        body: PrivateServiceBody
+        informer: string | null
+        contacts: {
+            phone: string
+            email: string
+        } | null
+        media: {
+            src: string
+            poster: string
+            title?: string | null
+        } | null
+    }
+}
+
+export interface PrivateService {
+    id: string
+    title: string
+    subtitle: string
+    items: PrivateServiceItem[]
+}
+
 export interface PrivatePage {
     slug: string
     seo: Seo
     hero: PrivateHero
     anchors: PrivateAnchor[]
+    services: PrivateService
     partners: PrivatePartner[]
 }
 
@@ -132,17 +175,14 @@ export interface Products {
     items: HomeProduct[]
 }
 
-/** Действие CTA из конструктора баннера. */
 export type HeroCtaAction = 'none' | 'link' | 'blank' | 'modal' | 'scroll'
 
 export interface HeroCta {
     label: string
-    /** Устаревший стиль из CMS. Если нет color/variant, HeroBanner читает primary, secondary, white, dark, error и text. */
     className?: string
     color?: 'primary' | 'secondary' | 'white' | 'dark' | 'error'
     variant?: 'contained' | 'text' | 'outline' | 'glass'
     action?: HeroCtaAction
-    /** URL для link/blank/modal или CSS-селектор / #id для scroll. */
     href?: string
 }
 

@@ -84,7 +84,6 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
                 setIsInView(entry.isIntersecting)
 
                 if (entry.isIntersecting) {
-                    // running но paused (типично после fade) — тоже нужно перезапустить.
                     if (!autoplay?.running || autoplay.paused) {
                         resumeAutoplayInView()
                     }
@@ -118,7 +117,6 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
                     autoplay={{
                         delay: AUTOPLAY_DELAY_MS,
                         disableOnInteraction: false,
-                        // иначе после fade autoplay может остаться paused навсегда
                         waitForTransition: false
                     }}
                     onSwiper={(swiper) => {

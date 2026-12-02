@@ -2,12 +2,13 @@
 
 > **Source of truth** для статуса работ. Любой новый чат: сначала прочитай этот файл (`@docs/roadmap.md`), бери задачу из **Next**, по завершении обнови статусы и **Changelog**.
 
-Обновлено: 2026-11-23
+Обновлено: 2026-12-02
 
 ## Next (что брать в работу)
 
-1. **Private Banking — блок «Для тех, кто хочет большего»** на `/private-banking` по макету (desktop/mobile), контент в `content/pages/private/mainpage.json`. Hero уже принят (`HeroPrivate`, glass CTA, overlay-шапка).
-2. **Курсы валют на главной** — пауза. UI по `bank_source` / `ind-homepage` (`#rates`); common JSON; модалка брони на FormFlow (mock submit). Потом SMS UX (таймер resend, лимит попыток).
+1. **Private Banking — следующие секции** по якорям после «Для тех, кто хочет большего».
+2. **Курсы валют на главной** — пауза. UI по `bank_source` / `ind-homepage` (`#rates`); common JSON; модалка брони на FormFlow (mock submit). Потом SMS UX.
+3. Theme toggler / мелкий polish по TODO в layout.
 
 Порядок можно менять; в чате явно скажи, если берёшь не первый пункт.
 
@@ -56,9 +57,20 @@
 | Offices `/offices-and-atms` | `wip` | Заготовка маршрута |
 | Corporate `/corporate`, SBP, RKO | `wip` | На главной ЮЛ продукты через `CardLink`. Остальные маршруты — каркас |
 | 404 | `done` | `NotFound` + `content/pages/not-found.json` |
-| Private Banking `/private-banking` | `wip` | Hero `done` (`HeroPrivate`). Дальше: «Для тех, кто хочет большего», затем секции по якорям |
+| Private Banking `/private-banking` | `wip` | Hero `done`. Блок «Для тех, кто хочет большего»: closed + desktop scale-FLIP + mobile fullscreen sheet `done` (ветка). Затем секции по якорям |
 
 ## Changelog (кратко, новые сверху)
+
+### 2026-12-02
+
+- PrivateServices mobile expand: полноэкранный sheet снизу (`ServiceModal`), cover 340px, карточка с заходом на фото, лента услуг + sticky к низу при коротком контенте, scroll-to-top при смене услуги.
+- Cleanup: `SwiperNav`, `mapSwiperProgress`; убраны пустые `ServiceCoverMobile`; portal через `useIsClient`; Escape + lock scroll.
+
+### 2026-12-01
+
+- PrivateServices: desktop expand на scale-FLIP (`motion`); close — shrink cover/panel, затем fade на ячейку сетки; peek 108px без «перестроения» сетки.
+- Декомпозиция: `PrivateServicesMobile` / `PrivateServicesDesktop` (+ `flip.ts`, `useIsMobile`); зависимость `motion`.
+- Next: mobile expand блока; затем якоря PB / курсы на паузе.
 
 ### 2026-11-23
 

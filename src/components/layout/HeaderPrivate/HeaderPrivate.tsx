@@ -6,6 +6,7 @@ import LogoPrivate from '@/components/ui/LogoPrivate'
 import Button from '@/components/ui/Button'
 import TextLink from '@/components/ui/TextLink'
 import styles from './HeaderPrivate.module.scss'
+import { ArrowRightLongIcon } from '@/components/ui/Icons'
 
 interface HeaderPrivateProps {
     menuItems: { id: string; label: string }[]
@@ -156,6 +157,7 @@ export default function HeaderPrivate({ menuItems }: HeaderPrivateProps) {
                     onClick={closeMenu}
                 >
                     Получить консультацию
+                    <ArrowRightLongIcon />
                 </Button>
             </div>
         </header>
