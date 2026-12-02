@@ -1,35 +1,60 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Swiper as SwiperType } from 'swiper'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Grid } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/grid'
+import { createPortal } from 'react-dom'
+import { AnimatePresence, motion } from 'motion/react'
 import styles from './PrivateServicesMobile.module.scss'
+import modalStyles from './ServiceModal/ServiceModal.module.scss'
 import type { PrivateService } from '@/lib/content/types'
-import { PrivateLeftArrowIcon, PrivateRightArrowIcon } from '@/components/ui/Icons'
 import ServiceCard from '@/components/features/PrivateServices/ServiceCard/ServiceCard'
-import ServiceCardPanel from '@/components/features/PrivateServices/ServiceCardPanel/ServiceCardPanel'
-
-const PROGRESS_MIN = 0.2
-
-function mapProgress(raw: number) {
-    return PROGRESS_MIN + raw * (1 - PROGRESS_MIN)
-}
+import ServiceModal from '@/components/features/PrivateServices/PrivateServicesMobile/ServiceModal/ServiceModal'
+import SwiperNav from '@/components/features/PrivateServices/SwiperNav/SwiperNav'
+import { mapSwiperProgress, SWIPER_PROGRESS_MIN } from '@/components/features/PrivateServices/mapSwiperProgress'
+import { useIsClient } from '@/components/features/PrivateServices/useIsMobile'
 
 export default function PrivateServicesMobile({ data }: { data: PrivateService }) {
     const swiperRef = useRef<SwiperType | null>(null)
-    const [swiperProgress, setSwiperProgress] = useState(PROGRESS_MIN)
+    const [swiperProgress, setSwiperProgress] = useState(SWIPER_PROGRESS_MIN)
     const [isPrevDisabled, setIsPrevDisabled] = useState(true)
     const [isNextDisabled, setIsNextDisabled] = useState(false)
     const [activeSlug, setActiveSlug] = useState<string | null>(null)
+    const isClient = useIsClient()
 
     const active = data.items.find((i) => i.slug === activeSlug) ?? null
+
+    useEffect(() => {
+        if (!activeSlug) return
+
+        const previousOverflow = document.body.style.overflow
+        document.body.style.overflow = 'hidden'
+
+        function onKeyDown(e: KeyboardEvent) {
+            if (e.key === 'Escape') setActiveSlug(null)
+        }
+
+        document.addEventListener('keydown', onKeyDown)
+        return () => {
+            document.body.style.overflow = previousOverflow
+            document.removeEventListener('keydown', onKeyDown)
+        }
+    }, [activeSlug])
 
     function syncNavigation(swiper: SwiperType) {
         setIsPrevDisabled(swiper.isBeginning)
         setIsNextDisabled(swiper.isEnd)
+    }
+
+    function closeSheet() {
+        setActiveSlug(null)
+    }
+
+    function openService(slug: string) {
+        setActiveSlug(slug)
     }
 
     function handleSelect(slug: string) {
@@ -46,11 +71,11 @@ export default function PrivateServicesMobile({ data }: { data: PrivateService }
                 className={styles.swiper}
                 onSwiper={(swiper) => {
                     swiperRef.current = swiper
-                    setSwiperProgress(mapProgress(swiper.progress))
+                    setSwiperProgress(mapSwiperProgress(swiper.progress))
                     syncNavigation(swiper)
                 }}
                 onProgress={(swiper) => {
-                    setSwiperProgress(mapProgress(swiper.progress))
+                    setSwiperProgress(mapSwiperProgress(swiper.progress))
                     syncNavigation(swiper)
                 }}
                 onSlideChange={(swiper) => {
@@ -84,38 +109,39 @@ export default function PrivateServicesMobile({ data }: { data: PrivateService }
                     </SwiperSlide>
                 ))}
             </Swiper>
-            <div className={styles.swiperControls}>
-                <button
-                    className={styles.swiperPrev}
-                    type="button"
-                    aria-label="Назад"
-                    onClick={() => swiperRef.current?.slidePrev()}
-                    disabled={isPrevDisabled}
-                >
-                    <PrivateLeftArrowIcon />
-                </button>
-                <div className={styles.swiperProgressBar}>
-                    <div
-                        className={styles.swiperProgressBarFill}
-                        style={{ width: `${swiperProgress * 100}%` }}
-                    />
-                </div>
-                <button
-                    className={styles.swiperNext}
-                    type="button"
-                    aria-label="Вперёд"
-                    onClick={() => swiperRef.current?.slideNext()}
-                    disabled={isNextDisabled}
-                >
-                    <PrivateRightArrowIcon />
-                </button>
-            </div>
-            {active && (
-                <ServiceCardPanel
-                    item={active}
-                    onClose={() => setActiveSlug(null)}
-                />
-            )}
+            <SwiperNav
+                progress={swiperProgress}
+                isPrevDisabled={isPrevDisabled}
+                isNextDisabled={isNextDisabled}
+                onPrev={() => swiperRef.current?.slidePrev()}
+                onNext={() => swiperRef.current?.slideNext()}
+            />
+            {isClient &&
+                createPortal(
+                    <AnimatePresence>
+                        {active ? (
+                            <motion.div
+                                key="service-modal"
+                                className={modalStyles.serviceModal}
+                                role="dialog"
+                                aria-modal="true"
+                                aria-label={active.title}
+                                initial={{ y: '100%' }}
+                                animate={{ y: 0 }}
+                                exit={{ y: '100%' }}
+                                transition={{ duration: 0.3, ease: [0.22, 1, 0.35, 1] }}
+                            >
+                                <ServiceModal
+                                    items={data.items}
+                                    activeSlug={active.slug}
+                                    onClose={closeSheet}
+                                    onSelect={openService}
+                                />
+                            </motion.div>
+                        ) : null}
+                    </AnimatePresence>,
+                    document.body
+                )}
         </>
     )
 }

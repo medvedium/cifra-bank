@@ -17,3 +17,12 @@ export function useIsMobile() {
         () => false
     )
 }
+
+function subscribeNoop() {
+    return () => {}
+}
+
+/** Client-only gate for portals / document access (SSR-safe). */
+export function useIsClient() {
+    return useSyncExternalStore(subscribeNoop, () => true, () => false)
+}

@@ -113,8 +113,13 @@ export interface PrivateServiceItem {
     slug: string
     title: string
     description: string
+    descriptionMobile: string
     icon: string
-    logo: string | null
+    logo: {
+        src: string
+        width: number
+        height: number
+    } | null
     cover: {
         desktop: ImageSource
         mobile: ImageSource

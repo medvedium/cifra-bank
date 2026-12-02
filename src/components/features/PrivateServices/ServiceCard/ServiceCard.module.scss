@@ -59,7 +59,7 @@
 	}
 
 	.subtitle {
-		font-size: 18px;
+		font-size: fluid(16px, 18px, 991px, 1200px);
 		color: var(--text-secondary);
 
 		.isMobile & {

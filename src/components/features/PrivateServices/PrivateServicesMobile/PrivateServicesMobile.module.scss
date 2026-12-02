@@ -4,34 +4,3 @@
 		display: flex;
 	}
 }
-
-.swiperControls {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: 24px;
-	margin-top: 24px;
-}
-
-.swiperPrev,
-.swiperNext {
-	border: none;
-	background-color: transparent;
-	color: var(--icon-active);
-
-	&[disabled] {
-		color: var(--icon-inactive);
-	}
-}
-
-.swiperProgressBar {
-	flex-grow: 1;
-	background-color: var(--background-progress);
-	height: 2px;
-	display: flex;
-}
-
-.swiperProgressBarFill {
-	background-color: var(--background-progress-fill);
-	transition: width 0.3s ease;
-}

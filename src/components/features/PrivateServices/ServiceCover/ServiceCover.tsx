@@ -20,10 +20,10 @@ export default function ServiceCover({ item }: { item: PrivateServiceItem }) {
             </div>
             {item.logo && (
                 <Image
-                    src={item.logo}
+                    src={item.logo.src}
                     alt=""
-                    width={270}
-                    height={50}
+                    width={item.logo.width}
+                    height={item.logo.height}
                     className={styles.logo}
                 />
             )}

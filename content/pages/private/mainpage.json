@@ -38,10 +38,15 @@
         "items": [
             {
                 "slug": "sport-i-krasota",
-                "title": "Спорт и красота",
+                "title": "Спорт \nи красота",
                 "description": "Абонемент в фитнес-клубы и wellness-пространства",
+                "descriptionMobile": "Единый абонемент с доступом в студии фитнеса и Wellness",
                 "icon": "lotus",
-                "logo": "/assets/images/private/img-private-sport-i-krasota-logo.svg",
+                "logo": {
+                    "src": "/assets/images/private/img-private-sport-i-krasota-logo.svg",
+                    "width": 271,
+                    "height": 50
+                },
                 "cover": {
                     "desktop": {
                         "src": "/assets/images/private/img-private-sport-i-krasota.png",
@@ -88,6 +93,7 @@
                 "slug": "strahovanie",
                 "title": "Страхование",
                 "description": "Защита от непредвиденных расходов дома и в поездках",
+                "descriptionMobile": "Ваша защита от непредвиденных расходов во время поездки, в том числе и за пределами РФ",
                 "icon": "shield",
                 "logo": null,
                 "cover": {
@@ -133,6 +139,7 @@
                 "slug": "personalny-manager",
                 "title": "Персональный менеджер",
                 "description": "Персональная поддержка в решении финансовых вопросов",
+                "descriptionMobile": "Индивидуальное сопровождение, оперативное решение вопросов с учетом ваших финансовых целей",
                 "icon": "person",
                 "logo": null,
                 "cover": {
@@ -168,8 +175,13 @@
                 "slug": "uridicheskie-uslugi",
                 "title": "Юридические услуги",
                 "description": "Финансовые, юридические и налоговые решения",
+                "descriptionMobile": "Финансовые, юридические и налоговые решения",
                 "icon": "judge",
-                "logo": "/assets/images/private/img-private-uridicheskie-uslugi-logo.svg",
+                "logo": {
+                    "src": "/assets/images/private/img-private-uridicheskie-uslugi-logo.svg",
+                    "width": 212,
+                    "height": 50
+                },
                 "cover": {
                     "desktop": {
                         "src": "/assets/images/private/img-private-uridicheskie-uslugi.png",
@@ -221,8 +233,13 @@
                 "slug": "bisnes-taksi",
                 "title": "Бизнес-такси",
                 "description": "Комфортные поездки на автомобилях бизнес-класса",
+                "descriptionMobile": "Комфортные поездки с персональным подходом и возможностью выбора оптимального класса\nавтомобиля",
                 "icon": "taxi",
-                "logo": "/assets/images/private/img-private-bisnes-taksi-logo.svg",
+                "logo": {
+                    "src": "/assets/images/private/img-private-bisnes-taksi-logo.svg",
+                    "width": 362,
+                    "height": 50
+                },
                 "cover": {
                     "desktop": {
                         "src": "/assets/images/private/img-private-bisnes-taksi.png",
@@ -269,6 +286,7 @@
                 "slug": "konserzh-servis",
                 "title": "Консьерж-сервис",
                 "description": "Помощь в решении личных и деловых вопросов",
+                "descriptionMobile": "Личный помощник, который доступен вам в любой ситуации в любое время суток",
                 "icon": "bell",
                 "logo": null,
                 "cover": {
@@ -322,6 +340,7 @@
                 "slug": "kurs-valut",
                 "title": "Курс валют",
                 "description": "Индивидуальные условия обмена иностранных валют",
+                "descriptionMobile": "Выгодные курсы обмена валют и персональные условия при проведении конверсионных\nопераций",
                 "icon": "exchange",
                 "logo": null,
                 "cover": {
@@ -357,6 +376,7 @@
                 "slug": "on-pass",
                 "title": "·ON·PASS",
                 "description": "Доступ в бизнес-залы аэропортов России и за рубежом",
+                "descriptionMobile": "Услуга, открывающая доступ в бизнес-залы аэропортов и ж/д вокзалов России и за рубежом",
                 "icon": "armchair",
                 "logo": null,
                 "cover": {

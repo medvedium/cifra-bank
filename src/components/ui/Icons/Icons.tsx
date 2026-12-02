@@ -552,11 +552,11 @@ export function PrivateCloseIcon({ className }: IconProps) {
         >
             <path
                 d="M17.9046 5.41602L18.5833 6.09474L6.09278 18.5843L5.41406 17.9061L17.9046 5.41602Z"
-                fill="#2D7D2F"
+                fill="currentColor"
             />
             <path
                 d="M6.0928 5.41603L18.5834 17.9056L17.9046 18.5848L5.41408 6.09523L6.0928 5.41603Z"
-                fill="#2D7D2F"
+                fill="currentColor"
             />
         </Icon>
     )

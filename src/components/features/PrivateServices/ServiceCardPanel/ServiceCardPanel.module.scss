@@ -1,8 +1,14 @@
+@use '@/styles/breakpoints' as *;
+
 .panel {
 	display: flex;
 	flex-direction: column;
-	gap: 24px;
+	gap: 20px;
 	height: 100%;
+
+	@include from(lg) {
+		gap: 24px;
+	}
 }
 
 .header {
@@ -17,6 +23,11 @@
 	font-size: 24px;
 	line-height: 28px;
 	font-weight: 500;
+
+	@include until(lg) {
+		font-size: 20px;
+		line-height: 24px;
+	}
 }
 
 .closeButton {
@@ -35,32 +46,43 @@
 			background-color: var(--icon-inactive);
 		}
 	}
+
+	@include until(lg) {
+		display: none;
+	}
 }
 
 .main {
 	display: flex;
 	flex-direction: column;
-	gap: 24px;
+	gap: 20px;
 	flex-grow: 1;
+
+	@include from(lg) {
+		gap: 24px;
+	}
 }
 
 .bulletsList {
 	display: grid;
 	grid-template-columns: 1fr;
-	gap: 16px;
+	gap: 10px;
 
-	&.columns_2 {
-		display: block;
-		columns: 2;
-		column-gap: 32px; // как в макете
-		gap: unset;
+	@include from(lg) {
+		gap: 16px;
+		&.columns_2 {
+			display: block;
+			columns: 2;
+			column-gap: 32px; // как в макете
+			gap: unset;
 
-		.bullet {
-			break-inside: avoid;
-			margin-bottom: 16px;
+			.bullet {
+				break-inside: avoid;
+				margin-bottom: 16px;
 
-			&:last-child {
-				margin-bottom: 0;
+				&:last-child {
+					margin-bottom: 0;
+				}
 			}
 		}
 	}
@@ -88,7 +110,11 @@
 .featuresList {
 	display: flex;
 	flex-direction: column;
-	gap: 24px;
+	gap: 20px;
+
+	@include from(lg) {
+		gap: 24px;
+	}
 }
 
 .feature {
@@ -109,9 +135,14 @@
 }
 
 .featureTitle {
-	font-size: 18px;
+	font-size: 16px;
 	font-weight: 400;
-	line-height: 24px;
+	line-height: 20px;
+
+	@include from(lg) {
+		font-size: 18px;
+		line-height: 24px;
+	}
 }
 
 .featureText {
@@ -121,7 +152,7 @@
 }
 
 .informer {
-	padding: 16px;
+	padding: 8px;
 	font-size: 14px;
 	line-height: 20px;
 	border: 1px solid var(--informer-border);
@@ -129,24 +160,40 @@
 	text-align: center;
 	white-space: pre-wrap;
 	margin-top: auto;
+
+	@include from(lg) {
+		padding: 16px;
+	}
 }
 
 .contacts {
 	display: flex;
-	justify-content: space-between;
-	margin-top: auto;
+	flex-direction: column;
+	gap: 8px;
+
+	@include from(lg) {
+		flex-direction: row;
+		justify-content: space-between;
+		margin-top: auto;
+	}
 }
 
 .contactsLink {
-	font-size: 18px;
-	line-height: 24px;
+	font-size: 16px;
+	line-height: 20px;
 	color: var(--contacts-link);
 	transition: color 0.2s ease-in-out;
 	text-decoration: none;
 
-	@media (hover: hover) {
-	&:hover {
-		color: var(--accent);
+	@include from(lg) {
+		font-size: 18px;
+		line-height: 24px;
+
 	}
+
+	@media (hover: hover) {
+		&:hover {
+			color: var(--accent);
+		}
 	}
 }
