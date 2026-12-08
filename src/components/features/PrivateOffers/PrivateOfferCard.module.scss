@@ -1,0 +1,446 @@
+@use '@/styles/breakpoints' as *;
+
+.card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 400px;
+	overflow: hidden;
+	border-radius: 16px;
+	padding: 20px;
+
+	@include from(xl) {
+		height: 500px;
+		padding: 40px;
+	}
+}
+
+.savings {
+	background: #131213;
+
+	@include from(xl) {
+		background: #0f0e0e;
+	}
+}
+
+.metals {
+	background: #080b0d;
+
+	@include from(xl) {
+		background: #191b1a;
+	}
+}
+
+.media {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.photoSavingsExtra,
+.photoSavings,
+.photoMetals {
+	position: absolute;
+	display: block;
+	max-width: none;
+	object-fit: cover;
+	pointer-events: none;
+}
+
+.photoSavingsExtra {
+	width: 145.72%;
+	height: 77.6%;
+	left: -45.76%;
+	top: 27.46%;
+
+	@include from(xl) {
+		display: none;
+	}
+}
+
+.photoSavings {
+	width: 125.08%;
+	height: 73.72%;
+	left: -20.16%;
+	top: 27.5%;
+
+	@include from(xl) {
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		left: 0;
+		top: 0;
+	}
+}
+
+.photoMetals {
+	width: 124.09%;
+	height: 76.01%;
+	left: -14.63%;
+	top: 26.74%;
+
+	@include from(xl) {
+		width: 109.5%;
+		height: 96.2%;
+		left: -5.31%;
+		top: -5.6%;
+	}
+}
+
+.shade {
+	position: absolute;
+	inset: 0;
+}
+
+.savings .shade {
+	background-image:
+		linear-gradient(10.84deg, #000 7.82%, rgba(37, 36, 37, 0) 30.33%),
+		linear-gradient(179.47deg, rgb(21, 20, 21) 35.68%, rgba(31, 31, 31, 0) 44.22%),
+		linear-gradient(112.52deg, rgb(17, 16, 16) 28.48%, rgba(17, 16, 16, 0) 52.41%);
+
+	@include from(xl) {
+		background-image:
+			linear-gradient(3.94deg, #000 15.53%, rgba(37, 36, 37, 0) 31.71%),
+			linear-gradient(178.78deg, rgb(21, 20, 21) 15.29%, rgba(31, 31, 31, 0) 32.92%);
+	}
+}
+
+.metals .shade {
+	background-image:
+		linear-gradient(-1.42deg, rgb(25, 25, 25) 6.97%, rgba(21, 20, 21, 0) 19.45%),
+		linear-gradient(167.69deg, rgb(9, 12, 15) 46.73%, rgba(31, 31, 31, 0) 55.99%),
+		linear-gradient(84.08deg, rgb(17, 16, 16) 27.61%, rgba(17, 16, 16, 0) 62.86%);
+
+	@include from(xl) {
+		background-image:
+			linear-gradient(-0.99deg, rgb(25, 25, 25) 6.97%, rgba(21, 20, 21, 0) 19.45%),
+			linear-gradient(167.83deg, rgb(21, 20, 21) 26.27%, rgba(31, 31, 31, 0) 57.14%),
+			linear-gradient(81.54deg, rgb(17, 16, 16) 27.61%, rgba(17, 16, 16, 0) 62.86%);
+	}
+}
+
+.wave {
+	position: absolute;
+	z-index: 1;
+	max-width: none;
+	pointer-events: none;
+}
+
+.waveDesktop {
+	display: none;
+
+	@include from(xl) {
+		display: block;
+	}
+}
+
+.waveMobile {
+	display: block;
+
+	@include from(xl) {
+		display: none;
+	}
+}
+
+.savings .waveDesktopPos {
+	left: -305.75px;
+	top: 73.24px;
+}
+
+.savings .waveMobilePos {
+	left: -213.4px;
+	top: 146.68px;
+}
+
+.metals .waveDesktopPos {
+	left: -151.4px;
+	top: 87.66px;
+}
+
+.metals .waveMobilePos {
+	left: -113.53px;
+	top: 177.16px;
+}
+
+.body {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	justify-content: space-between;
+	min-height: 0;
+}
+
+.cardTitle {
+	margin: 0;
+	font-family: var(--font-heading), sans-serif;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 28px;
+	color: var(--text-white);
+
+	@include from(xl) {
+		font-size: 32px;
+		line-height: 36px;
+	}
+}
+
+.savings .cardTitle {
+	:global(.offer-break) {
+		@include until(xl) {
+			display: none;
+		}
+	}
+
+	@include from(xl) {
+		max-width: 474px;
+	}
+}
+
+.featuresTop {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+
+	@include from(xl) {
+		gap: 40px;
+	}
+}
+
+.features {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	@include from(xl) {
+		gap: 24px;
+	}
+}
+
+.feature {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.featureIcon {
+	display: block;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	color: var(--text-secondary);
+}
+
+.featureTitle {
+	margin: 0;
+	color: var(--text-white);
+	font-size: 16px;
+	line-height: 20px;
+
+	@include from(xl) {
+		font-size: 18px;
+		line-height: 24px;
+	}
+}
+
+.featuresFooter {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+
+	@include from(xl) {
+		flex-direction: row;
+		align-items: flex-end;
+		gap: 70px;
+	}
+}
+
+.partner {
+	margin: 0;
+	max-width: 184px;
+	color: var(--text-secondary);
+	font-size: 12px;
+	line-height: 16px;
+
+	@include from(xl) {
+		flex: 1;
+		max-width: none;
+		font-size: 14px;
+		line-height: 20px;
+	}
+}
+
+.rateFooter {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	margin-top: 32px;
+	min-width: 0;
+
+	@include from(xl) {
+		flex: none;
+		flex-direction: row;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 24px;
+		margin-top: 0;
+	}
+}
+
+.rateRow {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	min-width: 0;
+
+	@include from(xl) {
+		flex: 1 1 auto;
+		align-items: flex-end;
+		gap: 12px;
+	}
+}
+
+.rateMain {
+	flex: none;
+
+	@include from(xl) {
+		width: auto;
+	}
+}
+
+.rateValue {
+	display: flex;
+	align-items: flex-end;
+	gap: 4px;
+	margin: 0;
+	color: var(--text-white);
+
+	@include from(xl) {
+		gap: 16px;
+	}
+}
+
+.ratePrefix {
+	font-size: 18px;
+	line-height: 24px;
+}
+
+.rateNumber {
+	position: relative;
+	top: 2px;
+	font-family: var(--font-heading), sans-serif;
+	font-size: 28px;
+	font-weight: 500;
+	line-height: 32px;
+
+	@include from(xl) {
+		top: 6px;
+		font-size: 48px;
+		line-height: 49px;
+	}
+}
+
+.rateCaption {
+	margin: 4px 0 0;
+	color: var(--text-white);
+	font-size: 14px;
+	line-height: 18px;
+
+	@include from(xl) {
+		margin-top: 8px;
+		font-size: 18px;
+		line-height: 24px;
+	}
+}
+
+.dividerSlot {
+	position: relative;
+	flex: none;
+	width: 1px;
+	height: 57px;
+
+	@include from(xl) {
+		height: 81px;
+	}
+}
+
+.divider {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	max-width: none;
+	transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.dividerDesktop {
+	display: none;
+
+	@include from(xl) {
+		display: block;
+	}
+}
+
+.dividerMobile {
+	display: block;
+
+	@include from(xl) {
+		display: none;
+	}
+}
+
+.rateNote {
+	margin: 0;
+	width: 154px;
+	min-width: 0;
+	color: var(--text-white);
+	font-size: 14px;
+	line-height: 18px;
+	white-space: pre-line;
+
+	@include from(xl) {
+		flex: 1 1 auto;
+		width: auto;
+		max-width: 178px;
+		line-height: 20px;
+	}
+}
+
+// Три локальных класса перебивают .button.large / .outline.white у Button.
+.cta.ctaFace.ctaLink {
+	height: auto;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	gap: 16px;
+	color: var(--text-white);
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 24px;
+
+	&::before {
+		content: none;
+	}
+
+	&:hover:not(:disabled) {
+		background: transparent;
+		opacity: 0.72;
+	}
+}
+
+.savings .cta.ctaFace.ctaLink {
+	@include from(xl) {
+		flex-shrink: 0;
+		margin-left: auto;
+	}
+}

@@ -1,0 +1,68 @@
+@use '@/styles/breakpoints' as *;
+
+.root {
+	display: flex;
+	flex-direction: column;
+}
+
+.header {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 24px;
+	text-align: center;
+
+	@include from(xl) {
+		gap: 16px;
+		margin-bottom: 48px;
+	}
+}
+
+.title {
+	margin: 0;
+	font-family: var(--font-heading), sans-serif;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 28px;
+	color: var(--text-main);
+
+	@include from(xl) {
+		font-size: 48px;
+		line-height: 58px;
+	}
+}
+
+.subtitle {
+	margin: 0;
+	color: var(--text-secondary);
+	font-size: 16px;
+	line-height: 20px;
+
+	@include from(xl) {
+		font-size: 18px;
+		line-height: 24px;
+	}
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	@include from(xl) {
+		flex-direction: row;
+		align-items: stretch;
+	}
+}
+
+.item {
+	display: flex;
+	min-width: 0;
+
+	@include from(xl) {
+		flex: 1 1 0;
+	}
+}
