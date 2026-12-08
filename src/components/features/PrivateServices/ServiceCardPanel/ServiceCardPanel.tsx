@@ -1,5 +1,5 @@
 import { PrivateServiceItem } from '@/lib/content/types'
-import { ServiceIcon } from '@/components/features/PrivateServices/Icons'
+import { PrivateIcon } from '@/components/features/PrivateIcons'
 import { PrivateCloseIcon } from '@/components/ui/Icons'
 import ServiceMedia from './ServiceMedia/ServiceMedia'
 
@@ -37,7 +37,7 @@ export default function ServiceCardPanel({ item, onClose }: { item: PrivateServi
                                 key={index}
                                 className={styles.feature}
                             >
-                                <ServiceIcon
+                                <PrivateIcon
                                     name={feature.icon}
                                     className={styles.featureIcon}
                                 />

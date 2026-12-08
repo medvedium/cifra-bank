@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import type { PrivateServiceItem } from '@/lib/content/types'
-import { ServiceIcon } from '@/components/features/PrivateServices/Icons'
+import { PrivateIcon } from '@/components/features/PrivateIcons'
 import { MaximizeIcon } from '@/components/ui/Icons'
 import styles from './ServiceCard.module.scss'
 
@@ -33,7 +33,7 @@ export default function ServiceCard({
                 className={styles.shade}
                 aria-hidden
             />
-            <ServiceIcon
+            <PrivateIcon
                 name={item.icon}
                 className={styles.icon}
             />

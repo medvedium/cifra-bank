@@ -6,7 +6,7 @@
 
 ## Next (что брать в работу)
 
-1. **Private Banking — следующие секции** по якорям после `#deposits` (вклады/накопления приняты в ветке `feature/private-banking-deposits`).
+1. **Private Banking — «Мультивалютная карта Мир Supreme»** после `#offers` (Figma `2689:33094` «cards»; ветка `feature/private-banking-mir-supreme`).
 2. **Курсы валют на главной** — пауза. UI по `bank_source` / `ind-homepage` (`#rates`); common JSON; модалка брони на FormFlow (mock submit). Потом SMS UX.
 3. Theme toggler / мелкий polish по TODO в layout.
 
@@ -57,16 +57,19 @@
 | Offices `/offices-and-atms` | `wip` | Заготовка маршрута |
 | Corporate `/corporate`, SBP, RKO | `wip` | На главной ЮЛ продукты через `CardLink`. Остальные маршруты — каркас |
 | 404 | `done` | `NotFound` + `content/pages/not-found.json` |
-| Private Banking `/private-banking` | `wip` | Hero `done`. «Для тех, кто хочет большего» `done`. `#deposits` (вклады/накопления + калькулятор + модалка) `done` в ветке `feature/private-banking-deposits`. Далее — секции по якорям |
+| Private Banking `/private-banking` | `wip` | Hero / «Для тех, кто хочет большего» / `#deposits` / `#offers` — `done`. Далее — карта Мир Supreme |
 
 ## Changelog (кратко, новые сверху)
 
 ### 2026-12-08
 
+- Private Banking `#offers` принят: «Специальные предложения» — две карточки (накопительный счёт до 12%, драгметаллы), desktop 588×500 и mobile-стек. Ветка `feature/private-banking-offers`.
+- `PrivateIcons`: общий реестр иконок private (`PrivateIcon` + имя из JSON); сервисы и офферы на одном API; `gold` / `coins` inline.
+- Якорь меню: «Накопительный счёт» → «Специальные предложения» (`#offers`). CTA ведут на `#request`.
+- Private layout читает страницу на каждый запрос, чтобы якоря не оставались от старого JSON.
 - Private Banking `#deposits`: секция вкладов/накоплений — карточки (stack / slider), калькулятор (`private-depo.json`), модалка условий, mobile fullscreen + desktop по контенту.
 - UI: `variant="plain"` у Field/Select/RangeField; `PrivateChevronIcon`, `HelpCircleIcon`; декор модалки (Vector SVG `::after`).
 - Контент: `content/pages/private/mainpage.json` deposits + covers в `public/assets/images/private/deposits/`.
-- Next: следующие якоря PB после `#deposits`.
 
 ### 2026-12-02
 

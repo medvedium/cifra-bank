@@ -5,6 +5,7 @@ import Link from 'next/link'
 import HeroPrivate from '@/components/features/HeroPrivate'
 import PrivateServices from '@/components/features/PrivateServices'
 import PrivateDeposits from '@/components/features/PrivateDeposits'
+import PrivateOffers from '@/components/features/PrivateOffers'
 
 export async function generateMetadata(): Promise<Metadata> {
     const page = await getPrivateBankingPage()
@@ -34,9 +35,12 @@ export default async function Home() {
                     <PrivateDeposits content={page.deposits} />
                 </div>
             </section>
-            <section className="section">
+            <section
+                className="section"
+                id={page.offers.id}
+            >
                 <div className="container">
-                    <h2 className="section-title">Специальные предложения</h2>
+                    <PrivateOffers content={page.offers} />
                 </div>
             </section>
             <section className="section">

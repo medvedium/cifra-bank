@@ -197,6 +197,51 @@ export interface PrivateDepositsSection {
     products: PrivateDepositProductContent[]
 }
 
+export interface PrivateOfferCta {
+    label: string
+    href: string
+    target?: '_self' | '_blank'
+}
+
+export interface PrivateOfferFeature {
+    icon: string
+    title: string
+}
+
+export interface PrivateOfferRate {
+    prefix: string
+    value: string
+    caption: string
+    note: string
+}
+
+/** Фото и декоративные волны карточки спецпредложения. */
+export interface PrivateOfferMedia {
+    desktop: ImageSource
+    /** Слои mobile снизу вверх. На desktop не показываются. */
+    mobile: ImageSource[]
+    waveDesktop: ImageSource
+    waveMobile: ImageSource
+}
+
+export interface PrivateOfferCardContent {
+    id: string
+    variant: 'savings' | 'metals'
+    title: string
+    media: PrivateOfferMedia
+    rate?: PrivateOfferRate
+    features?: PrivateOfferFeature[]
+    partner?: string
+    cta: PrivateOfferCta
+}
+
+export interface PrivateOffersSection {
+    id: string
+    title: string
+    subtitle: string
+    items: PrivateOfferCardContent[]
+}
+
 export interface PrivatePage {
     slug: string
     seo: Seo
@@ -204,6 +249,7 @@ export interface PrivatePage {
     anchors: PrivateAnchor[]
     services: PrivateService
     deposits: PrivateDepositsSection
+    offers: PrivateOffersSection
     partners: PrivatePartner[]
 }
 
