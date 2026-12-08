@@ -4,7 +4,7 @@ import styles from './Select.module.scss'
 import { Label, ListBox, ListBoxItem, Popover, Select, SelectValue, Button } from 'react-aria-components/Select'
 import { Autocomplete, Input, SearchField, Text } from 'react-aria-components'
 import { useFilter } from 'react-aria-components/Autocomplete'
-import { ChevronIcon, SearchIcon } from '@/components/ui/Icons'
+import { ChevronIcon, PrivateChevronIcon, SearchIcon } from '@/components/ui/Icons'
 import { useState } from 'react'
 
 interface SelectProps {
@@ -17,6 +17,8 @@ interface SelectProps {
     isSearchable?: boolean
     searchLabel?: string
     className?: string
+    /** `plain` — подпись сверху, поле без рамки (калькулятор Private). */
+    variant?: 'default' | 'plain'
 }
 
 function highlightMatch(text: string, query: string) {
@@ -45,7 +47,8 @@ export default function SelectElement({
     isDisabled,
     isSearchable = true,
     searchLabel,
-    className
+    className,
+    variant = 'default'
 }: SelectProps) {
     const { contains } = useFilter({ sensitivity: 'base' })
     const [query, setQuery] = useState('')
@@ -84,14 +87,25 @@ export default function SelectElement({
             onChange={(key) => onChange(String(key))}
             isDisabled={isDisabled}
             name={name}
-            className={`${styles.select} ${value ? styles.filled : ''} ${className ? className : ''}`}
+            className={[
+                styles.select,
+                variant === 'plain' ? styles.plain : '',
+                value ? styles.filled : '',
+                className ? className : ''
+            ]
+                .filter(Boolean)
+                .join(' ')}
         >
-            <Label className={styles.label}>{label}</Label>
-            <Button className={styles.trigger}>
-                <SelectValue className={styles.triggerValue}>
+            <Label className={variant === 'plain' ? styles.plainLabel : styles.label}>{label}</Label>
+            <Button className={variant === 'plain' ? styles.plainTrigger : styles.trigger}>
+                <SelectValue className={variant === 'plain' ? styles.plainValue : styles.triggerValue}>
                     {options.find((option) => option.value === value)?.label || ''}
                 </SelectValue>
-                <ChevronIcon className={styles.triggerIcon} />
+                {variant === 'plain' ? (
+                    <PrivateChevronIcon className={styles.triggerIcon} />
+                ) : (
+                    <ChevronIcon className={styles.triggerIcon} />
+                )}
             </Button>
             <Popover className={styles.popover}>
                 {isSearchable ? (

@@ -55,4 +55,21 @@
 			outline-offset: -2px
 		}
 	}
+
+	&.pill {
+		.chipRadioButton {
+			height: 44px;
+			padding: 8px 16px;
+			border-radius: 23px;
+			background-color: #f1eeea;
+			font-size: 18px;
+			line-height: 20px;
+			font-weight: 500;
+		}
+
+		.chipRadioButtonActive {
+			background-color: #24303b;
+			color: #fff;
+		}
+	}
 }

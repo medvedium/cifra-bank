@@ -4,6 +4,7 @@ import { getPrivateBankingPage } from '@/lib/content/loader'
 import Link from 'next/link'
 import HeroPrivate from '@/components/features/HeroPrivate'
 import PrivateServices from '@/components/features/PrivateServices'
+import PrivateDeposits from '@/components/features/PrivateDeposits'
 
 export async function generateMetadata(): Promise<Metadata> {
     const page = await getPrivateBankingPage()
@@ -25,9 +26,12 @@ export default async function Home() {
             >
                 <PrivateServices data={page.services} />
             </section>
-            <section className="section">
+            <section
+                className="section"
+                id={page.deposits.id}
+            >
                 <div className="container">
-                    <h2 className="section-title">Вклады</h2>
+                    <PrivateDeposits content={page.deposits} />
                 </div>
             </section>
             <section className="section">
@@ -59,30 +63,22 @@ export default async function Home() {
             </section>
             <section className="section">
                 <div className="container">
-                    <h2 className="section-title">
-                        Баннер
-                    </h2>
+                    <h2 className="section-title">Баннер</h2>
                 </div>
             </section>
             <section className="section">
                 <div className="container">
-                    <h2 className="section-title">
-                        Получить консультацию
-                    </h2>
+                    <h2 className="section-title">Получить консультацию</h2>
                 </div>
             </section>
             <section className="section">
                 <div className="container">
-                    <h2 className="section-title">
-                        Полезно знать
-                    </h2>
+                    <h2 className="section-title">Полезно знать</h2>
                 </div>
             </section>
             <section className="section">
                 <div className="container">
-                    <h2 className="section-title">
-                        Документы
-                    </h2>
+                    <h2 className="section-title">Документы</h2>
                 </div>
             </section>
         </>

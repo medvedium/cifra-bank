@@ -2,7 +2,7 @@
 
 import styles from './PrivateServices.module.scss'
 import type { PrivateService } from '@/lib/content/types'
-import { useIsMobile } from './useIsMobile'
+import { useIsMobile } from '@/lib/hooks'
 import PrivateServicesMobile from './PrivateServicesMobile/PrivateServicesMobile'
 import PrivateServicesDesktop from './PrivateServicesDesktop/PrivateServicesDesktop'
 

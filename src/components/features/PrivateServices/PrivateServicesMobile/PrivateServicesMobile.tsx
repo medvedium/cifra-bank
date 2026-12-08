@@ -15,7 +15,7 @@ import ServiceCard from '@/components/features/PrivateServices/ServiceCard/Servi
 import ServiceModal from '@/components/features/PrivateServices/PrivateServicesMobile/ServiceModal/ServiceModal'
 import SwiperNav from '@/components/features/PrivateServices/SwiperNav/SwiperNav'
 import { mapSwiperProgress, SWIPER_PROGRESS_MIN } from '@/components/features/PrivateServices/mapSwiperProgress'
-import { useIsClient } from '@/components/features/PrivateServices/useIsMobile'
+import { useIsClient } from '@/lib/hooks'
 
 export default function PrivateServicesMobile({ data }: { data: PrivateService }) {
     const swiperRef = useRef<SwiperType | null>(null)

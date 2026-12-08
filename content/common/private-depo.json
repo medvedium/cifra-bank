@@ -1,0 +1,79 @@
+{
+    "rub": {
+        "special": {
+            "title": "Специальный",
+            "rate": 9,
+            "symbol": "₽",
+            "summa": 3000000,
+            "min": 3000000,
+            "max": 15000000,
+            "step": 100000,
+            "period": 13,
+            "periodInDays": 395,
+            "capitalization": "LWD",
+            "capPeriod": 1
+        },
+        "cifra": {
+            "title": "Цифра вклад Прайвет",
+            "rate": [
+                { "day": "91", "rate": 12.9 },
+                { "day": "180", "rate": 12.8 },
+                { "day": "395", "rate": 12 }
+            ],
+            "symbol": "₽",
+            "summa": 1500000,
+            "min": 1500000,
+            "max": 100000000,
+            "step": 100000,
+            "period": 13,
+            "periodInDays": 395,
+            "capitalization": "LWD",
+            "capPeriod": 1
+        },
+        "special2": {
+            "title": "Специальный 2",
+            "rate": 9,
+            "symbol": "₽",
+            "summa": 3000000,
+            "min": 3000000,
+            "max": 15000000,
+            "step": 100000,
+            "period": 13,
+            "periodInDays": 395,
+            "capitalization": "LWD",
+            "capPeriod": 1
+        },
+        "cifra2": {
+            "title": "Цифра вклад Прайвет 2",
+            "rate": [
+                { "day": "91", "rate": 12.9 },
+                { "day": "180", "rate": 12.8 },
+                { "day": "395", "rate": 12 }
+            ],
+            "symbol": "₽",
+            "summa": 1500000,
+            "min": 1500000,
+            "max": 100000000,
+            "step": 100000,
+            "period": 13,
+            "periodInDays": 395,
+            "capitalization": "LWD",
+            "capPeriod": 1
+        }
+    },
+    "cny": {
+        "urgent": {
+            "title": "Срочный",
+            "rate": 0.01,
+            "symbol": "¥",
+            "summa": 150000,
+            "min": 150000,
+            "max": 2500000,
+            "step": 10000,
+            "period": 6,
+            "periodInDays": 180,
+            "capitalization": "",
+            "capPeriod": 1
+        }
+    }
+}

@@ -1,0 +1,402 @@
+@use '@/styles/breakpoints' as *;
+
+.header {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 24px;
+	text-align: center;
+
+	@include from(lg) {
+		gap: 16px;
+		margin-bottom: 48px;
+	}
+}
+
+.title {
+	margin: 0;
+	font-family: var(--font-heading), sans-serif;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 28px;
+	color: var(--text-main);
+
+	@include from(lg) {
+		font-size: var(--h2-size);
+		font-weight: var(--h2-weight);
+		line-height: var(--h2-line-height);
+	}
+}
+
+.subtitle {
+	margin: 0;
+	color: var(--text-secondary);
+	font-size: 16px;
+	line-height: 20px;
+
+	@include from(lg) {
+		font-size: 18px;
+		line-height: 24px;
+	}
+}
+
+.subtitleDesktop {
+	display: none;
+
+	@include from(lg) {
+		display: block;
+	}
+}
+
+.subtitleMobile {
+	display: block;
+
+	@include from(lg) {
+		display: none;
+	}
+}
+
+.layout {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+
+	@include from(lg) {
+		flex-direction: row;
+		align-items: stretch;
+		gap: 24px;
+	}
+}
+
+.cards {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	min-width: 0;
+}
+
+.cardItem {
+	display: flex;
+	min-width: 0;
+}
+
+.stack {
+	@include from(lg) {
+		.cards {
+			flex: 1 1 0;
+			align-self: stretch;
+		}
+
+		.cardItem {
+			flex: 1 1 0;
+		}
+
+		.calculator {
+			flex: 1 1 0;
+		}
+	}
+}
+
+.slider {
+	@include from(lg) {
+		flex-direction: column;
+
+		.cards {
+			flex-direction: row;
+			overflow-x: auto;
+			max-width: none;
+			scrollbar-width: none;
+
+			&::-webkit-scrollbar {
+				display: none;
+			}
+		}
+
+		.cardItem {
+			flex: 0 0 auto;
+		}
+
+		.calculator {
+			width: 100%;
+			padding: 32px;
+		}
+
+		.calculatorGrid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 24px;
+			align-items: start;
+		}
+
+		.controlsHead {
+			flex-direction: row-reverse;
+		}
+
+		.productTitle {
+			text-align: left;
+		}
+
+		.period {
+			flex: 0 0 auto;
+			width: min(100%, 344px);
+			align-items: flex-end;
+		}
+
+		.legend {
+			width: 100%;
+			text-align: right;
+		}
+
+		.metaWide {
+			display: flex;
+		}
+
+		.metaNarrow {
+			display: none;
+		}
+	}
+}
+
+.calculator {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+	padding: 16px;
+	border-radius: 16px;
+	background: var(--background-secondary);
+
+	@include from(lg) {
+		gap: 24px;
+		padding: 24px;
+	}
+}
+
+.tariffSelect {
+	@include from(lg) {
+		display: none;
+	}
+}
+
+.calculatorGrid {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+
+	@include from(lg) {
+		gap: 24px;
+	}
+}
+
+.controlsCol,
+.resultsCol {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+
+	@include from(lg) {
+		gap: 24px;
+	}
+}
+
+.controlsHead {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	order: 2;
+
+	@include from(lg) {
+		order: 1;
+		flex-direction: row;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 24px;
+	}
+}
+
+.amountField {
+	order: 1;
+
+	@include from(lg) {
+		order: 2;
+	}
+}
+
+.period {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+}
+
+.legend {
+	color: #7f8482;
+	font-size: 14px;
+	line-height: 20px;
+}
+
+.productTitle {
+	display: none;
+	margin: 0;
+	color: var(--text-secondary);
+	font-family: var(--font-heading), sans-serif;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 28px;
+	text-align: right;
+
+	@include from(lg) {
+		display: block;
+		flex-shrink: 0;
+		width: 196px;
+	}
+}
+
+.metaWide {
+	display: none;
+	flex-direction: column;
+	gap: 16px;
+	order: 3;
+}
+
+.metaNarrow {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.summary {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.summaryRow {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+
+.summaryItem {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 16px;
+	border-radius: 16px;
+	background: #fff;
+}
+
+.summaryTotal {
+	align-items: center;
+	padding: 24px 16px;
+	text-align: center;
+}
+
+.summaryValue {
+	font-family: var(--font-heading), sans-serif;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 28px;
+	color: var(--text-main);
+}
+
+.summaryTotalValue {
+	font-family: var(--font-heading), sans-serif;
+	font-size: 32px;
+	font-weight: 500;
+	line-height: 36px;
+	color: var(--text-main);
+
+	@include from(lg) {
+		font-size: 48px;
+		line-height: 56px;
+	}
+}
+
+.summaryLabel {
+	display: inline-flex;
+	gap: 4px;
+	align-items: center;
+	color: var(--text-secondary);
+	font-size: 16px;
+	line-height: 24px;
+
+	@include from(lg) {
+		font-size: 18px;
+	}
+}
+
+.helpButton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	padding: 0;
+	border: none;
+	background: transparent;
+	color: var(--text-secondary);
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 2px solid var(--button-focus-outline);
+		outline-offset: 2px;
+	}
+}
+
+.footnote {
+	color: var(--accent, #2d7d2f);
+	font-size: 18px;
+	line-height: 24px;
+}
+
+.actions {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+
+	@include from(lg) {
+		flex-direction: row;
+		gap: 24px;
+	}
+}
+
+.actionButton {
+	flex: 1;
+}
+
+.detailsButton {
+	display: none;
+
+	@include from(lg) {
+		display: inline-flex;
+	}
+}
+
+.footer {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+}
+
+.footerIcon {
+	flex-shrink: 0;
+	width: 48px;
+	height: 48px;
+}
+
+.footerText,
+.disclaimer {
+	margin: 0;
+	color: var(--text-secondary);
+	font-size: 14px;
+	line-height: 20px;
+}

@@ -8,11 +8,21 @@ interface ChipRadioProps {
     value: string
     onChange: (value: string) => void
     isWrap?: boolean
+    /** `pill` — тёмный active как в Private deposits. */
+    variant?: 'default' | 'pill'
     ariaLabel?: string
     className?: string
 }
 
-export default function ChipRadio({ options, value, onChange, ariaLabel, className, isWrap }: ChipRadioProps) {
+export default function ChipRadio({
+    options,
+    value,
+    onChange,
+    ariaLabel,
+    className,
+    isWrap,
+    variant = 'default'
+}: ChipRadioProps) {
     const itemRefs = useRef<Array<HTMLButtonElement | null>>([])
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -37,7 +47,7 @@ export default function ChipRadio({ options, value, onChange, ariaLabel, classNa
 
     return (
         <div
-            className={`${styles.chipRadio} ${isWrap ? styles.wrap : ''} ${className || ''}`}
+            className={`${styles.chipRadio} ${isWrap ? styles.wrap : ''} ${variant === 'pill' ? styles.pill : ''} ${className || ''}`}
             role="radiogroup"
             aria-label={ariaLabel}
         >

@@ -2,11 +2,11 @@
 
 > **Source of truth** для статуса работ. Любой новый чат: сначала прочитай этот файл (`@docs/roadmap.md`), бери задачу из **Next**, по завершении обнови статусы и **Changelog**.
 
-Обновлено: 2026-12-02
+Обновлено: 2026-12-08
 
 ## Next (что брать в работу)
 
-1. **Private Banking — следующие секции** по якорям после «Для тех, кто хочет большего».
+1. **Private Banking — следующие секции** по якорям после `#deposits` (вклады/накопления приняты в ветке `feature/private-banking-deposits`).
 2. **Курсы валют на главной** — пауза. UI по `bank_source` / `ind-homepage` (`#rates`); common JSON; модалка брони на FormFlow (mock submit). Потом SMS UX.
 3. Theme toggler / мелкий polish по TODO в layout.
 
@@ -29,7 +29,7 @@
 | Header / MobileMenu / Search в шапке | `done` | `src/components/layout/Header` |
 | Footer + city select | `done` | `src/components/layout/Footer` |
 | Theme toggler | `wip` | TODO в `src/app/layout.tsx` |
-| UI-kit (Button, Tabs, TextLink, Logo, Icons…) | `done` | Button (+ `glass`), ArrowRightLongIcon; калькуляторный набор: ChipRadio, Toggle, Field, Select (RAC), RangeSlider, RangeField, Tooltip, Switch. Стенд `/ui`. Helpers: `amountFormat`, `formatPeriod` |
+| UI-kit (Button, Tabs, TextLink, Logo, Icons…) | `done` | Button (+ `glass`), ArrowRightLongIcon; калькуляторный набор: ChipRadio, Toggle, Field, Select (RAC), RangeSlider, RangeField, Tooltip, Switch. Стенд `/ui`. Helpers: `amountFormat`, `formatPeriod`. Plain-вариант Field/Select/RangeField; `PrivateChevronIcon`, `HelpCircleIcon` |
 | Калькулятор вклада | `done` | `DepositCalculator` на главной; `content/common/depo.json` + тексты в `home.json`; расчёт LWD/ED; тогглер только `rub:cifra` |
 | Shared FormFlow / mock forms API | `done` | `FormFlow` + context; zod; stub SMS `123456`; `app/api/forms/*`; `?mock=error`; демо на `/ui` |
 | Cursor rules/skills | `done` | `.cursor/rules`, `.cursor/skills` |
@@ -57,9 +57,16 @@
 | Offices `/offices-and-atms` | `wip` | Заготовка маршрута |
 | Corporate `/corporate`, SBP, RKO | `wip` | На главной ЮЛ продукты через `CardLink`. Остальные маршруты — каркас |
 | 404 | `done` | `NotFound` + `content/pages/not-found.json` |
-| Private Banking `/private-banking` | `wip` | Hero `done`. Блок «Для тех, кто хочет большего»: closed + desktop scale-FLIP + mobile fullscreen sheet `done` (ветка). Затем секции по якорям |
+| Private Banking `/private-banking` | `wip` | Hero `done`. «Для тех, кто хочет большего» `done`. `#deposits` (вклады/накопления + калькулятор + модалка) `done` в ветке `feature/private-banking-deposits`. Далее — секции по якорям |
 
 ## Changelog (кратко, новые сверху)
+
+### 2026-12-08
+
+- Private Banking `#deposits`: секция вкладов/накоплений — карточки (stack / slider), калькулятор (`private-depo.json`), модалка условий, mobile fullscreen + desktop по контенту.
+- UI: `variant="plain"` у Field/Select/RangeField; `PrivateChevronIcon`, `HelpCircleIcon`; декор модалки (Vector SVG `::after`).
+- Контент: `content/pages/private/mainpage.json` deposits + covers в `public/assets/images/private/deposits/`.
+- Next: следующие якоря PB после `#deposits`.
 
 ### 2026-12-02
 

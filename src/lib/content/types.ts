@@ -147,12 +147,63 @@ export interface PrivateService {
     items: PrivateServiceItem[]
 }
 
+/** Витрина карточки вклада (не из private-depo — только презентация). */
+export interface PrivateDepositCardContent {
+    title: string
+    cover: ImageSource | null
+    highlight: {
+        prefix?: string | null
+        value: string
+        caption: string
+        footnote?: boolean
+    }
+    stats: { value: string; label: string }[]
+}
+
+/** Контент модалки «Подробные условия». */
+export interface PrivateDepositDetailsContent {
+    title: string
+    rows: { label: string; value: string }[]
+    tooltip?: string | null
+    ctaLabel: string
+}
+
+/** Продукт витрины; currency+id связывают с common/private-depo.json. */
+export interface PrivateDepositProductContent {
+    currency: string
+    id: string
+    card: PrivateDepositCardContent
+    details: PrivateDepositDetailsContent
+}
+
+/** Тексты UI калькулятора на странице. */
+export interface PrivateDepositsViewSection {
+    title: string
+    disclaimer: string
+    footerText: string
+    buttonLabel: string
+    buttonHref: string
+    detailsLabel: string
+    calculateLabel: string
+}
+
+/** Оболочка секции вкладов (тарифы calc — в common/private-depo.json). */
+export interface PrivateDepositsSection {
+    id: string
+    title: string
+    subtitle: string
+    subtitleMobile?: string
+    calc: PrivateDepositsViewSection
+    products: PrivateDepositProductContent[]
+}
+
 export interface PrivatePage {
     slug: string
     seo: Seo
     hero: PrivateHero
     anchors: PrivateAnchor[]
     services: PrivateService
+    deposits: PrivateDepositsSection
     partners: PrivatePartner[]
 }
 
@@ -470,6 +521,9 @@ export type DepoProduct = {
 }
 /** currency code → product id → настройки */
 export type DepositsConfig = Record<string, Record<string, DepoProduct>>
+
+/** Тарифы Private-вкладов — та же форма, что retail `depo.json`. */
+export type PrivateDepositsConfig = DepositsConfig
 
 /** Пара курсов: банк покупает / продаёт (с точки зрения клиента на проде: Купить / Продать). */
 export type ExchangeRatePair = {
