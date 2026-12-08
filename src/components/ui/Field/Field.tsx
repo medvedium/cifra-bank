@@ -15,6 +15,8 @@ interface FieldProps {
     isDisabled?: boolean
     isReadOnly?: boolean
     className?: string
+    /** `plain` — подпись сверху, поле без рамки (калькулятор Private). */
+    variant?: 'default' | 'plain'
 }
 
 const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
@@ -29,10 +31,33 @@ const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
         onFocus,
         isDisabled,
         isReadOnly,
-        className
+        className,
+        variant = 'default'
     },
     ref
 ) {
+    if (variant === 'plain') {
+        return (
+            <label className={`${styles.plain} ${className ? className : ''}`}>
+                <span className={styles.plainLabel}>{label}</span>
+                <input
+                    ref={ref}
+                    type={type ? type : 'text'}
+                    inputMode={inputMode}
+                    disabled={!!isDisabled}
+                    readOnly={!!isReadOnly}
+                    value={value}
+                    name={name}
+                    onChange={(e) => onChange(e.target.value)}
+                    onBlur={onBlur}
+                    onFocus={onFocus}
+                    className={styles.plainField}
+                    aria-label={label}
+                />
+            </label>
+        )
+    }
+
     return (
         <label className={`${styles.input} ${className ? className : ''}`}>
             <input

@@ -35,6 +35,7 @@ interface RangeFieldProps {
     isDisabled?: boolean
     isReadOnly?: boolean
     currency?: AmountCurrency
+    variant?: 'default' | 'plain'
 }
 
 export default function RangeField({
@@ -52,7 +53,8 @@ export default function RangeField({
     isDisabled,
     isReadOnly,
     ariaLabel,
-    currency
+    currency,
+    variant = 'default'
 }: RangeFieldProps) {
     const isMarksMode = Boolean(marks && marks.length > 0)
     const fieldRef = useRef<HTMLInputElement>(null)
@@ -132,7 +134,9 @@ export default function RangeField({
     }
 
     return (
-        <div className={`${styles.rangeField}${className ? ` ${className}` : ''}`}>
+        <div
+            className={`${styles.rangeField}${variant === 'plain' ? ` ${styles.plain}` : ''}${className ? ` ${className}` : ''}`}
+        >
             <Field
                 ref={fieldRef}
                 label={label}
@@ -145,6 +149,7 @@ export default function RangeField({
                 className={styles.rangeSliderInput}
                 isReadOnly={isReadOnly ?? isMarksMode}
                 isDisabled={isDisabled}
+                variant={variant}
             />
             <RangeSlider
                 value={value}

@@ -5,6 +5,7 @@ import {
     HomePage,
     Navigation,
     NotFoundPage,
+    PrivateDepositsConfig,
     PrivatePage,
     RatesConfig,
     SearchPage,
@@ -68,6 +69,10 @@ export async function getPrivateBankingPage(): Promise<PrivatePage> {
 // Получение настроек сайта
 export async function getDepo(): Promise<DepositsConfig> {
     return readJson<DepositsConfig>('common/depo.json')
+}
+
+export async function getPrivateDepo(): Promise<PrivateDepositsConfig> {
+    return readJson<PrivateDepositsConfig>('common/private-depo.json')
 }
 
 export async function getRates(): Promise<RatesConfig> {

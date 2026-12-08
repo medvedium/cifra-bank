@@ -1,0 +1,236 @@
+@use '@/styles/breakpoints' as *;
+
+.modal {
+	position: fixed;
+	inset: 0;
+	z-index: 1100;
+	display: flex;
+	align-items: stretch;
+	justify-content: center;
+	padding: 0;
+	background: var(--background-main, #f1eeea);
+
+	@include from(lg) {
+		align-items: flex-start;
+		justify-content: center;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: 32px;
+		background: rgba(25, 25, 25, 0.48);
+	}
+}
+
+.panel {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	height: 100%;
+	max-height: 100dvh;
+	overflow: hidden;
+	padding: 62px 24px 32px;
+	border-radius: 0;
+	background: var(--background-main, #f1eeea);
+
+	@include from(lg) {
+		width: min(100%, 940px);
+		height: auto;
+		max-height: none;
+		margin-block: auto;
+		padding: 80px 64px 32px;
+		border-radius: 16px;
+	}
+}
+
+/* Vector: absolute, не в потоке; якорь к низу + микро-заход под CTA */
+.decor {
+	position: absolute;
+	z-index: 0;
+	max-width: none;
+	pointer-events: none;
+	user-select: none;
+}
+
+.decorMobile {
+	left: -409px;
+	bottom: -499px;
+	width: 855px;
+	height: 787px;
+
+	@include from(lg) {
+		display: none;
+	}
+}
+
+.decorDesktop {
+	display: none;
+
+	@include from(lg) {
+		display: block;
+		left: -190px;
+		bottom: -690px;
+		width: 1191px;
+		height: 1096px;
+	}
+}
+
+.close {
+	position: absolute;
+	top: 8px;
+	left: 8px;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	padding: 12px;
+	border: none;
+	border-radius: 10px;
+	background: transparent;
+	color: var(--text-main);
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 2px solid var(--button-focus-outline);
+		outline-offset: 2px;
+	}
+}
+
+.title {
+	position: relative;
+	z-index: 1;
+	flex-shrink: 0;
+	margin: 0 0 24px;
+	font-family: var(--font-heading), sans-serif;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 28px;
+	color: var(--text-main);
+
+	@include from(lg) {
+		margin-bottom: 40px;
+		font-size: 32px;
+		line-height: 36px;
+	}
+}
+
+.rows {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 16px;
+	min-height: 0;
+	margin: 0 0 32px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+
+	@include from(lg) {
+		flex: 0 0 auto;
+		gap: 20px;
+		min-height: 0;
+		overflow: visible;
+	}
+}
+
+.row {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+
+	@include from(lg) {
+		display: grid;
+		grid-template-columns: 278px 1fr;
+		gap: 40px;
+		align-items: start;
+	}
+}
+
+.label {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+	color: var(--text-secondary);
+	font-size: 14px;
+	line-height: 20px;
+
+	@include from(lg) {
+		font-size: 16px;
+		line-height: 24px;
+	}
+}
+
+.helpButton {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	padding: 0;
+	border: none;
+	background: transparent;
+	color: var(--text-secondary);
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 2px solid var(--button-focus-outline);
+		outline-offset: 2px;
+	}
+}
+
+.value {
+	margin: 0;
+	color: var(--text-main);
+	font-size: 14px;
+	line-height: 20px;
+	white-space: pre-line;
+
+	@include from(lg) {
+		font-size: 18px;
+		line-height: 24px;
+	}
+}
+
+.cta {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	align-self: stretch;
+	gap: 12px;
+	width: 100%;
+	margin-top: auto;
+	padding: 10px 32px;
+	min-height: 44px;
+	border: 1px solid var(--accent, #2d7d2f);
+	border-radius: 16px;
+	background: transparent;
+	color: var(--accent, #2d7d2f);
+	font-family: var(--font-main), sans-serif;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 20px;
+	cursor: pointer;
+
+	@include from(lg) {
+		align-self: center;
+		width: auto;
+		gap: 16px;
+		margin-top: 0;
+		min-height: 64px;
+		padding: 20px 32px;
+		font-size: 18px;
+		line-height: 24px;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--button-focus-outline);
+		outline-offset: 2px;
+	}
+}
