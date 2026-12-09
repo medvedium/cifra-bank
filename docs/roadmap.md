@@ -2,11 +2,11 @@
 
 > **Source of truth** для статуса работ. Любой новый чат: сначала прочитай этот файл (`@docs/roadmap.md`), бери задачу из **Next**, по завершении обнови статусы и **Changelog**.
 
-Обновлено: 2026-12-08
+Обновлено: 2026-12-09
 
 ## Next (что брать в работу)
 
-1. **Private Banking — «Мультивалютная карта Мир Supreme»** после `#offers` (Figma `2689:33094` «cards»; ветка `feature/private-banking-mir-supreme`).
+1. **Private Banking — «Партнеры Lifestyle»** после `#cards` на `/private-banking` (заглушка на странице; ветка `feature/private-banking-partners`).
 2. **Курсы валют на главной** — пауза. UI по `bank_source` / `ind-homepage` (`#rates`); common JSON; модалка брони на FormFlow (mock submit). Потом SMS UX.
 3. Theme toggler / мелкий polish по TODO в layout.
 
@@ -57,9 +57,15 @@
 | Offices `/offices-and-atms` | `wip` | Заготовка маршрута |
 | Corporate `/corporate`, SBP, RKO | `wip` | На главной ЮЛ продукты через `CardLink`. Остальные маршруты — каркас |
 | 404 | `done` | `NotFound` + `content/pages/not-found.json` |
-| Private Banking `/private-banking` | `wip` | Hero / «Для тех, кто хочет большего» / `#deposits` / `#offers` — `done`. Далее — карта Мир Supreme |
+| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` (Мир Supreme) — `done`. Далее — партнеры Lifestyle |
 
 ## Changelog (кратко, новые сверху)
+
+### 2026-12-09
+
+- Private Banking `#cards` принят: «Мультивалютная карта Мир Supreme» — картинка + 5 фич (`PrivateIcon`) + CTA `#request`; desktop ряд / mobile `column-reverse`. Ветка `feature/private-banking-mir-supreme`.
+- Контент в `mainpage.json` (`cards`); типы `PrivateCardsSection`; иконки `diagram` / `cash` / `percent` / `umbrella` / `convert` в `PrivateIcons`.
+- CTA: `useIsMobile` → `size` medium/large; ассет `public/assets/images/private/cards/img-private-mir-supreme.png`.
 
 ### 2026-12-08
 

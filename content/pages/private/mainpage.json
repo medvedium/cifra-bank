@@ -824,6 +824,42 @@
             }
         ]
     },
+    "cards": {
+        "id": "cards",
+        "title": "Мультивалютная карта <br />Мир Supreme",
+        "image": {
+            "src": "/assets/images/private/cards/img-private-mir-supreme.png",
+            "width": 404,
+            "height": 414,
+            "alt": "Мультивалютная карта Мир Supreme"
+        },
+        "features": [
+            {
+                "icon": "diagram",
+                "title": "Неограниченный кэшбэк акциями"
+            },
+            {
+                "icon": "cash",
+                "title": "Повышенный лимит снятия наличных"
+            },
+            {
+                "icon": "percent",
+                "title": "Повышенные ставки по вкладам"
+            },
+            {
+                "icon": "umbrella",
+                "title": "Программы страхования"
+            },
+            {
+                "icon": "convert",
+                "title": "Конвертация валют внутри одной карты"
+            }
+        ],
+        "cta": {
+            "label": "Открыть карту",
+            "href": "#request"
+        }
+    },
     "partners": [
         {
             "slug": "yuridicheskie-uslugi-i-nalogovyy-konsalting",

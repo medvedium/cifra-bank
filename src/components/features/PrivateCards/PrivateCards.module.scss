@@ -1,0 +1,78 @@
+@use '@/styles/breakpoints' as *;
+
+.wrapper {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 24px;
+
+    @include from(lg) {
+        flex-direction: row;
+    }
+}
+
+.image {
+    display: flex;
+    justify-content: center;
+}
+
+.title {
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 500;
+    font-family: var(--font-heading), sans-serif;
+    text-align: center;
+
+    @include from(lg) {
+        text-align: left;
+        font-size: 48px;
+	    line-height: 58px;
+    }
+}
+
+.list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 32px 0 0;
+	list-style: none;
+	padding: 0;
+
+    @include from(lg) {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 48px fluid(48px, 80px, 991px, 1200px);
+        margin-top: 48px;
+    }
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 16px;
+
+    @include from(lg) {
+        font-size: 18px;
+    }
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+
+    @include from(lg) {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+.buttonBlock {
+    @include until(lg) {
+        margin-top: 24px;
+    }
+}
+
+.button {
+    width: 100%;
+}
