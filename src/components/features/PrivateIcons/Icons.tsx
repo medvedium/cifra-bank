@@ -2,7 +2,7 @@ import type { SVGProps } from 'react'
 
 type IconProps = SVGProps<SVGSVGElement>
 
-function LotusIcon({className, ...props}: IconProps) {
+function LotusIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -21,7 +21,7 @@ function LotusIcon({className, ...props}: IconProps) {
     )
 }
 
-function ShieldIcon({className, ...props}: IconProps) {
+function ShieldIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -40,7 +40,7 @@ function ShieldIcon({className, ...props}: IconProps) {
     )
 }
 
-function MedicineIcon({className, ...props}: IconProps) {
+function MedicineIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -59,7 +59,7 @@ function MedicineIcon({className, ...props}: IconProps) {
     )
 }
 
-function PlaneIcon({className, ...props}: IconProps) {
+function PlaneIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -78,7 +78,7 @@ function PlaneIcon({className, ...props}: IconProps) {
     )
 }
 
-function CaseIcon({className, ...props}: IconProps) {
+function CaseIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -97,7 +97,7 @@ function CaseIcon({className, ...props}: IconProps) {
     )
 }
 
-function PersonIcon({className, ...props}: IconProps) {
+function PersonIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -124,7 +124,7 @@ function PersonIcon({className, ...props}: IconProps) {
     )
 }
 
-function JudgeIcon({className, ...props}: IconProps) {
+function JudgeIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -143,7 +143,7 @@ function JudgeIcon({className, ...props}: IconProps) {
     )
 }
 
-function DocumentIcon({className, ...props}: IconProps) {
+function DocumentIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -162,7 +162,7 @@ function DocumentIcon({className, ...props}: IconProps) {
     )
 }
 
-function GearIcon({className, ...props}: IconProps) {
+function GearIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -181,7 +181,7 @@ function GearIcon({className, ...props}: IconProps) {
     )
 }
 
-function HandshakeIcon({className, ...props}: IconProps) {
+function HandshakeIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -200,7 +200,7 @@ function HandshakeIcon({className, ...props}: IconProps) {
     )
 }
 
-function TaxiIcon({className, ...props}: IconProps) {
+function TaxiIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -219,7 +219,7 @@ function TaxiIcon({className, ...props}: IconProps) {
     )
 }
 
-function PinIcon({className, ...props}: IconProps) {
+function PinIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -238,7 +238,7 @@ function PinIcon({className, ...props}: IconProps) {
     )
 }
 
-function FreeIcon({className, ...props}: IconProps) {
+function FreeIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -257,7 +257,7 @@ function FreeIcon({className, ...props}: IconProps) {
     )
 }
 
-function BellIcon({className, ...props}: IconProps) {
+function BellIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -276,7 +276,7 @@ function BellIcon({className, ...props}: IconProps) {
     )
 }
 
-function ClockIcon({className, ...props}: IconProps) {
+function ClockIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -295,7 +295,7 @@ function ClockIcon({className, ...props}: IconProps) {
     )
 }
 
-function EarthIcon({className, ...props}: IconProps) {
+function EarthIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -314,7 +314,7 @@ function EarthIcon({className, ...props}: IconProps) {
     )
 }
 
-function ExchangeIcon({className, ...props}: IconProps) {
+function ExchangeIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -333,7 +333,7 @@ function ExchangeIcon({className, ...props}: IconProps) {
     )
 }
 
-function ArmchairIcon({className, ...props}: IconProps) {
+function ArmchairIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -352,7 +352,7 @@ function ArmchairIcon({className, ...props}: IconProps) {
     )
 }
 
-function SearchIcon({className, ...props}: IconProps) {
+function SearchIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -371,7 +371,7 @@ function SearchIcon({className, ...props}: IconProps) {
     )
 }
 
-function PeopleIcon({className, ...props}: IconProps) {
+function PeopleIcon({ className, ...props }: IconProps) {
     return (
         <svg
             className={className}
@@ -428,6 +428,111 @@ function CoinsIcon({ className, ...props }: IconProps) {
     )
 }
 
+function DiagramIcon({ className, ...props }: IconProps) {
+    return (
+        <svg
+            className={className}
+            width="50"
+            height="50"
+            viewBox="0 0 50 50"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            {...props}
+        >
+            <path
+                d="M12.3294 1.26706C6.21985 1.26706 1.26706 6.21985 1.26706 12.3294V35.2053L14.5776 22.3754L23.5096 29.9911L40.6107 13.3285L35.6732 14.235L35.4444 12.9888L43.3465 11.538L41.8953 18.8647L40.6524 18.6186L41.5265 14.2052L23.5665 31.7048L14.6297 24.085L1.26706 36.9652V48.7329H37.6706C43.7801 48.7329 48.7329 43.7801 48.7329 37.6706V1.26706H12.3294ZM0 12.3294C0 5.52008 5.52008 0 12.3294 0H50V37.6706C50 44.4799 44.4799 50 37.6706 50H0V12.3294Z"
+                fillRule="evenodd"
+                clipRule="evenodd"
+                fill="currentColor"
+            />
+        </svg>
+    )
+}
+
+function CashIcon({ className, ...props }: IconProps) {
+    return (
+        <svg
+            className={className}
+            width="50"
+            height="50"
+            viewBox="0 0 50 50"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            {...props}
+        >
+            <path
+                d="M12.3294 1.26706C6.21985 1.26706 1.26706 6.21985 1.26706 12.3294V48.7329H37.6706C43.7801 48.7329 48.7329 43.7801 48.7329 37.6706V1.26706H12.3294ZM0 12.3294C0 5.52008 5.52008 0 12.3294 0H50V37.6706C50 44.4799 44.4799 50 37.6706 50H0V12.3294ZM40.0729 11.501H9.85852V10.2339H40.0729V11.501ZM9.22499 14.6199H40.7065V30.5068H25.1462V38.1571L26.3726 35.4591L27.5261 35.9834L24.5127 42.6129L21.4993 35.9834L22.6528 35.4591L23.8791 38.1571V30.5068H9.22499V14.6199ZM10.492 15.8869V20.0254C10.5578 20.0189 10.6303 20.0085 10.7089 19.9928C11.1822 19.8982 11.9256 19.6003 12.8219 18.7041C13.7191 17.8068 14.1582 16.9202 14.3745 16.2714C14.421 16.1317 14.4573 16.0028 14.4856 15.8869H10.492ZM15.7814 15.8869C15.7407 16.1049 15.6769 16.371 15.5765 16.6721C15.3054 17.4852 14.7699 18.548 13.7178 19.6C12.6648 20.6531 11.7025 21.0863 10.9574 21.2353C10.7883 21.2691 10.6326 21.2878 10.492 21.2962V23.9504C10.71 23.9911 10.9761 24.055 11.2772 24.1553C12.0904 24.4264 13.1531 24.962 14.2051 26.014C15.2582 27.0671 15.6914 28.0293 15.8404 28.7744C15.8742 28.9435 15.8929 29.0992 15.9013 29.2398H34.1161C34.1216 29.1777 34.1298 29.1026 34.1423 29.0156C34.1775 28.7691 34.2465 28.427 34.3816 28.0216C34.6527 27.2084 35.1883 26.1457 36.2403 25.0936C37.2934 24.0406 38.2556 23.6074 39.0007 23.4584C39.1592 23.4267 39.3059 23.4082 39.4394 23.3991V21.1932C39.2319 21.1523 38.9845 21.0908 38.7076 20.9985C37.8944 20.7275 36.8317 20.1919 35.7796 19.1398C34.7266 18.0868 34.2934 17.1245 34.1444 16.3794C34.1084 16.1993 34.0895 16.0345 34.082 15.8869H15.7814ZM35.3518 15.8869C35.358 15.9598 35.3689 16.0413 35.3868 16.1309C35.4815 16.6042 35.7793 17.3476 36.6756 18.2439C37.5728 19.1411 38.4594 19.5802 39.1083 19.7965C39.2269 19.836 39.3377 19.8682 39.4394 19.8943V15.8869H35.3518ZM39.4394 24.671C39.3809 24.6776 39.3174 24.6872 39.2492 24.7008C38.7759 24.7955 38.0325 25.0933 37.1363 25.9896C36.239 26.8868 35.7999 27.7734 35.5837 28.4222C35.4752 28.7477 35.4223 29.0149 35.3966 29.1948C35.3944 29.2104 35.3923 29.2254 35.3905 29.2398H39.4394V24.671ZM14.6305 29.2398C14.624 29.174 14.6136 29.1015 14.5979 29.0229C14.5033 28.5496 14.2055 27.8062 13.3092 26.91C12.4119 26.0127 11.5253 25.5736 10.8765 25.3573C10.7368 25.3108 10.6079 25.2745 10.492 25.2462V29.2398H14.6305Z"
+                fillRule="evenodd"
+                clipRule="evenodd"
+                fill="currentColor"
+            />
+        </svg>
+    )
+}
+
+function PercentIcon({ className, ...props }: IconProps) {
+    return (
+        <svg
+            className={className}
+            width="50"
+            height="50"
+            viewBox="0 0 50 50"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            {...props}
+        >
+            <path
+                d="M12.3294 1.26706C6.21985 1.26706 1.26706 6.21985 1.26706 12.3294V48.7329H37.6706C43.7801 48.7329 48.7329 43.7801 48.7329 37.6706V1.26706H12.3294ZM0 12.3294C0 5.52008 5.52008 0 12.3294 0H50V37.6706C50 44.4799 44.4799 50 37.6706 50H0V12.3294ZM38.1185 12.7774L12.7774 38.1185L11.8815 37.2226L37.2226 11.8815L38.1185 12.7774ZM18.1774 13.4503C15.2975 13.4503 12.963 15.7849 12.963 18.6647C12.963 21.5446 15.2975 23.8791 18.1774 23.8791C21.0572 23.8791 23.3918 21.5446 23.3918 18.6647C23.3918 15.7849 21.0572 13.4503 18.1774 13.4503ZM11.6959 18.6647C11.6959 15.0851 14.5978 12.1832 18.1774 12.1832C21.757 12.1832 24.6589 15.0851 24.6589 18.6647C24.6589 22.2443 21.757 25.1462 18.1774 25.1462C14.5978 25.1462 11.6959 22.2443 11.6959 18.6647ZM31.8226 27.0955C28.9428 27.0955 26.6082 29.4301 26.6082 32.3099C26.6082 35.1898 28.9428 37.5244 31.8226 37.5244C34.7025 37.5244 37.037 35.1898 37.037 32.3099C37.037 29.4301 34.7025 27.0955 31.8226 27.0955ZM25.3411 32.3099C25.3411 28.7303 28.243 25.8285 31.8226 25.8285C35.4022 25.8285 38.3041 28.7303 38.3041 32.3099C38.3041 35.8896 35.4022 38.7914 31.8226 38.7914C28.243 38.7914 25.3411 35.8896 25.3411 32.3099Z"
+                fillRule="evenodd"
+                clipRule="evenodd"
+                fill="currentColor"
+            />
+        </svg>
+    )
+}
+
+function UmbrellaIcon({ className, ...props }: IconProps) {
+    return (
+        <svg
+            className={className}
+            width="50"
+            height="50"
+            viewBox="0 0 50 50"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            {...props}
+        >
+            <path
+                d="M12.3294 1.26706C6.21985 1.26706 1.26706 6.21985 1.26706 12.3294V48.7329H24.3665L24.3665 26.5744C24.0718 25.8582 22.8831 24.6589 20.9177 24.6589C18.7817 24.6589 17.9282 25.3997 17.5851 25.8639L17.045 26.5945L16.5461 25.8352C16.2911 25.4471 15.7847 24.9714 15.1347 24.5496C14.4904 24.1316 13.7637 23.8047 13.1075 23.6716C12.019 23.4507 11.1827 23.5658 10.5222 23.8236C9.85402 24.0844 9.32632 24.5065 8.88203 24.9574L7.56578 26.293L7.80233 24.4328C8.13508 21.816 9.39918 17.9197 12.1232 14.6641C14.8653 11.3869 19.0797 8.77193 25.2401 8.77193C31.4019 8.77193 35.5404 11.3885 38.1846 14.6734C40.8094 17.9343 41.9502 21.835 42.1999 24.4525L42.3434 25.9571L41.1699 25.0045C41.0498 24.9071 40.9284 24.8017 40.8026 24.6924C40.0251 24.0177 39.0795 23.1969 37.2468 23.1969C36.7055 23.1969 36.0505 23.5251 35.4014 24.0803C34.7681 24.622 34.2397 25.2956 33.9567 25.7982L33.5439 26.5312L32.9534 25.932C32.0958 25.0618 30.3942 24.2243 28.7578 24.6394C27.1074 25.0581 26.202 25.8539 25.6335 26.6572L25.6335 48.7329H37.6706C43.7801 48.7329 48.7329 43.7801 48.7329 37.6706V1.26706H12.3294ZM25.0843 25.3231C25.8152 24.5253 26.8682 23.8116 28.4462 23.4113C30.3013 22.9407 32.1102 23.6523 33.2712 24.5324C33.6202 24.0546 34.0713 23.5507 34.5777 23.1175C35.3054 22.495 36.2512 21.9298 37.2468 21.9298C38.8087 21.9298 39.9049 22.4388 40.6939 22.9816C40.2234 20.7124 39.1491 17.8924 37.1975 15.4679C34.7749 12.4581 30.9889 10.039 25.2401 10.039C19.49 10.039 15.6198 12.4597 13.095 15.4772C11.0688 17.8987 9.9046 20.7128 9.35952 22.9802C9.57709 22.8552 9.81062 22.7412 10.0615 22.6433C10.9618 22.2919 12.0466 22.1634 13.3595 22.4298C14.2102 22.6025 15.0844 23.0066 15.8244 23.4867C16.3028 23.7972 16.7501 24.1557 17.1104 24.5301C17.8374 23.9112 19.0205 23.3918 20.9177 23.3918C22.8636 23.3918 24.3171 24.3269 25.0843 25.3231ZM0 12.3294C0 5.52008 5.52008 0 12.3294 0H50V37.6706C50 44.4799 44.4799 50 37.6706 50H0V12.3294Z"
+                fillRule="evenodd"
+                clipRule="evenodd"
+                fill="currentColor"
+            />
+        </svg>
+    )
+}
+
+function ConvertIcon({ className, ...props }: IconProps) {
+    return (
+        <svg
+            className={className}
+            width="50"
+            height="50"
+            viewBox="0 0 50 50"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            {...props}
+        >
+            <path
+                d="M12.3294 1.26706C6.21985 1.26706 1.26706 6.21985 1.26706 12.3294V48.7329H16.0819V18.1782L14.8555 20.8762L13.702 20.3519L16.7154 13.7224L19.7288 20.3519L18.5753 20.8762L17.3489 18.1782V48.7329H37.6706C43.7801 48.7329 48.7329 43.7801 48.7329 37.6706V1.26706H32.9435L32.9435 31.3345L34.1698 28.6365L35.3233 29.1608L32.3099 35.7902L29.2965 29.1608L30.45 28.6365L31.6764 31.3345L31.6764 1.26706H12.3294ZM0 12.3294C0 5.52008 5.52008 0 12.3294 0H50V37.6706C50 44.4799 44.4799 50 37.6706 50H0V12.3294Z"
+                fillRule="evenodd"
+                clipRule="evenodd"
+                fill="currentColor"
+            />
+        </svg>
+    )
+}
+
 const privateIcons = {
     lotus: LotusIcon,
     shield: ShieldIcon,
@@ -450,13 +555,24 @@ const privateIcons = {
     search: SearchIcon,
     people: PeopleIcon,
     gold: GoldIcon,
-    coins: CoinsIcon
+    coins: CoinsIcon,
+    diagram: DiagramIcon,
+    cash: CashIcon,
+    percent: PercentIcon,
+    umbrella: UmbrellaIcon,
+    convert: ConvertIcon
 } as const
 
 export type PrivateIconName = keyof typeof privateIcons
 
 export function PrivateIcon({ name, className }: { name: string; className?: string }) {
     const Cmp = privateIcons[name as PrivateIconName]
-    if (!Cmp) return <span className={className} aria-hidden />
+    if (!Cmp)
+        return (
+            <span
+                className={className}
+                aria-hidden
+            />
+        )
     return <Cmp className={className} />
 }

@@ -6,6 +6,7 @@ import HeroPrivate from '@/components/features/HeroPrivate'
 import PrivateServices from '@/components/features/PrivateServices'
 import PrivateDeposits from '@/components/features/PrivateDeposits'
 import PrivateOffers from '@/components/features/PrivateOffers'
+import PrivateCards from '@/components/features/PrivateCards'
 
 export async function generateMetadata(): Promise<Metadata> {
     const page = await getPrivateBankingPage()
@@ -43,9 +44,9 @@ export default async function Home() {
                     <PrivateOffers content={page.offers} />
                 </div>
             </section>
-            <section className="section">
+            <section className="section" id={page.cards.id}>
                 <div className="container">
-                    <h2 className="section-title">Мультивалютная карта Мир Supreme</h2>
+                    <PrivateCards content={page.cards} />
                 </div>
             </section>
             <section className="section">

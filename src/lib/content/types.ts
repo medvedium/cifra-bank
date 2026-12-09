@@ -242,6 +242,19 @@ export interface PrivateOffersSection {
     items: PrivateOfferCardContent[]
 }
 
+export interface PrivateCardsFeature {
+    icon: string
+    title: string
+}
+
+export interface PrivateCardsSection {
+    id: string
+    title: string
+    image: ImageSource
+    features: PrivateCardsFeature[]
+    cta: PrivateOfferCta
+}
+
 export interface PrivatePage {
     slug: string
     seo: Seo
@@ -250,6 +263,7 @@ export interface PrivatePage {
     services: PrivateService
     deposits: PrivateDepositsSection
     offers: PrivateOffersSection
+    cards: PrivateCardsSection
     partners: PrivatePartner[]
 }
 
@@ -292,6 +306,7 @@ export interface ImageSource {
     src: string
     width: number
     height: number
+    alt?: string
 }
 
 export interface HeroImage {
