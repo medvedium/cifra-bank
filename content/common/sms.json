@@ -1,0 +1,22 @@
+{
+    "sms_console": "",
+    "sms_code_length": "6",
+    "sms_diff_limit": "10",
+    "sms_resend_limit": "60",
+    "sms_try_count": "3",
+    "sms_try_limit": "300",
+    "sms_errors_nopage": "Нет отметки открытия страницы",
+    "sms_errors_resend": "Время до повторной отправки меньше допустимого",
+    "sms_errors_phoneempty": "Пустой номер телефона",
+    "sms_errors_smstime": "Время до первой отправки меньше допустимого",
+    "sms_errors_noattempts": "Попытки закончились",
+    "sms_errors_phonewrong": "Код привязан к другому номеру телефона",
+    "sms_errors_codeexpired": "Код просрочен",
+    "sms_errors_codeempty": "Введите код из СМС",
+    "sms_errors_codeshort": "Неверная длина кода",
+    "sms_errors_codewrong": "Вы ввели неверный смс-код. Просьба проверить код из сообщения и ввести его еще раз",
+    "sms_errors_phoneformat": "Неверный формат номера телефона",
+    "sms_errors_checkerror": "Проверки не пройдены",
+    "sms_errors_norequest": "Пустой запрос",
+    "sms_errors_oprosresend": "Вы уже оставляли отзыв"
+}

@@ -12,6 +12,11 @@ type Props = {
     phoneField?: string
     successTitle?: string
     errorTitle?: string
+    smsRequired?: boolean
+    additionalStep?: ReactNode
+    resendDelay?: number
+    codeLifetime?: number
+    maxAttempts?: number
     children: ReactNode
 }
 
@@ -20,9 +25,14 @@ export default function FormFlow({
     phoneField = 'tel',
     successTitle,
     errorTitle,
+    smsRequired = true,
+    additionalStep,
+    resendDelay,
+    codeLifetime,
+    maxAttempts,
     children
 }: Props) {
-    const flow = useFormFlow({ formId, phoneField })
+    const flow = useFormFlow({ formId, phoneField, smsRequired, hasAdditionalStep: Boolean(additionalStep), resendDelay, codeLifetime, maxAttempts })
 
     return (
         <FormFlowContext.Provider value={flow}>
@@ -32,10 +42,17 @@ export default function FormFlow({
                 <FormFlowResultStep successTitle={successTitle} errorTitle={errorTitle} />
             ) : null}
 
+            {flow.step === 'additional' ? (
+                <>
+                    {flow.flowError ? <p role="alert">{flow.flowError}</p> : null}
+                    {additionalStep}
+                </>
+            ) : null}
+
             {flow.step === 'fields' ? (
                 <>
                     {flow.flowError ? (
-                        <p style={{ color: 'var(--text-red)' }}>{flow.flowError}</p>
+                        <p role="alert" style={{ color: 'var(--text-red)' }}>{flow.flowError}</p>
                     ) : null}
                     {children}
                 </>

@@ -2,29 +2,32 @@ import { CheckSmsPayload, FormApiResponse, FormClient, SendSmsPayload, SubmitFor
 import { withMockQuery } from '@/lib/forms/mockFlags'
 
 async function postJson(url: string, body: unknown): Promise<FormApiResponse> {
-    const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(body)
-    })
-
-    const data = (await res.json().catch(() => null)) as FormApiResponse | null
-
-    if (!data || (data.status !== 'ok' && data.status !== 'error')) {
-        return { status: 'error', error: 'Что-то пошло не так. Попробуйте ещё раз' }
+    try {
+        const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(body)
+        })
+        const data = (await res.json().catch(() => null)) as FormApiResponse | null
+        if (data && (data.status === 'error' || (res.ok && data.status === 'ok'))) return data
+    } catch {
+        // Network errors must not expose request data.
     }
-
-    return data
+    return { status: 'error', error: 'Что-то пошло не так. Попробуйте ещё раз' }
 }
 
 
 export const formClient: FormClient = {
+    presendSms(payload: SendSmsPayload) {
+        return postJson(withMockQuery('/api/forms/presend-sms', 'presendSms'), payload)
+    },
+
     sendSms(payload: SendSmsPayload) {
-        return postJson('/api/forms/send-sms', payload)
+        return postJson(withMockQuery('/api/forms/send-sms', 'sendSms'), payload)
     },
 
     checkSms(payload: CheckSmsPayload) {
-        return postJson('/api/forms/check-sms', payload)
+        return postJson(withMockQuery('/api/forms/check-sms', 'checkSms'), payload)
     },
 
     submit(payload: SubmitFormPayload) {

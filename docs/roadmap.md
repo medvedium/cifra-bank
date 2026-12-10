@@ -6,8 +6,9 @@
 
 ## Next (что брать в работу)
 
-1. Private Banking — реализовать форму консультации в секции `#request`.
+1. Private Banking — получить макеты и реализовать форму консультации в секции `#request`.
 2. **Курсы валют на главной** — пауза. UI по `bank_source` / `ind-homepage` (`#rates`); common JSON; модалка брони на FormFlow (mock submit). Потом SMS UX.
+3. Формы — согласовать серверный контракт и защищённую привязку СМС к заявке перед реальной интеграцией.
 
 Порядок можно менять; в чате явно скажи, если берёшь не первый пункт.
 
@@ -30,7 +31,7 @@
 | Theme toggler | `wip` | TODO в `src/app/layout.tsx` |
 | UI-kit (Button, Tabs, TextLink, Logo, Icons…) | `done` | Button (+ `glass`), ArrowRightLongIcon; калькуляторный набор: ChipRadio, Toggle, Field, Select (RAC), RangeSlider, RangeField, Tooltip, Switch. Стенд `/ui`. Helpers: `amountFormat`, `formatPeriod`. Plain-вариант Field/Select/RangeField; `PrivateChevronIcon`, `HelpCircleIcon` |
 | Калькулятор вклада | `done` | `DepositCalculator` на главной; `content/common/depo.json` + тексты в `home.json`; расчёт LWD/ED; тогглер только `rub:cifra` |
-| Shared FormFlow / mock forms API | `done` | `FormFlow` + context; zod; stub SMS `123456`; `app/api/forms/*`; `?mock=error`; демо на `/ui` |
+| Shared FormFlow / mock forms API | `wip` | Демо `/ui`: presend → SMS → результат, необязательный шаг после СМС и ошибки mock API; реальная интеграция не подключена |
 | Cursor rules/skills | `done` | `.cursor/rules`, `.cursor/skills` |
 | Типографика | `done` | `fluid` 768–1440 в `:root`; line-height `1.3`; Header 6 Bold; caption desktop 14. Hero: заголовок h1, текст t1, бейдж t4 |
 | Static export (`build:static`) | `done` | Скрипт в `package.json` |
@@ -61,6 +62,10 @@
 ## Changelog (кратко, новые сверху)
 
 ### 2026-12-10
+
+- FormFlow: лимит попыток, срок действия кода и задержка повтора берутся из `content/common/sms.json`; подтверждение и повтор взаимно исключаются.
+
+- FormFlow: демо с предварительной проверкой, повторной отправкой СМС, дополнительным шагом и управляемыми ошибками заглушек; ветка `feature/forms-architecture`.
 
 - Private Banking: пути к мобильному и desktop изображениям баннера вынесены в контент.
 
