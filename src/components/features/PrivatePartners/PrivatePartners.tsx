@@ -41,11 +41,7 @@ export default function PrivatePartners({ partners, title, subtitle }: { partner
                     <SwiperSlide key={partner.slug} className={styles.slide}>
                         <Link className={styles.card} href={`/partners/${partner.slug}`}>
                             <span className={styles.cover} style={{ backgroundImage: `linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55)), url("${partner.cover}")` }} />
-                            {partner.partnerName === 'Whitewill' ? (
-                                <span className={styles.whitewill}>
-                                    <Image src={partner.logo} width={29} height={26} alt="" />
-                                </span>
-                            ) : <Image className={styles.logo} src={partner.logo} width={56} height={56} alt="" />}
+                            <Image className={styles.logo} src={partner.logo} width={56} height={56} alt="" />
                             <span className={styles.cardTitle}>{partner.title}</span>
                         </Link>
                     </SwiperSlide>
