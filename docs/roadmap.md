@@ -6,7 +6,7 @@
 
 ## Next (что брать в работу)
 
-1. Private Banking — получить макеты и реализовать форму консультации в секции `#request`.
+1. Private UI-kit (Input / Checkbox / Button) по макету DS Private → подключить в `#request`; затем FormFlow + SMS. Ветка `feature/private-banking-request`.
 2. **Курсы валют на главной** — пауза. UI по `bank_source` / `ind-homepage` (`#rates`); common JSON; модалка брони на FormFlow (mock submit). Потом SMS UX.
 3. Формы — согласовать серверный контракт и защищённую привязку СМС к заявке перед реальной интеграцией.
 
@@ -57,11 +57,13 @@
 | Offices `/offices-and-atms` | `wip` | Заготовка маршрута |
 | Corporate `/corporate`, SBP, RKO | `wip` | На главной ЮЛ продукты через `CardLink`. Остальные маршруты — каркас |
 | 404 | `done` | `NotFound` + `content/pages/not-found.json` |
-| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер. Форма консультации и страницы партнеров — заглушки |
+| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер. `#request` секция-каркас + JSON; дальше Private UI-kit и FormFlow. Страницы партнёров — заглушки |
 
 ## Changelog (кратко, новые сверху)
 
 ### 2026-12-10
+
+- Private `#request`: секция «Получить консультацию» по `Form_банк` (JSON, типы, `PrivateRequest`, декор); FormFlow пока не подключён. Ветка `feature/private-banking-request`.
 
 - Private `#partners`: логотип Whitewill заменён на полный SVG с кругом (как у остальных партнёров); убраны special-case в `PrivatePartners` (обёртка `.whitewill`, размер 29×26). Ветка `fix/private-partners-whitewill`.
 

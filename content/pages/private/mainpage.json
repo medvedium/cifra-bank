@@ -884,6 +884,44 @@
             "desktop": "/assets/images/private/banner/desktop.webp"
         }
     },
+    "request": {
+        "id": "request",
+        "title": "Получить консультацию",
+        "description": "Оставьте свои контакты, и наш специалист перезвонит в ближайшее время",
+        "fields": [
+            { "name": "firstname", "label": "Ваше имя", "type": "text" },
+            { "name": "tel", "label": "Номер телефона", "type": "tel" },
+            { "name": "email", "label": "Email", "type": "email" }
+        ],
+        "consents": [
+            {
+                "name": "privacy",
+                "required": true,
+                "defaultChecked": false,
+                "parts": [
+                    { "text": "Принимаю " },
+                    { "text": "политику конфиденциальности", "href": "/personal-data-policy" },
+                    { "text": " и даю согласие на " },
+                    { "text": "обработку моих персональных данных", "href": "/personal-data-policy" }
+                ]
+            },
+            {
+                "name": "marketing",
+                "required": false,
+                "defaultChecked": true,
+                "parts": [
+                    { "text": "Подтверждаю свое " },
+                    { "text": "согласие", "href": "/personal-data-policy" },
+                    { "text": " на получение информации о продуктах и услугах Банка по СМС и E-mail" }
+                ]
+            }
+        ],
+        "submitLabel": "Отправить заявку",
+        "decor": {
+            "left": "/assets/images/private/request/deco-left.svg",
+            "right": "/assets/images/private/request/deco-right.svg"
+        }
+    },
     "partnersTitle": "Партнеры Lifestyle",
     "partnersSubtitle": "Воспользуйтесь преимуществами обслуживания от партнеров вместе с Цифра Private Banking",
     "partners": [

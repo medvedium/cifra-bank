@@ -178,6 +178,37 @@ export interface PrivateBannerContent {
     }
 }
 
+export type PrivateRequestConsentPart = {
+    text: string
+    href?: string
+}
+
+export type PrivateRequestConsent = {
+    name: string
+    required?: boolean
+    defaultChecked?: boolean
+    parts: PrivateRequestConsentPart[]
+}
+
+export type PrivateRequestField = {
+    name: string
+    label: string
+    type?: 'text' | 'tel' | 'email'
+}
+
+export interface PrivateRequestSection {
+    id: string
+    title: string
+    description: string
+    fields: PrivateRequestField[]
+    consents: PrivateRequestConsent[]
+    submitLabel: string
+    decor: {
+        left: string
+        right: string
+    }
+}
+
 export interface PrivatePage {
     slug: string
     seo: Seo
@@ -188,6 +219,7 @@ export interface PrivatePage {
     offers: PrivateOffersSection
     cards: PrivateCardsSection
     banner: PrivateBannerContent
+    request: PrivateRequestSection
     partnersTitle: string
     partnersSubtitle: string
     partners: PrivatePartner[]
