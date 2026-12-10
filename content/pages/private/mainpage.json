@@ -875,31 +875,43 @@
             "href": "#request"
         }
     },
+    "partnersTitle": "Партнеры Lifestyle",
+    "partnersSubtitle": "Воспользуйтесь преимуществами обслуживания от партнеров вместе с Цифра Private Banking",
     "partners": [
         {
             "slug": "yuridicheskie-uslugi-i-nalogovyy-konsalting",
             "title": "Юридические услуги и налоговый консалтинг",
-            "partnerName": "Emet Law Firm"
+            "partnerName": "Emet Law Firm",
+            "logo": "/assets/images/private/partners/emet.svg",
+            "cover": "/assets/images/private/partners/legal.webp"
         },
         {
             "slug": "chastnaya-aviatsiya",
             "title": "Частная авиация",
-            "partnerName": "GetJet"
+            "partnerName": "GetJet",
+            "logo": "/assets/images/private/partners/getjet.svg",
+            "cover": "/assets/images/private/partners/aviation.webp"
         },
         {
             "slug": "auto",
             "title": "Авто",
-            "partnerName": "G-PRIVATE"
+            "partnerName": "G-PRIVATE",
+            "logo": "/assets/images/private/partners/g-private.svg",
+            "cover": "/assets/images/private/partners/auto.webp"
         },
         {
             "slug": "nedvizhimost-v-rossii-i-zarubezhom-vnzh-pmzh",
             "title": "Недвижимость в России и за рубежом, ВНЖ, ПМЖ",
-            "partnerName": "Whitewill"
+            "partnerName": "Whitewill",
+            "logo": "/assets/images/private/partners/whitewill.svg",
+            "cover": "/assets/images/private/partners/real-estate.webp"
         },
         {
             "slug": "premialnye-zastroyshchiki",
             "title": "Премиальные застройщики",
-            "partnerName": "Capital Group"
+            "partnerName": "Capital Group",
+            "logo": "/assets/images/private/partners/capital-group.svg",
+            "cover": "/assets/images/private/partners/developers.webp"
         }
     ]
 }

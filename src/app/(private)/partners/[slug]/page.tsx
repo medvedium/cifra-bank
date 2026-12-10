@@ -50,9 +50,10 @@ export default async function PartnerPage({ params }: PartnerPageProps) {
         <>
             <Breadcrumbs
                 wide={false}
+                showAll
                 items={[
                     { label: 'Главная', href: '/private-banking' },
-                    { label: 'Партнеры', href: '/private-banking#partnery' },
+                    { label: 'Партнеры', href: '/private-banking#partners' },
                     { label: partner.title }
                 ]}
             />

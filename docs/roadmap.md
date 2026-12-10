@@ -6,9 +6,8 @@
 
 ## Next (что брать в работу)
 
-1. **Private Banking — «Партнеры Lifestyle»** после `#cards` на `/private-banking` (заглушка на странице; ветка `feature/private-banking-partners`).
+1. Private Banking — реализовать форму консультации в секции `#request`.
 2. **Курсы валют на главной** — пауза. UI по `bank_source` / `ind-homepage` (`#rates`); common JSON; модалка брони на FormFlow (mock submit). Потом SMS UX.
-3. Private Banking — реализовать форму консультации в секции `#request`.
 
 Порядок можно менять; в чате явно скажи, если берёшь не первый пункт.
 
@@ -57,11 +56,17 @@
 | Offices `/offices-and-atms` | `wip` | Заготовка маршрута |
 | Corporate `/corporate`, SBP, RKO | `wip` | На главной ЮЛ продукты через `CardLink`. Остальные маршруты — каркас |
 | 404 | `done` | `NotFound` + `content/pages/not-found.json` |
-| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` (Мир Supreme). Форма консультации — заглушка; далее — партнеры Lifestyle |
+| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners`. Форма консультации и страницы партнеров — заглушки |
 
 ## Changelog (кратко, новые сверху)
 
 ### 2026-12-10
+
+- Private `#partners`: исправлено обрезание тени карточек на desktop; подключена обновлённая иконка G-Private.
+
+- Private `#partners`: единый SVG Whitewill; на страницах партнёров полный список хлебных крошек виден и на мобильных.
+
+- Private `#partners`: адаптивные карточки Lifestyle, мобильный Swiper, ссылки на страницы партнёров; ветка `feature/private-banking-partners`.
 
 - Private `#offers`: высота модалки учитывает отступы от краёв экрана, длинный контент прокручивается внутри панели.
 
