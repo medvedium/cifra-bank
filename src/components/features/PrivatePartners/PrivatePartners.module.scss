@@ -75,9 +75,8 @@
     @include from(lg) { opacity: 0; }
 }
 
-.logo, .whitewill, .cardTitle { position: relative; }
-.logo, .whitewill { width: 56px; height: 56px; flex-shrink: 0; }
-.whitewill { display: grid; place-items: center; border-radius: 50%; background: #fff; }
+.logo, .cardTitle { position: relative; }
+.logo { width: 56px; height: 56px; flex-shrink: 0; }
 .cardTitle { font-size: 16px; line-height: 1.25; @include from(lg) { font-size: 18px; line-height: 24px; } }
 .navigation { @include from(lg) { display: none; } }
 

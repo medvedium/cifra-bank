@@ -14,9 +14,6 @@ describe('PrivatePartners', () => {
         for (const partner of page.partners) {
             expect(screen.getByRole('link', { name: partner.title })).toHaveAttribute('href', `/partners/${partner.slug}`)
         }
-        const whitewill = screen.getByRole('link', { name: 'Недвижимость в России и за рубежом, ВНЖ, ПМЖ' })
-        expect(whitewill.querySelectorAll('img')).toHaveLength(1)
-        expect(whitewill.querySelector('img')).toHaveAttribute('src', '/assets/images/private/partners/whitewill.svg')
         expect(screen.getByRole('button', { name: 'Назад' })).toBeDisabled()
     })
 })
