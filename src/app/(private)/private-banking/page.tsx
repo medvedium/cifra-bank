@@ -71,7 +71,7 @@ export default async function Home() {
                     <h2 className="section-title">Баннер</h2>
                 </div>
             </section>
-            <section className="section">
+            <section className="section" id="request">
                 <div className="container">
                     <h2 className="section-title">Получить консультацию</h2>
                 </div>

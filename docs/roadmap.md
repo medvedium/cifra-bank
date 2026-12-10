@@ -8,7 +8,7 @@
 
 1. **Private Banking — «Партнеры Lifestyle»** после `#cards` на `/private-banking` (заглушка на странице; ветка `feature/private-banking-partners`).
 2. **Курсы валют на главной** — пауза. UI по `bank_source` / `ind-homepage` (`#rates`); common JSON; модалка брони на FormFlow (mock submit). Потом SMS UX.
-3. Theme toggler / мелкий polish по TODO в layout.
+3. Private Banking — реализовать форму консультации в секции `#request`.
 
 Порядок можно менять; в чате явно скажи, если берёшь не первый пункт.
 
@@ -57,11 +57,17 @@
 | Offices `/offices-and-atms` | `wip` | Заготовка маршрута |
 | Corporate `/corporate`, SBP, RKO | `wip` | На главной ЮЛ продукты через `CardLink`. Остальные маршруты — каркас |
 | 404 | `done` | `NotFound` + `content/pages/not-found.json` |
-| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` (Мир Supreme) — `done`. Далее — партнеры Lifestyle |
+| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` (Мир Supreme). Форма консультации — заглушка; далее — партнеры Lifestyle |
 
 ## Changelog (кратко, новые сверху)
 
 ### 2026-12-10
+
+- Private `#offers`: высота модалки учитывает отступы от краёв экрана, длинный контент прокручивается внутри панели.
+
+- Private `#offers`: исправлены сдвиг страницы при открытии модалки, положение декора и минимальная высота панели.
+
+- Private `#offers`: модалка условий накопительного счёта; CTA инвестиций и открытия счёта ведут к секции-заглушке `#request` до реализации формы.
 
 - Сгенерированные типы маршрутов Next.js обновлены через `next typegen`; проверка TypeScript проходит.
 - Типы контента разделены по областям с сохранением прежнего пути импорта; 41 тест пройден. До обновления типов маршрутов TypeScript сообщал ошибки в `.next/types/validator.ts`, в том числе устаревшие пути корпоративных маршрутов.
