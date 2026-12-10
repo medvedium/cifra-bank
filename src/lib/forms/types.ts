@@ -7,6 +7,7 @@ export type FormApiStatus = 'ok' | 'error'
 export type FormApiResponse = {
     status: FormApiStatus
     error?: string
+    code?: string
 }
 
 export type SendSmsPayload = {
@@ -24,6 +25,7 @@ export type SubmitFormPayload = {
 }
 
 export type FormClient = {
+    presendSms: (payload: SendSmsPayload) => Promise<FormApiResponse>
     sendSms: (payload: SendSmsPayload) => Promise<FormApiResponse>
     checkSms: (payload: CheckSmsPayload) => Promise<FormApiResponse>
     submit: (payload: SubmitFormPayload) => Promise<FormApiResponse>

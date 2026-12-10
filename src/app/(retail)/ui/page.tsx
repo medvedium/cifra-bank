@@ -11,6 +11,7 @@ import { formatAmount, type AmountCurrency } from '@/lib/helpers/amountFormat'
 import Tooltip from '@/components/ui/Tooltip'
 import FormFlow, { useFormFlowContext } from '@/components/features/FormFlow'
 import Button from '@/components/ui/Button'
+import smsSettings from '../../../../content/common/sms.json'
 
 const switchOptions = [
     { value: 'rub', label: 'Рубли' },
@@ -52,6 +53,7 @@ function DemoFields() {
     const { submitFields, isPending } = useFormFlowContext()
     const [firstname, setFirstname] = useState('Тест')
     const [tel, setTel] = useState('+7 900 000-00-00')
+    const [error, setError] = useState('')
 
     return (
         <div style={{ display: 'grid', gap: 12, maxWidth: 420 }}>
@@ -68,13 +70,34 @@ function DemoFields() {
                 type="tel"
                 onChange={setTel}
             />
+            {error ? <p role="alert">{error}</p> : null}
             <Button
                 type="button"
                 loading={isPending}
                 disabled={isPending}
-                onClick={() => submitFields({ firstname, tel })}
+                onClick={() => {
+                    if (!firstname.trim() || tel.replace(/\D/g, '').length !== 11) {
+                        setError('Укажите имя и телефон из 11 цифр')
+                        return
+                    }
+                    setError('')
+                    submitFields({ firstname, tel })
+                }}
             >
                 Продолжить
+            </Button>
+        </div>
+    )
+}
+
+function DemoAdditionalStep() {
+    const { submitAdditional, isPending } = useFormFlowContext()
+    const [comment, setComment] = useState('')
+    return (
+        <div style={{ display: 'grid', gap: 12, maxWidth: 420 }}>
+            <Field label="Комментарий" name="comment" value={comment} onChange={setComment} />
+            <Button type="button" disabled={isPending} loading={isPending} onClick={() => submitAdditional({ comment })}>
+                Отправить заявку
             </Button>
         </div>
     )
@@ -90,6 +113,7 @@ export default function UiPage() {
     const [selectValue, setSelectValue] = useState('')
     const [isDisabled, setIsDisabled] = useState(false)
     const [isSelectDisabled, setIsSelectDisabled] = useState(false)
+    const [additionalStep, setAdditionalStep] = useState(false)
     const [rangeSumValue, setRangeSumValue] = useState(100000)
     const [rangePeriodValue, setRangePeriodValue] = useState(91)
 
@@ -271,8 +295,17 @@ export default function UiPage() {
 
             <section className="section">
                 <h2 className="section__title">FormFlow (демо)</h2>
-                <p style={{ marginBottom: 16 }}>Успех: код 123456. Ошибка submit: открой /ui?mock=error</p>
-                <FormFlow formId="demo" phoneField="tel">
+                <p style={{ marginBottom: 16 }}>Демо: код 123456. Реальные СМС и заявки не отправляются.</p>
+                <p style={{ marginBottom: 16 }}>
+                    Ошибки через параметры URL: mockPresendSms=resend, mockSendSms=smstime,
+                    mockCheckSms=codewrong / noattempts / codeexpired, mockSubmit=error.
+                    Счётчик попыток и срок кода на сервере-заглушке не моделируются.
+                </p>
+                <label>
+                    <input type="checkbox" checked={additionalStep} onChange={(event) => setAdditionalStep(event.target.checked)} />
+                    Дополнительный шаг после СМС (перезапускает форму)
+                </label>
+                <FormFlow key={String(additionalStep)} formId="demo" phoneField="tel" resendDelay={Number(smsSettings.sms_resend_limit)} codeLifetime={Number(smsSettings.sms_try_limit)} maxAttempts={Number(smsSettings.sms_try_count)} additionalStep={additionalStep ? <DemoAdditionalStep /> : undefined}>
                     <DemoFields />
                 </FormFlow>
             </section>
