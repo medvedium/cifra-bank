@@ -875,6 +875,15 @@
             "href": "#request"
         }
     },
+    "banner": {
+        "title": "Наша цель — ваша жизнь в стиле Private",
+        "subtitle": "Привилегии, которые делают вашу жизнь свободнее",
+        "description": "Персонализированный сервис, эксклюзивные предложения для вашей повседневной жизни",
+        "image": {
+            "mobile": "/assets/images/private/banner/mobile.webp",
+            "desktop": "/assets/images/private/banner/desktop.webp"
+        }
+    },
     "partnersTitle": "Партнеры Lifestyle",
     "partnersSubtitle": "Воспользуйтесь преимуществами обслуживания от партнеров вместе с Цифра Private Banking",
     "partners": [

@@ -168,6 +168,16 @@ export interface PrivateCardsSection {
     cta: PrivateOfferCta
 }
 
+export interface PrivateBannerContent {
+    title: string
+    subtitle: string
+    description: string
+    image: {
+        mobile: string
+        desktop: string
+    }
+}
+
 export interface PrivatePage {
     slug: string
     seo: Seo
@@ -177,6 +187,7 @@ export interface PrivatePage {
     deposits: PrivateDepositsSection
     offers: PrivateOffersSection
     cards: PrivateCardsSection
+    banner: PrivateBannerContent
     partnersTitle: string
     partnersSubtitle: string
     partners: PrivatePartner[]
