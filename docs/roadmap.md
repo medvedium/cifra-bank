@@ -56,11 +56,15 @@
 | Offices `/offices-and-atms` | `wip` | Заготовка маршрута |
 | Corporate `/corporate`, SBP, RKO | `wip` | На главной ЮЛ продукты через `CardLink`. Остальные маршруты — каркас |
 | 404 | `done` | `NotFound` + `content/pages/not-found.json` |
-| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners`. Форма консультации и страницы партнеров — заглушки |
+| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер. Форма консультации и страницы партнеров — заглушки |
 
 ## Changelog (кратко, новые сверху)
 
 ### 2026-12-10
+
+- Private Banking: пути к мобильному и desktop изображениям баннера вынесены в контент.
+
+- Private Banking: адаптивный баннер после партнёров; ветка `feature/private-banking-banner`.
 
 - Private `#partners`: исправлено обрезание тени карточек на desktop; подключена обновлённая иконка G-Private.
 
