@@ -1,12 +1,12 @@
 import { Metadata } from 'next'
 import { buildPageMetadata } from '@/lib/seo/metadata'
 import { getPrivateBankingPage } from '@/lib/content/loader'
-import Link from 'next/link'
 import HeroPrivate from '@/components/features/HeroPrivate'
 import PrivateServices from '@/components/features/PrivateServices'
 import PrivateDeposits from '@/components/features/PrivateDeposits'
 import PrivateOffers from '@/components/features/PrivateOffers'
 import PrivateCards from '@/components/features/PrivateCards'
+import PrivatePartners from '@/components/features/PrivatePartners'
 
 export async function generateMetadata(): Promise<Metadata> {
     const page = await getPrivateBankingPage()
@@ -49,21 +49,9 @@ export default async function Home() {
                     <PrivateCards content={page.cards} />
                 </div>
             </section>
-            <section className="section">
+            <section className="section" id="partners">
                 <div className="container">
-                    <h2 className="section-title">Партнеры Lifestyle</h2>
-                    <ul>
-                        {page.partners.map((partner) => (
-                            <li key={partner.slug}>
-                                <Link
-                                    style={{ color: 'var(--color-foreground)' }}
-                                    href={`/partners/${partner.slug}`}
-                                >
-                                    {partner.title}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
+                    <PrivatePartners partners={page.partners} title={page.partnersTitle} subtitle={page.partnersSubtitle} />
                 </div>
             </section>
             <section className="section">

@@ -48,6 +48,11 @@
 	}
 }
 
+.allList {
+	display: flex;
+	flex-wrap: wrap;
+}
+
 .breadcrumb {
 	color: var(--text-secondary);
 

@@ -9,6 +9,8 @@ export interface PrivatePartner {
     slug: string
     title: string
     partnerName: string
+    logo: string
+    cover: string
 }
 
 export type PrivateServiceBody =
@@ -175,6 +177,8 @@ export interface PrivatePage {
     deposits: PrivateDepositsSection
     offers: PrivateOffersSection
     cards: PrivateCardsSection
+    partnersTitle: string
+    partnersSubtitle: string
     partners: PrivatePartner[]
 }
 

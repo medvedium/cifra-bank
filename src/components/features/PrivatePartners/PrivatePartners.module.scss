@@ -1,0 +1,86 @@
+@use '@/styles/breakpoints' as *;
+
+.title {
+    margin: 0;
+    font-family: var(--font-heading), sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+
+    @include from(lg) { font-size: 48px; }
+}
+
+.subtitle {
+    margin: 16px 0 24px;
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.3;
+    text-align: center;
+
+    @include from(lg) { margin-bottom: 48px; font-size: 18px; }
+}
+
+.swiper {
+    padding-block: 8px;
+    margin-block: -8px;
+
+    @include from(lg) { overflow: visible; }
+}
+
+.slide {
+    width: 238px;
+    height: auto;
+
+    @include from(lg) { width: auto; }
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    height: 160px;
+    padding: 16px;
+    overflow: hidden;
+    border-radius: 16px;
+    color: #fff;
+    text-decoration: none;
+    transition: transform .3s ease, box-shadow .3s ease;
+
+    @include from(lg) {
+        height: 230px;
+        justify-content: flex-start;
+        gap: 30px;
+        padding: 24px;
+        color: #14161a;
+        background: #f8f7f5;
+
+        &:hover, &:focus-visible {
+            color: #fff;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, .16);
+            .cover { opacity: 1; }
+        }
+    }
+}
+
+.cover {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: opacity .3s ease;
+    @include from(lg) { opacity: 0; }
+}
+
+.logo, .whitewill, .cardTitle { position: relative; }
+.logo, .whitewill { width: 56px; height: 56px; flex-shrink: 0; }
+.whitewill { display: grid; place-items: center; border-radius: 50%; background: #fff; }
+.cardTitle { font-size: 16px; line-height: 1.25; @include from(lg) { font-size: 18px; line-height: 24px; } }
+.navigation { @include from(lg) { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .card, .cover { transition: none; }
+}

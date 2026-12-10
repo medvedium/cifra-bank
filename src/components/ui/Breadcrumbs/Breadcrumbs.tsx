@@ -5,9 +5,10 @@ import Link from 'next/link'
 interface BreadcrumbsProps {
     items: BreadcrumbItem[]
     wide?: boolean
+    showAll?: boolean
 }
 
-export default function Breadcrumbs({ items, wide = true }: BreadcrumbsProps) {
+export default function Breadcrumbs({ items, wide = true, showAll = false }: BreadcrumbsProps) {
     const home = items.find((item) => item.href)
 
     if (!home?.href) {
@@ -17,18 +18,18 @@ export default function Breadcrumbs({ items, wide = true }: BreadcrumbsProps) {
     return (
         <div className={wide ? 'container container--wide' : 'container'}>
             <nav className={styles.breadcrumbs} aria-label={'Хлебные крошки'}>
-                <Link
+                {!showAll && <Link
                     href={home.href}
                     className={`${styles.mobileBack} text-t2`}
                     aria-label="Назад"
                 >
                     {home.label}
-                </Link>
+                </Link>}
 
                 <ol
                     itemScope
                     itemType="https://schema.org/BreadcrumbList"
-                    className={styles.desktopList}
+                    className={showAll ? `${styles.desktopList} ${styles.allList}` : styles.desktopList}
                 >
                     {items.map((item: BreadcrumbItem, index: number) => (
                         <li
