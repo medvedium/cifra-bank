@@ -1,0 +1,51 @@
+@use '@/styles/breakpoints' as *;
+
+.panel {
+    overflow-y: auto;
+    background-image: url('/assets/images/private/offers/img-private-offer-modal-pattern.svg');
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: 1415px auto;
+
+    @include from(lg) {
+        min-height: min(1024px, max(0px, 100dvh - 64px));
+        max-height: max(0px, 100dvh - 64px);
+    }
+}
+
+.rows {
+    flex: 0 0 auto;
+    overflow: visible;
+
+    @include from(lg) {
+        gap: 16px;
+        margin-bottom: 48px;
+    }
+}
+
+.row {
+    @include from(lg) {
+        gap: 24px;
+    }
+}
+
+.value {
+    font-size: 16px;
+    line-height: 20px;
+}
+
+.note {
+    margin: 16px 0 0;
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 24px;
+}
+
+.action {
+    position: relative;
+    z-index: 1;
+
+    @include from(lg) {
+        margin-left: 302px;
+    }
+}

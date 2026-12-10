@@ -139,6 +139,11 @@ export interface PrivateOfferCardContent {
     features?: PrivateOfferFeature[]
     partner?: string
     cta: PrivateOfferCta
+    details?: {
+        title: string
+        rows: { label: string; value: string; note?: string }[]
+        cta: PrivateOfferCta
+    }
 }
 
 export interface PrivateOffersSection {

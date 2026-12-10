@@ -18,10 +18,11 @@ const divider = {
     }
 } as const
 
-function OfferCta({ cta }: { cta: PrivateOfferCta }) {
+function OfferCta({ cta, onClick }: { cta: PrivateOfferCta; onClick?: () => void }) {
     return (
         <Button
-            href={cta.href}
+            href={onClick ? undefined : cta.href}
+            onClick={onClick}
             target={cta.target}
             variant="outline"
             color="white"
@@ -71,7 +72,7 @@ function Photo({
     )
 }
 
-export default function PrivateOfferCard({ card }: { card: PrivateOfferCardContent }) {
+export default function PrivateOfferCard({ card, onDetails }: { card: PrivateOfferCardContent; onDetails?: () => void }) {
     const isSavings = card.variant === 'savings'
 
     return (
@@ -162,7 +163,7 @@ export default function PrivateOfferCard({ card }: { card: PrivateOfferCardConte
                             </div>
                             <p className={styles.rateNote}>{card.rate.note}</p>
                         </div>
-                        <OfferCta cta={card.cta} />
+                        <OfferCta cta={card.cta} onClick={onDetails} />
                     </div>
                 ) : (
                     <div className={styles.featuresFooter}>
