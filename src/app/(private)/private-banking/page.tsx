@@ -1,14 +1,14 @@
 import { Metadata } from 'next'
 import { buildPageMetadata } from '@/lib/seo/metadata'
 import { getPrivateBankingPage } from '@/lib/content/loader'
-import HeroPrivate from '@/components/features/HeroPrivate'
-import PrivateServices from '@/components/features/PrivateServices'
-import PrivateDeposits from '@/components/features/PrivateDeposits'
-import PrivateOffers from '@/components/features/PrivateOffers'
-import PrivateCards from '@/components/features/PrivateCards'
-import PrivatePartners from '@/components/features/PrivatePartners'
-import PrivateBanner from '@/components/features/PrivateBanner'
-import PrivateRequest from '@/components/features/PrivateRequest'
+import HeroPrivate from '@/components/features/private/HeroPrivate'
+import PrivateServices from '@/components/features/private/PrivateServices'
+import PrivateDeposits from '@/components/features/private/PrivateDeposits'
+import PrivateOffers from '@/components/features/private/PrivateOffers'
+import PrivateCards from '@/components/features/private/PrivateCards'
+import PrivatePartners from '@/components/features/private/PrivatePartners'
+import PrivateBanner from '@/components/features/private/PrivateBanner'
+import PrivateRequest from '@/components/features/private/PrivateRequest'
 
 export async function generateMetadata(): Promise<Metadata> {
     const page = await getPrivateBankingPage()
@@ -20,10 +20,7 @@ export default async function Home() {
 
     return (
         <>
-            <HeroPrivate
-                data-header="overlay"
-                heroItem={page.hero}
-            />
+            <HeroPrivate heroItem={page.hero} />
             <section
                 className="section"
                 id={page.services.id}

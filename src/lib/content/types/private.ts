@@ -1,4 +1,20 @@
-import type { HeroCta, ImageSource, Seo } from './shared'
+import type { HeroCtaAction, ImageSource, Seo } from './shared'
+
+export type PrivateButtonVariant =
+    | 'primary'
+    | 'secondary'
+    | 'secondaryDark'
+    | 'outlineOnDark'
+    | 'glass'
+    | 'text'
+    | 'textSecondary'
+
+export interface PrivateHeroCta {
+    label: string
+    href?: string
+    action?: HeroCtaAction
+    variant?: PrivateButtonVariant
+}
 
 export interface PrivateAnchor {
     id: string
@@ -228,7 +244,7 @@ export interface PrivatePage {
 export interface PrivateHero {
     title: string
     description: string
-    cta: HeroCta[]
+    cta: PrivateHeroCta[]
     image: {
         alt: string
         desktop: {

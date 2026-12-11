@@ -2,11 +2,11 @@
 
 > **Source of truth** для статуса работ. Любой новый чат: сначала прочитай этот файл (`@docs/roadmap.md`), бери задачу из **Next**, по завершении обнови статусы и **Changelog**.
 
-Обновлено: 2026-12-10
+Обновлено: 2026-12-11
 
 ## Next (что брать в работу)
 
-1. Private UI-kit (Input / Checkbox / Button) по макету DS Private → подключить в `#request`; затем FormFlow + SMS. Ветка `feature/private-banking-request`.
+1. Private `#request` — подключить FormFlow + SMS-попапы (mock API). UI-kit / CTA / header tone готовы. Ветка `feature/private-banking-request`.
 2. **Курсы валют на главной** — пауза. UI по `bank_source` / `ind-homepage` (`#rates`); common JSON; модалка брони на FormFlow (mock submit). Потом SMS UX.
 3. Формы — согласовать серверный контракт и защищённую привязку СМС к заявке перед реальной интеграцией.
 
@@ -29,7 +29,7 @@
 | Header / MobileMenu / Search в шапке | `done` | `src/components/layout/Header` |
 | Footer + city select | `done` | `src/components/layout/Footer` |
 | Theme toggler | `wip` | TODO в `src/app/layout.tsx` |
-| UI-kit (Button, Tabs, TextLink, Logo, Icons…) | `done` | Button (+ `glass`), ArrowRightLongIcon; калькуляторный набор: ChipRadio, Toggle, Field, Select (RAC), RangeSlider, RangeField, Tooltip, Switch. Стенд `/ui`. Helpers: `amountFormat`, `formatPeriod`. Plain-вариант Field/Select/RangeField; `PrivateChevronIcon`, `HelpCircleIcon` |
+| UI-kit (Button, Tabs, TextLink, Logo, Icons…) | `done` | Shared Button без `glass`; Private kit в `ui/private` (Button / Field / Checkbox / Select / MoneyField, `glass` + `outlineOnDark`). Калькуляторный набор: ChipRadio, Toggle, Field, Select (RAC), RangeSlider, RangeField, Tooltip, Switch. Стенд `/ui`. Helpers: `amountFormat`, `formatPeriod` |
 | Калькулятор вклада | `done` | `DepositCalculator` на главной; `content/common/depo.json` + тексты в `home.json`; расчёт LWD/ED; тогглер только `rub:cifra` |
 | Shared FormFlow / mock forms API | `wip` | Демо `/ui`: presend → SMS → результат, необязательный шаг после СМС и ошибки mock API; реальная интеграция не подключена |
 | Cursor rules/skills | `done` | `.cursor/rules`, `.cursor/skills` |
@@ -57,11 +57,17 @@
 | Offices `/offices-and-atms` | `wip` | Заготовка маршрута |
 | Corporate `/corporate`, SBP, RKO | `wip` | На главной ЮЛ продукты через `CardLink`. Остальные маршруты — каркас |
 | 404 | `done` | `NotFound` + `content/pages/not-found.json` |
-| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер. `#request` секция-каркас + JSON; дальше Private UI-kit и FormFlow. Страницы партнёров — заглушки |
+| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер / `#request` на Private UI-kit; CTA → `PrivateButton`; header `tone=light\|dark`. Дальше FormFlow+SMS. Страницы партнёров — заглушки |
 
 ## Changelog (кратко, новые сверху)
 
+### 2026-12-11
+
+- Private UI-kit: токены `--pb-*`, `ui/private` (Button / Field / Checkbox / Select / MoneyField); features/layout в `*/private/`; все Private CTA на `PrivateButton`; `glass` убран из shared Button; header `tone` light/dark + `outlineOnDark`. Ветка `feature/private-banking-request`.
+
 ### 2026-12-10
+
+- Private UI-kit: токены `--pb-*` (`_variables.private.scss`), `ui/private` — Button / Field / Checkbox / Select / MoneyField; `#request` переведён на kit. FormFlow — дальше.
 
 - Private `#request`: секция «Получить консультацию» по `Form_банк` (JSON, типы, `PrivateRequest`, декор); FormFlow пока не подключён. Ветка `feature/private-banking-request`.
 

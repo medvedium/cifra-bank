@@ -12,7 +12,6 @@
                 "label": "Получить консультацию",
                 "href": "#request",
                 "action": "scroll",
-                "color": "white",
                 "variant": "glass"
             }
         ],

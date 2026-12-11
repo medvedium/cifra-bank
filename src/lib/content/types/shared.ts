@@ -38,7 +38,7 @@ export interface HeroCta {
     label: string
     className?: string
     color?: 'primary' | 'secondary' | 'white' | 'dark' | 'error'
-    variant?: 'contained' | 'text' | 'outline' | 'glass'
+    variant?: 'contained' | 'text' | 'outline'
     action?: HeroCtaAction
     href?: string
 }
