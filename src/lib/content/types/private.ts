@@ -214,11 +214,9 @@ export type PrivateRequestField = {
 
 export interface PrivateRequestSection {
     id: string
+    formId: string
     title: string
     description: string
-    fields: PrivateRequestField[]
-    consents: PrivateRequestConsent[]
-    submitLabel: string
     decor: {
         left: string
         right: string
@@ -236,9 +234,12 @@ export interface PrivatePage {
     cards: PrivateCardsSection
     banner: PrivateBannerContent
     request: PrivateRequestSection
-    partnersTitle: string
-    partnersSubtitle: string
-    partners: PrivatePartner[]
+    partners: {
+        id: string
+        title: string
+        subtitle: string
+        items: PrivatePartner[]
+    }
 }
 
 export interface PrivateHero {

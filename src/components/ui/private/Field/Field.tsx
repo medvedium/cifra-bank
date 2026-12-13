@@ -1,6 +1,7 @@
 'use client'
 
-import { forwardRef, type FocusEventHandler, type InputHTMLAttributes } from 'react'
+import { forwardRef, useState, type FocusEventHandler, type InputHTMLAttributes } from 'react'
+import { applyPrivateFieldMask, type PrivateFieldMask } from '@/lib/helpers/privateFieldMask'
 import styles from './Field.module.scss'
 
 type FieldSize = 'L' | 'S'
@@ -11,6 +12,9 @@ type Props = {
     name: string
     onChange: (value: string) => void
     size?: FieldSize
+    /** Высота 56px рядом с кнопкой. Плавающий label сохраняется. */
+    compact?: boolean
+    mask?: PrivateFieldMask
     type?: 'text' | 'tel' | 'email' | 'password'
     inputMode?: InputHTMLAttributes<HTMLInputElement>['inputMode']
     error?: string
@@ -30,6 +34,8 @@ const Field = forwardRef<HTMLInputElement, Props>(function Field(
         name,
         onChange,
         size = 'L',
+        compact = false,
+        mask,
         type = 'text',
         inputMode,
         error,
@@ -43,13 +49,16 @@ const Field = forwardRef<HTMLInputElement, Props>(function Field(
     },
     ref
 ) {
+    const [focused, setFocused] = useState(false)
     const filled = value.trim().length > 0
+    const floated = focused || filled
     const showError = Boolean(error)
 
     const rootClass = [
         styles.root,
         styles[`size${size}`],
-        filled && styles.filled,
+        compact && styles.compact,
+        floated && styles.floated,
         showError && styles.hasError,
         isDisabled && styles.disabled,
         className
@@ -66,17 +75,27 @@ const Field = forwardRef<HTMLInputElement, Props>(function Field(
                     className={styles.input}
                     name={name}
                     type={type}
-                    inputMode={inputMode}
+                    inputMode={inputMode ?? (mask === 'phone' || mask === 'sms' ? 'tel' : undefined)}
                     value={value}
-                    placeholder={label}
+                    placeholder=" "
                     disabled={isDisabled}
                     readOnly={isReadOnly}
                     autoComplete={autoComplete}
+                    aria-label={label}
                     aria-invalid={showError || undefined}
                     aria-describedby={showError || hint ? `${name}-hint` : undefined}
-                    onChange={(event) => onChange(event.target.value)}
-                    onBlur={onBlur}
-                    onFocus={onFocus}
+                    onChange={(event) => {
+                        const next = mask ? applyPrivateFieldMask(mask, event.target.value) : event.target.value
+                        onChange(next)
+                    }}
+                    onBlur={(event) => {
+                        setFocused(false)
+                        onBlur?.(event)
+                    }}
+                    onFocus={(event) => {
+                        setFocused(true)
+                        onFocus?.(event)
+                    }}
                 />
             </label>
             {showError || hint ? (

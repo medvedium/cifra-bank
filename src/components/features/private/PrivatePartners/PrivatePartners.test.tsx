@@ -8,10 +8,10 @@ describe('PrivatePartners', () => {
 
     it('показывает ссылки на страницы всех партнёров', () => {
         vi.stubGlobal('matchMedia', () => ({ matches: false }))
-        render(<PrivatePartners partners={page.partners} title={page.partnersTitle} subtitle={page.partnersSubtitle} />)
+        render(<PrivatePartners partners={page.partners.items} title={page.partners.title} subtitle={page.partners.subtitle} />)
 
-        expect(screen.getByRole('heading', { name: page.partnersTitle })).toBeInTheDocument()
-        for (const partner of page.partners) {
+        expect(screen.getByRole('heading', { name: page.partners.title })).toBeInTheDocument()
+        for (const partner of page.partners.items) {
             expect(screen.getByRole('link', { name: partner.title })).toHaveAttribute('href', `/partners/${partner.slug}`)
         }
         expect(screen.getByRole('button', { name: 'Назад' })).toBeDisabled()

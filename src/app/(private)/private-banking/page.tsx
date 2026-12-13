@@ -48,9 +48,9 @@ export default async function Home() {
                     <PrivateCards content={page.cards} />
                 </div>
             </section>
-            <section className="section" id="partners">
+            <section className="section" id={page.partners.id}>
                 <div className="container">
-                    <PrivatePartners partners={page.partners} title={page.partnersTitle} subtitle={page.partnersSubtitle} />
+                    <PrivatePartners partners={page.partners.items} title={page.partners.title} subtitle={page.partners.subtitle} />
                 </div>
             </section>
             <section className="section">

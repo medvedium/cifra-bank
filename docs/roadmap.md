@@ -2,12 +2,12 @@
 
 > **Source of truth** для статуса работ. Любой новый чат: сначала прочитай этот файл (`@docs/roadmap.md`), бери задачу из **Next**, по завершении обнови статусы и **Changelog**.
 
-Обновлено: 2026-12-11
+Обновлено: 2026-12-13
 
 ## Next (что брать в работу)
 
-1. Private `#request` — подключить FormFlow + SMS-попапы (mock API). UI-kit / CTA / header tone готовы. Ветка `feature/private-banking-request`.
-2. **Курсы валют на главной** — пауза. UI по `bank_source` / `ind-homepage` (`#rates`); common JSON; модалка брони на FormFlow (mock submit). Потом SMS UX.
+1. Формы RHF — шаг 2: типы registry + Zod `private-request`. Ветка `feature/forms-rhf`. Ментор.
+2. **Курсы валют на главной** — пауза. После стека форм: UI по `bank_source` / `ind-homepage` (`#rates`); модалка брони на новом Form.
 3. Формы — согласовать серверный контракт и защищённую привязку СМС к заявке перед реальной интеграцией.
 
 Порядок можно менять; в чате явно скажи, если берёшь не первый пункт.
@@ -31,7 +31,7 @@
 | Theme toggler | `wip` | TODO в `src/app/layout.tsx` |
 | UI-kit (Button, Tabs, TextLink, Logo, Icons…) | `done` | Shared Button без `glass`; Private kit в `ui/private` (Button / Field / Checkbox / Select / MoneyField, `glass` + `outlineOnDark`). Калькуляторный набор: ChipRadio, Toggle, Field, Select (RAC), RangeSlider, RangeField, Tooltip, Switch. Стенд `/ui`. Helpers: `amountFormat`, `formatPeriod` |
 | Калькулятор вклада | `done` | `DepositCalculator` на главной; `content/common/depo.json` + тексты в `home.json`; расчёт LWD/ED; тогглер только `rub:cifra` |
-| Shared FormFlow / mock forms API | `wip` | Демо `/ui`: presend → SMS → результат, необязательный шаг после СМС и ошибки mock API; реальная интеграция не подключена |
+| Shared FormFlow / mock forms API | `todo` | FormFlow и старый mock API сняты. Новый стек: RHF + Zod + Zustand + IMask. Ветка `feature/forms-rhf` |
 | Cursor rules/skills | `done` | `.cursor/rules`, `.cursor/skills` |
 | Типографика | `done` | `fluid` 768–1440 в `:root`; line-height `1.3`; Header 6 Bold; caption desktop 14. Hero: заголовок h1, текст t1, бейдж t4 |
 | Static export (`build:static`) | `done` | Скрипт в `package.json` |
@@ -45,7 +45,7 @@
 | Hero modal CTA / mobile images / pixel polish | `todo` | Дизайн + доработки |
 | Популярные продукты | `done` | `CardLink`, картинки в `public/assets/images/homepage/` |
 | Калькулятор вклада | `done` | `src/components/features/DepositCalculator/*`, секция на `(retail)/page.tsx` |
-| Калькулятор / блок курсов валют | `todo` | Пауза. Эталон: `bank_source` (не прод). FormFlow готов — блок + бронь |
+| Калькулятор / блок курсов валют | `todo` | Пауза. Эталон: `bank_source` (не прод). Бронь — после нового стека форм |
 | Остальные секции как на cifra-bank.ru | `todo` | Apps, news… |
 
 ### Другие страницы
@@ -57,11 +57,19 @@
 | Offices `/offices-and-atms` | `wip` | Заготовка маршрута |
 | Corporate `/corporate`, SBP, RKO | `wip` | На главной ЮЛ продукты через `CardLink`. Остальные маршруты — каркас |
 | 404 | `done` | `NotFound` + `content/pages/not-found.json` |
-| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер / `#request` на Private UI-kit; CTA → `PrivateButton`; header `tone=light\|dark`. Дальше FormFlow+SMS. Страницы партнёров — заглушки |
+| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер / `#request` UI-kit. Форма `#request` без флоу до RHF. Страницы партнёров — заглушки |
 
 ## Changelog (кратко, новые сверху)
 
+### 2026-12-13
+
+- Формы: `content/forms/private-request.json` — поля, согласия, `submitLabel`; у секции `#request` остались title/decor/`formId`. Дальше registry + Zod.
+
+- Формы: снесён FormFlow и старый mock `/api/forms`. Старт стека RHF + Zod + Zustand + IMask (`imask`, `react-imask`). Ветка `feature/forms-rhf`. Дальше JSON `content/forms` (ментор).
+
 ### 2026-12-11
+
+- Private `#request`: FormFlow overlay + SMS/result-модалки (mock API, лимиты из `sms.json`); UI-kit ещё без пиксель-полировки попапов.
 
 - Private UI-kit: токены `--pb-*`, `ui/private` (Button / Field / Checkbox / Select / MoneyField); features/layout в `*/private/`; все Private CTA на `PrivateButton`; `glass` убран из shared Button; header `tone` light/dark + `outlineOnDark`. Ветка `feature/private-banking-request`.
 
