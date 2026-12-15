@@ -1,1 +1,227 @@
-@use 'breakpoints' as *;
+@use '@/styles/breakpoints' as *;
+
+.footer {
+    padding: 80px 0 24px;
+    background: var(--pb-bg-footer, #24303b);
+    color: #fff;
+}
+
+.inner {
+    display: flex;
+    flex-direction: column;
+}
+
+.intro {
+    text-align: center;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    font-family: var(--font-main), sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+.title {
+    margin: 0 auto 32px;
+    font-family: var(--font-heading), sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.consultation {
+    min-height: 52px;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    margin-top: 40px;
+}
+
+.navTitle {
+    margin: 0 0 16px;
+    font-family: var(--font-heading), sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+.links,
+.phones {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.links {
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.link {
+    color: var(--pb-text-secondary, #717174);
+    font-size: 16px;
+    line-height: 20px;
+    text-decoration: none;
+
+    &:hover {
+        color: #fff;
+        text-decoration: underline;
+    }
+}
+
+.contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 32px;
+}
+
+.phones {
+    gap: 8px;
+    font-family: var(--font-heading), sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+.phone {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+.icon {
+    width: 16px;
+    height: 16px;
+}
+
+.logo {
+    display: inline-flex;
+    align-self: center;
+    margin-top: 24px;
+    color: inherit;
+
+    svg {
+        display: block;
+        width: 146px;
+        height: auto;
+    }
+}
+
+.divider {
+    height: 5px;
+    margin: 32px 0 24px;
+    background: url('/assets/images/private/footer-divider.svg') repeat-x center;
+}
+
+.bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+}
+
+.legal {
+    margin: 0;
+    color: var(--pb-text-secondary, #717174);
+    font-family: var(--font-main), sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+
+    a {
+        color: inherit;
+        text-decoration: underline;
+    }
+}
+
+@include from(wide) {
+    .footer {
+        padding: 160px 0 40px;
+    }
+
+    .title {
+        margin-bottom: 48px;
+        font-size: 48px;
+    }
+
+    .eyebrow {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    .navTitle {
+        font-size: 24px;
+        line-height: 28px;
+    }
+
+    .content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 200px;
+        gap: 48px;
+        margin-top: 64px;
+    }
+
+    .links {
+        grid-template-columns: 31% 1fr;
+        grid-template-rows: repeat(6, auto);
+        grid-auto-flow: column;
+        column-gap: 0;
+    }
+
+    .link {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    .contacts {
+        align-items: flex-start;
+        margin-top: 32px;
+    }
+
+    .phones {
+        font-size: 24px;
+        line-height: 32px;
+    }
+
+    .onlineCall {
+        min-height: 32px;
+        margin-top: 8px;
+    }
+
+    .logo {
+        align-self: flex-start;
+        margin-top: 24px;
+
+        svg {
+            width: 184px;
+        }
+    }
+
+    .divider {
+        margin: 32px 0;
+    }
+
+    .bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+
+}
+
+@media (min-width: 1920px) {
+    .footer {
+        padding-top: 200px;
+    }
+
+    .logo svg {
+        width: 276px;
+    }
+}
