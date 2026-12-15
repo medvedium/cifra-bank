@@ -12,7 +12,6 @@
                 "label": "Получить консультацию",
                 "href": "#request",
                 "action": "scroll",
-                "color": "white",
                 "variant": "glass"
             }
         ],
@@ -875,6 +874,48 @@
             "href": "#request"
         }
     },
+    "partners": {
+        "id": "partners",
+        "title": "Партнеры Lifestyle",
+        "subtitle": "Воспользуйтесь преимуществами обслуживания от партнеров вместе с Цифра Private Banking",
+        "items": [
+            {
+                "slug": "yuridicheskie-uslugi-i-nalogovyy-konsalting",
+                "title": "Юридические услуги и налоговый консалтинг",
+                "partnerName": "Emet Law Firm",
+                "logo": "/assets/images/private/partners/emet.svg",
+                "cover": "/assets/images/private/partners/legal.webp"
+            },
+            {
+                "slug": "chastnaya-aviatsiya",
+                "title": "Частная авиация",
+                "partnerName": "GetJet",
+                "logo": "/assets/images/private/partners/getjet.svg",
+                "cover": "/assets/images/private/partners/aviation.webp"
+            },
+            {
+                "slug": "auto",
+                "title": "Авто",
+                "partnerName": "G-PRIVATE",
+                "logo": "/assets/images/private/partners/g-private.svg",
+                "cover": "/assets/images/private/partners/auto.webp"
+            },
+            {
+                "slug": "nedvizhimost-v-rossii-i-zarubezhom-vnzh-pmzh",
+                "title": "Недвижимость в России и за рубежом, ВНЖ, ПМЖ",
+                "partnerName": "Whitewill",
+                "logo": "/assets/images/private/partners/whitewill.svg",
+                "cover": "/assets/images/private/partners/real-estate.webp"
+            },
+            {
+                "slug": "premialnye-zastroyshchiki",
+                "title": "Премиальные застройщики",
+                "partnerName": "Capital Group",
+                "logo": "/assets/images/private/partners/capital-group.svg",
+                "cover": "/assets/images/private/partners/developers.webp"
+            }
+        ]
+    },
     "banner": {
         "title": "Наша цель — ваша жизнь в стиле Private",
         "subtitle": "Привилегии, которые делают вашу жизнь свободнее",
@@ -884,43 +925,14 @@
             "desktop": "/assets/images/private/banner/desktop.webp"
         }
     },
-    "partnersTitle": "Партнеры Lifestyle",
-    "partnersSubtitle": "Воспользуйтесь преимуществами обслуживания от партнеров вместе с Цифра Private Banking",
-    "partners": [
-        {
-            "slug": "yuridicheskie-uslugi-i-nalogovyy-konsalting",
-            "title": "Юридические услуги и налоговый консалтинг",
-            "partnerName": "Emet Law Firm",
-            "logo": "/assets/images/private/partners/emet.svg",
-            "cover": "/assets/images/private/partners/legal.webp"
-        },
-        {
-            "slug": "chastnaya-aviatsiya",
-            "title": "Частная авиация",
-            "partnerName": "GetJet",
-            "logo": "/assets/images/private/partners/getjet.svg",
-            "cover": "/assets/images/private/partners/aviation.webp"
-        },
-        {
-            "slug": "auto",
-            "title": "Авто",
-            "partnerName": "G-PRIVATE",
-            "logo": "/assets/images/private/partners/g-private.svg",
-            "cover": "/assets/images/private/partners/auto.webp"
-        },
-        {
-            "slug": "nedvizhimost-v-rossii-i-zarubezhom-vnzh-pmzh",
-            "title": "Недвижимость в России и за рубежом, ВНЖ, ПМЖ",
-            "partnerName": "Whitewill",
-            "logo": "/assets/images/private/partners/whitewill.svg",
-            "cover": "/assets/images/private/partners/real-estate.webp"
-        },
-        {
-            "slug": "premialnye-zastroyshchiki",
-            "title": "Премиальные застройщики",
-            "partnerName": "Capital Group",
-            "logo": "/assets/images/private/partners/capital-group.svg",
-            "cover": "/assets/images/private/partners/developers.webp"
+    "request": {
+        "id": "request",
+        "formId": "private-request",
+        "title": "Получить консультацию",
+        "description": "Оставьте свои контакты, и наш специалист перезвонит в ближайшее время",
+        "decor": {
+            "left": "/assets/images/private/request/deco-left.svg",
+            "right": "/assets/images/private/request/deco-right.svg"
         }
-    ]
+    }
 }

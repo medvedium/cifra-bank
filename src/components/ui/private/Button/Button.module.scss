@@ -1,0 +1,181 @@
+@use '@/styles/breakpoints' as *;
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-sizing: border-box;
+    border-radius: var(--pb-radius-button, 16px);
+    border: 1px solid transparent;
+    font-family: var(--font-main), sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.sizeS {
+    min-height: var(--pb-button-height-s, 44px);
+    padding: 10px 32px;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.sizeL {
+    min-height: var(--pb-button-height-s, 44px);
+    padding: 10px 32px;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 18px;
+
+    @include from(md) {
+        min-height: var(--pb-button-height-l, 64px);
+        padding: 20px 32px;
+        gap: 16px;
+        font-size: 18px;
+        line-height: 24px;
+    }
+}
+
+.primary {
+    background: transparent;
+    border-color: var(--pb-stroke-accent, #2d7d2f);
+    color: var(--pb-text-accent, #2d7d2f);
+
+    &:hover:not(:disabled) {
+        background: rgb(45 125 47 / 8%);
+    }
+
+    &:active:not(:disabled) {
+        background: rgb(45 125 47 / 14%);
+    }
+}
+
+.secondary {
+    background: var(--pb-bg-button-secondary, #191919);
+    border-color: var(--pb-bg-button-secondary, #191919);
+    color: var(--pb-text-on-control, #fff);
+
+    &:hover:not(:disabled) {
+        opacity: 0.92;
+    }
+}
+
+.secondaryDark {
+    background: var(--pb-bg-input, #fff);
+    border-color: var(--pb-stroke-on-light, #191919);
+    color: var(--pb-text-main, #191919);
+
+    &:hover:not(:disabled) {
+        background: var(--pb-bg-card, #f8f7f5);
+    }
+}
+
+.outlineOnDark {
+    background: transparent;
+    border-color: var(--pb-stroke-on-dark, #fff);
+    color: var(--pb-text-on-control, #fff);
+
+    &:hover:not(:disabled) {
+        background: rgb(255 255 255 / 12%);
+    }
+
+    &:active:not(:disabled) {
+        background: rgb(255 255 255 / 18%);
+    }
+}
+
+.glass {
+    // Figma Glass: fill #ffffff1f, lightAngle −45° → блик сверху/слева
+    isolation: auto;
+    background: var(--pb-bg-glass, #ffffff1f);
+    border-color: transparent;
+    color: var(--pb-text-on-control, #fff);
+    box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 42%),
+        inset 1px 0 0 rgb(255 255 255 / 28%),
+        inset 0 -1px 0 rgb(255 255 255 / 10%),
+        inset -1px 0 0 rgb(255 255 255 / 12%);
+    // литералы: var()/saturate() после filter Turbopack может выкинуть
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+
+    &:hover:not(:disabled) {
+        background: #ffffff33;
+        box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 50%),
+            inset 1px 0 0 rgb(255 255 255 / 34%),
+            inset 0 -1px 0 rgb(255 255 255 / 12%),
+            inset -1px 0 0 rgb(255 255 255 / 14%);
+    }
+}
+
+.text,
+.textSecondary {
+    background: transparent;
+    border-color: transparent;
+    padding-inline: 0;
+    min-height: auto;
+}
+
+.text {
+    color: var(--pb-text-accent, #2d7d2f);
+
+    &:hover:not(:disabled) {
+        background: rgb(45 125 47 / 8%);
+        padding-inline: 16px;
+        min-height: var(--pb-button-height-s, 44px);
+    }
+}
+
+.textSecondary {
+    color: var(--pb-text-on-control, #fff);
+
+    &:hover:not(:disabled) {
+        background: rgb(255 255 255 / 12%);
+        padding-inline: 16px;
+        min-height: var(--pb-button-height-s, 44px);
+    }
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--pb-a11y-accent, #256625);
+    outline-offset: 2px;
+}
+
+.disabled,
+.button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.contentHidden {
+    opacity: 0;
+}
+
+.spinner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: pb-spin 0.8s linear infinite;
+}
+
+@keyframes pb-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

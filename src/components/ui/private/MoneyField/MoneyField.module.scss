@@ -1,0 +1,70 @@
+@use '@/styles/breakpoints' as *;
+
+.root {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.label {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--pb-text-muted, #7f8482);
+}
+
+.control {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.input {
+    width: 100%;
+    min-height: var(--pb-field-height-s, 60px);
+    padding: 16px 16px 20px;
+    border: 0;
+    border-radius: var(--pb-radius-input, 4px);
+    background: var(--pb-bg-input, #fff);
+    color: var(--pb-text-main, #191919);
+    font-family: var(--font-main), sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+    outline: none;
+    box-sizing: border-box;
+
+    @include from(md) {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    &:disabled {
+        opacity: 0.64;
+        cursor: not-allowed;
+    }
+}
+
+.sizeS .input {
+    min-height: 52px;
+    padding: 12px 16px 18px;
+}
+
+.slider {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0 4px;
+    transform: translateY(50%);
+}
+
+.limits {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--pb-text-secondary, #717174);
+}

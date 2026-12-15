@@ -1,10 +1,9 @@
-import {NextResponse} from 'next/server'
-import type {FormApiResponse} from '@/lib/forms/types'
+import { sendSms, wait } from '@/lib/forms/mockSms'
+import { NextResponse } from 'next/server'
 
 export async function POST(request: Request) {
-    const mock = new URL(request.url).searchParams.get('mock')
-    const response: FormApiResponse = mock === 'resend' || mock === 'smstime' || mock === 'error'
-        ? {status: 'error', code: mock, error: 'Не удалось отправить код'}
-        : {status: 'ok'}
-    return NextResponse.json(response)
+    const body = await request.json()
+    await wait()
+    const result = sendSms(body.phone)
+    return NextResponse.json(result)
 }

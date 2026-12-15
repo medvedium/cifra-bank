@@ -1,0 +1,60 @@
+{
+    "id": "private-request",
+    "fields": [
+        { "name": "firstname", "label": "Ваше имя", "type": "text" },
+        { "name": "tel", "label": "Номер телефона", "type": "tel" },
+        { "name": "email", "label": "Email", "type": "email" }
+    ],
+    "consents": [
+        {
+            "name": "privacy",
+            "required": true,
+            "defaultChecked": false,
+            "parts": [
+                { "text": "Принимаю " },
+                { "text": "политику конфиденциальности", "href": "/personal-data-policy" },
+                { "text": " и даю согласие на " },
+                { "text": "обработку моих персональных данных", "href": "/personal-data-policy" }
+            ]
+        },
+        {
+            "name": "marketing",
+            "required": false,
+            "defaultChecked": true,
+            "parts": [
+                { "text": "Подтверждаю свое " },
+                { "text": "согласие", "href": "/personal-data-policy" },
+                { "text": " на получение информации о продуктах и услугах Банка по СМС и E-mail" }
+            ]
+        }
+    ],
+    "submitLabel": "Отправить заявку",
+    "pending": {
+        "title": "Подождите",
+        "description": "Обрабатываем запрос"
+    },
+    "sms": {
+        "title": "Введите код из СМС",
+        "sentPrefix": "Код был отправлен на",
+        "changeNumber": "Изменить номер",
+        "codeLabel": "Код из СМС",
+        "confirm": "Подтвердить",
+        "resendWait": "Получить новый код можно через",
+        "resend": "Получить новый код",
+        "changeTitle": "Изменить номер",
+        "newPhoneLabel": "Новый номер",
+        "cancel": "Отменить",
+        "change": "Изменить"
+    },
+    "result": {
+        "success": {
+            "title": "Спасибо! Мы получили вашу заявку и свяжемся с вами в ближайшее время",
+            "actions": [{ "label": "На главную", "href": "/private-banking" }]
+        },
+        "error": {
+            "title": "Что-то пошло не так при заполнении",
+            "description": "Вы можете обратиться в службу поддержки по телефону +7 (495) 725-25-45. Либо попробуйте заполнить форму ещё раз",
+            "actions": [{ "label": "Заполнить ещё раз", "action": "retry" }]
+        }
+    }
+}

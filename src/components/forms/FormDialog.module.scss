@@ -1,0 +1,139 @@
+@use '@/styles/breakpoints' as *;
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    background: var(--pb-bg-card, #f8f7f5);
+
+    @include from(md) {
+        align-items: center;
+        padding: 24px;
+        background: rgb(25 25 25 / 48%);
+    }
+}
+
+.overlay[data-form-dialog='pending'] {
+    z-index: 1210;
+}
+
+.panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100dvh;
+    padding: 48px 16px 20px;
+    background: var(--pb-bg-card, #f8f7f5);
+    color: var(--pb-text-main, #191919);
+
+    @include from(md) {
+        width: min(100%, 576px);
+        min-height: 0;
+        padding: 32px;
+        border-radius: 16px;
+    }
+
+    @include from(lg) {
+        width: min(100%, 720px);
+        padding: 56px;
+    }
+}
+
+.panel[data-kind='result'] {
+    @include until(md) {
+        justify-content: center;
+        padding-block: 72px 32px;
+    }
+
+    @include from(lg) {
+        width: min(100%, 804px);
+    }
+}
+
+.close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 32px;
+    background: transparent;
+    color: var(--pb-icon-main, #191919);
+    cursor: pointer;
+
+    @include from(lg) {
+        top: 24px;
+        right: 24px;
+        width: 48px;
+        height: 48px;
+    }
+
+    svg {
+        width: 16px;
+        height: 16px;
+
+        @include from(lg) {
+            width: 24px;
+            height: 24px;
+        }
+    }
+}
+
+.spinner {
+    display: block;
+    width: 32px;
+    height: 32px;
+    margin-inline: auto;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+}
+
+.informer {
+    margin: 0;
+    padding: 12px;
+    border: 1px solid var(--informer-border, var(--lines-grey, #e9e9ef));
+    border-radius: var(--border-radius-md, 8px);
+}
+
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.html {
+    width: 100%;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner {
+        animation: none;
+    }
+}

@@ -14,6 +14,7 @@ import {
 } from '@/lib/content/types'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { FormContent, FormId } from '@/lib/forms/types'
 
 const contentDir = path.join(process.cwd(), 'content')
 
@@ -77,4 +78,9 @@ export async function getPrivateDepo(): Promise<PrivateDepositsConfig> {
 
 export async function getRates(): Promise<RatesConfig> {
     return readJson<RatesConfig>('common/rates.json')
+}
+
+// Получение данных для форм
+export async function getFormContent(formId: FormId): Promise<FormContent> {
+    return readJson(`forms/${formId}.json`)
 }

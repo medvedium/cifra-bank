@@ -1,4 +1,5 @@
 @use 'variables' as *;
+@use 'variables.private';
 @use '@/styles/breakpoints' as *;
 @use '@/styles/reset' as *;
 @use '@/styles/_ui.scss';

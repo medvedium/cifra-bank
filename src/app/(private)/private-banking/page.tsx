@@ -1,13 +1,14 @@
 import { Metadata } from 'next'
 import { buildPageMetadata } from '@/lib/seo/metadata'
-import { getPrivateBankingPage } from '@/lib/content/loader'
-import HeroPrivate from '@/components/features/HeroPrivate'
-import PrivateServices from '@/components/features/PrivateServices'
-import PrivateDeposits from '@/components/features/PrivateDeposits'
-import PrivateOffers from '@/components/features/PrivateOffers'
-import PrivateCards from '@/components/features/PrivateCards'
-import PrivatePartners from '@/components/features/PrivatePartners'
-import PrivateBanner from '@/components/features/PrivateBanner'
+import { getFormContent, getPrivateBankingPage } from '@/lib/content/loader'
+import HeroPrivate from '@/components/features/private/HeroPrivate'
+import PrivateServices from '@/components/features/private/PrivateServices'
+import PrivateDeposits from '@/components/features/private/PrivateDeposits'
+import PrivateOffers from '@/components/features/private/PrivateOffers'
+import PrivateCards from '@/components/features/private/PrivateCards'
+import PrivatePartners from '@/components/features/private/PrivatePartners'
+import PrivateBanner from '@/components/features/private/PrivateBanner'
+import PrivateRequest from '@/components/features/private/PrivateRequest'
 
 export async function generateMetadata(): Promise<Metadata> {
     const page = await getPrivateBankingPage()
@@ -16,13 +17,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
     const page = await getPrivateBankingPage()
+    const form = await getFormContent(page.request.formId)
 
     return (
         <>
-            <HeroPrivate
-                data-header="overlay"
-                heroItem={page.hero}
-            />
+            <HeroPrivate heroItem={page.hero} />
             <section
                 className="section"
                 id={page.services.id}
@@ -50,18 +49,16 @@ export default async function Home() {
                     <PrivateCards content={page.cards} />
                 </div>
             </section>
-            <section className="section" id="partners">
+            <section className="section" id={page.partners.id}>
                 <div className="container">
-                    <PrivatePartners partners={page.partners} title={page.partnersTitle} subtitle={page.partnersSubtitle} />
+                    <PrivatePartners partners={page.partners.items} title={page.partners.title} subtitle={page.partners.subtitle} />
                 </div>
             </section>
             <section className="section">
                 <PrivateBanner content={page.banner} />
             </section>
-            <section className="section" id="request">
-                <div className="container">
-                    <h2 className="section-title">Получить консультацию</h2>
-                </div>
+            <section className="section" id={page.request.id}>
+                <PrivateRequest content={page.request} form={form} />
             </section>
             <section className="section">
                 <div className="container">

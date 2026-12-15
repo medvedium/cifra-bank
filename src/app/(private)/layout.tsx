@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import HeaderPrivate from '@/components/layout/HeaderPrivate'
-import FooterPrivate from '@/components/layout/FooterPrivate'
+import HeaderPrivate from '@/components/layout/private/HeaderPrivate'
+import FooterPrivate from '@/components/layout/private/FooterPrivate'
 import { getPrivateBankingPage } from '@/lib/content/loader'
 
 export default async function PrivateLayout({ children }: { children: ReactNode }) {
@@ -8,7 +8,10 @@ export default async function PrivateLayout({ children }: { children: ReactNode 
 
     return (
         <>
-            <HeaderPrivate menuItems={page.anchors} />
+            <HeaderPrivate
+                menuItems={page.anchors}
+                tone="light"
+            />
             <main
                 className="main"
                 data-palette="private"

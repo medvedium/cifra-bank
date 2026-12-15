@@ -13,12 +13,12 @@ export const dynamicParams = false
 
 async function findPartner(slug: string): Promise<PrivatePartner | undefined> {
     const page = await getPrivateBankingPage()
-    return page.partners.find((partner) => partner.slug === slug)
+    return page.partners.items.find((partner) => partner.slug === slug)
 }
 
 export async function generateStaticParams() {
     const page = await getPrivateBankingPage()
-    return page.partners.map((partner) => ({ slug: partner.slug }))
+    return page.partners.items.map((partner) => ({ slug: partner.slug }))
 }
 
 export async function generateMetadata({ params }: PartnerPageProps): Promise<Metadata> {

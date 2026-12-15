@@ -1,0 +1,80 @@
+// Private DS tokens (DS • Web • Private / Color).
+// Компоненты ui/private читают --pb-*.
+// Bridge ниже сохраняет совместимость с уже написанными Private-секциями.
+
+html:has([data-palette='private']) {
+    // Background
+    --pb-bg-page: #f1eeea;
+    --pb-bg-card: #f8f7f5;
+    --pb-bg-input: #ffffff;
+    --pb-bg-input-soft: #ffffff99;
+    --pb-bg-accent-block: #dad6d1;
+    --pb-bg-glass: #ffffff1f;
+    --pb-bg-accent: #2d7d2f;
+    --pb-bg-footer: #24303b;
+    --pb-bg-button-secondary: #191919;
+
+    // Text
+    --pb-text-main: #191919;
+    --pb-text-secondary: #717174;
+    --pb-text-muted: #7f8482;
+    --pb-text-on-control: #ffffff;
+    --pb-text-accent: #2d7d2f;
+    --pb-text-error: #e97070;
+
+    // Icon
+    --pb-icon-main: #191919;
+    --pb-icon-secondary: #717174;
+    --pb-icon-tertiary: #dad6d1;
+    --pb-icon-on-control: #ffffff;
+    --pb-icon-accent: #2d7d2f;
+    --pb-icon-error: #e97070;
+
+    // Stroke
+    --pb-stroke-on-dark: #ffffff;
+    --pb-stroke-on-light: #191919;
+    --pb-stroke-input: #f5f5f8;
+    --pb-stroke-decorative: #dad6d1;
+    --pb-stroke-accent: #2d7d2f;
+    --pb-stroke-error: #e97070;
+
+    // Accessibility
+    --pb-a11y-accent: #256625;
+    --pb-a11y-secondary: #59595b;
+
+    // Control metrics
+    --pb-radius-input: 4px;
+    --pb-radius-button: 16px;
+    --pb-radius-checkbox: 2px;
+    --pb-field-height-l: 72px;
+    --pb-field-height-s: 60px;
+    --pb-button-height-l: 64px;
+    --pb-button-height-s: 44px;
+    --pb-checkbox-size: 24px;
+
+    // Compatibility bridge for existing Private features / shared Button
+    --background-main: var(--pb-bg-page);
+    --background-secondary: var(--pb-bg-card);
+    --text-main: var(--pb-text-main);
+    --text-secondary: var(--pb-text-secondary);
+    --color-background: var(--pb-bg-page);
+    --color-foreground: var(--pb-text-main);
+    --background-progress: var(--pb-bg-accent-block);
+    --background-progress-fill: var(--pb-text-secondary);
+    --tooltip-bg: var(--pb-bg-footer);
+    --icon-active: var(--pb-icon-secondary);
+    --icon-inactive: var(--pb-icon-tertiary);
+    --informer-border: var(--pb-stroke-decorative);
+    --contacts-link: #1c1c1d;
+    --accent: var(--pb-bg-accent);
+    --text-green: var(--pb-text-accent);
+    --text-link: var(--pb-text-accent);
+    --text-red: var(--pb-text-error);
+    --icons-green: var(--pb-icon-accent);
+    --icons-dark-green: var(--pb-icon-accent);
+    --background-primary: var(--pb-bg-accent);
+    --lines-primary: var(--pb-stroke-accent);
+    --color-primary: var(--pb-bg-accent);
+    --button-focus-outline: var(--pb-a11y-accent);
+    --button-radius: var(--pb-radius-button);
+}

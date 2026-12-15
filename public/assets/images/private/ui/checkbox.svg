@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 125112">
+<g id="Rectangle 96">
+<path d="M0 2C0 0.89543 0.895431 0 2 0H22C23.1046 0 24 0.895431 24 2V22C24 23.1046 23.1046 24 22 24H2C0.89543 24 0 23.1046 0 22V2Z" fill="#F1EEEA"/>
+<mask id="stroke0_0_8495" fill="white">
+<path d="M0 2C0 0.89543 0.895431 0 2 0H22C23.1046 0 24 0.895431 24 2V22C24 23.1046 23.1046 24 22 24H2C0.89543 24 0 23.1046 0 22V2Z"/>
+</mask>
+<path d="M2 24H22C23.1046 24 24 23.1046 24 22V2C24 0.895431 23.1046 0 22 0H2C0.895431 0 0 0.89543 0 2V22C0 23.1046 0.89543 24 2 24Z" stroke-width="2" stroke="#DAD6D1" mask="url(#stroke0_0_8495)"/>
+</g>
+</g>
+</svg>

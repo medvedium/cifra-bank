@@ -1,4 +1,21 @@
-import type { HeroCta, ImageSource, Seo } from './shared'
+import type { FormId } from '@/lib/forms/types'
+import type { HeroCtaAction, ImageSource, Seo } from './shared'
+
+export type PrivateButtonVariant =
+    | 'primary'
+    | 'secondary'
+    | 'secondaryDark'
+    | 'outlineOnDark'
+    | 'glass'
+    | 'text'
+    | 'textSecondary'
+
+export interface PrivateHeroCta {
+    label: string
+    href?: string
+    action?: HeroCtaAction
+    variant?: PrivateButtonVariant
+}
 
 export interface PrivateAnchor {
     id: string
@@ -178,6 +195,17 @@ export interface PrivateBannerContent {
     }
 }
 
+export interface PrivateRequestSection {
+    id: string
+    formId: FormId
+    title: string
+    description: string
+    decor: {
+        left: string
+        right: string
+    }
+}
+
 export interface PrivatePage {
     slug: string
     seo: Seo
@@ -188,15 +216,19 @@ export interface PrivatePage {
     offers: PrivateOffersSection
     cards: PrivateCardsSection
     banner: PrivateBannerContent
-    partnersTitle: string
-    partnersSubtitle: string
-    partners: PrivatePartner[]
+    request: PrivateRequestSection
+    partners: {
+        id: string
+        title: string
+        subtitle: string
+        items: PrivatePartner[]
+    }
 }
 
 export interface PrivateHero {
     title: string
     description: string
-    cta: HeroCta[]
+    cta: PrivateHeroCta[]
     image: {
         alt: string
         desktop: {

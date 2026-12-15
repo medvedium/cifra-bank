@@ -17,13 +17,18 @@
         "test:run": "vitest run"
     },
     "dependencies": {
+        "@hookform/resolvers": "^7.0.13",
+        "imask": "^7.6.1",
         "motion": "^14.14.0",
         "next": "16.4.6",
         "react": "19.2.4",
         "react-aria-components": "^1.22.1",
         "react-dom": "19.2.4",
+        "react-hook-form": "^7.93.0",
+        "react-imask": "^7.6.1",
         "swiper": "^14.3.0",
-        "zod": "^4.6.7"
+        "zod": "^4.6.7",
+        "zustand": "^5.1.0"
     },
     "devDependencies": {
         "@testing-library/dom": "^10.4.2",
