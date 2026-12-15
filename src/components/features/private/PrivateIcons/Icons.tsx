@@ -560,8 +560,62 @@ const privateIcons = {
     cash: CashIcon,
     percent: PercentIcon,
     umbrella: UmbrellaIcon,
-    convert: ConvertIcon
+    convert: ConvertIcon,
+    resultSuccess: ResultSuccessIcon,
+    resultError: ResultErrorIcon
 } as const
+
+function ResultSuccessIcon({ className, ...props }: IconProps) {
+    return (
+        <svg
+            className={className}
+            width="64"
+            height="64"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            {...props}
+        >
+            <path
+                d="M15.7817 1.62183C7.96141 1.62183 1.62183 7.96141 1.62183 15.7817V62.3782H48.2183C56.0386 62.3782 62.3782 56.0386 62.3782 48.2183V1.62183H15.7817ZM0 15.7817C0 7.0657 7.0657 0 15.7817 0H64V48.2183C64 56.9343 56.9343 64 48.2183 64H0V15.7817Z"
+                fill="#2D7D2F"
+                fillRule="evenodd"
+                clipRule="evenodd"
+            />
+            <path
+                d="M53.8237 19.8525L33.1187 42.1925C30.7748 44.7211 26.7995 44.7965 24.3612 42.3587L13.4012 31.3987L14.7587 30.0413L25.7188 41.0012C27.3871 42.6691 30.1075 42.6176 31.7112 40.8875L52.4162 18.5475L53.8237 19.8525Z"
+                fill="#2D7D2F"
+            />
+        </svg>
+    )
+}
+
+function ResultErrorIcon({ className, ...props }: IconProps) {
+    return (
+        <svg
+            className={className}
+            width="64"
+            height="64"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            {...props}
+        >
+            <path
+                d="M15.7817 1.62183C7.96141 1.62183 1.62183 7.96141 1.62183 15.7817V62.3782H48.2183C56.0386 62.3782 62.3782 56.0386 62.3782 48.2183V1.62183H15.7817ZM0 15.7817C0 7.0657 7.0657 0 15.7817 0H64V48.2183C64 56.9343 56.9343 64 48.2183 64H0V15.7817Z"
+                fill="#E97070"
+                fillRule="evenodd"
+                clipRule="evenodd"
+            />
+            <path
+                d="M32.9995 48.5L33 51H31L30.9995 48.5H32.9995ZM33 10V43.9136H31V10H33Z"
+                fill="#E97070"
+            />
+        </svg>
+    )
+}
+
+export { ResultSuccessIcon, ResultErrorIcon }
 
 export type PrivateIconName = keyof typeof privateIcons
 

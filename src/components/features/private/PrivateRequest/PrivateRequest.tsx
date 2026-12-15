@@ -2,14 +2,18 @@
 
 import Image from 'next/image'
 import type { PrivateRequestSection } from '@/lib/content/types'
+import Form from '@/components/forms/Form'
+import { PrivateButton, PrivateCheckbox, PrivateField } from '@/components/ui/private'
+import { PrivateRightArrowIcon } from '@/components/ui/Icons'
 import styles from './PrivateRequest.module.scss'
+import type { FormContent } from '@/lib/forms/types'
 
 type Props = {
     content: PrivateRequestSection
+    form: FormContent
 }
 
-export default function PrivateRequest({ content }: Props) {
-
+export default function PrivateRequest({ content, form }: Props) {
     return (
         <div className={styles.root}>
             <Image
@@ -34,7 +38,21 @@ export default function PrivateRequest({ content }: Props) {
                     <h2 className={styles.title}>{content.title}</h2>
                     <p className={styles.description}>{content.description}</p>
                 </div>
-
+                <Form
+                    formId={content.formId}
+                    propsForm={form}
+                    Field={PrivateField}
+                    Checkbox={PrivateCheckbox}
+                    Button={PrivateButton}
+                    submitIcon={<PrivateRightArrowIcon />}
+                    classNames={{
+                        form: styles.form,
+                        fields: styles.fields,
+                        consents: styles.consents,
+                        consentLink: styles.consentLink,
+                        submit: styles.submit
+                    }}
+                />
             </div>
         </div>
     )

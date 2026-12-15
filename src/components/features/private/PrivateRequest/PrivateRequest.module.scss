@@ -140,4 +140,13 @@
     @include from(md) {
         width: auto;
     }
+
+    :global(button),
+    :global(a) {
+        width: 100%;
+
+        @include from(md) {
+            width: auto;
+        }
+    }
 }

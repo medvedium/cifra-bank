@@ -1,1 +1,1 @@
-export { PrivateIcon, type PrivateIconName } from './Icons'
+export { PrivateIcon, ResultSuccessIcon, ResultErrorIcon, type PrivateIconName } from './Icons'

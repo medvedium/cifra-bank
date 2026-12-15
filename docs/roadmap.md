@@ -2,13 +2,13 @@
 
 > **Source of truth** для статуса работ. Любой новый чат: сначала прочитай этот файл (`@docs/roadmap.md`), бери задачу из **Next**, по завершении обнови статусы и **Changelog**.
 
-Обновлено: 2026-12-13
+Обновлено: 2026-12-15
 
 ## Next (что брать в работу)
 
-1. Формы RHF — шаг 2: типы registry + Zod `private-request`. Ветка `feature/forms-rhf`. Ментор.
+1. Формы RHF — согласовать серверный контракт и защищённую привязку СМС к заявке перед реальной интеграцией.
 2. **Курсы валют на главной** — пауза. После стека форм: UI по `bank_source` / `ind-homepage` (`#rates`); модалка брони на новом Form.
-3. Формы — согласовать серверный контракт и защищённую привязку СМС к заявке перед реальной интеграцией.
+3. Private `#request` — выполнить визуальную сверку состояний SMS/result с макетами и полировку.
 
 Порядок можно менять; в чате явно скажи, если берёшь не первый пункт.
 
@@ -31,7 +31,7 @@
 | Theme toggler | `wip` | TODO в `src/app/layout.tsx` |
 | UI-kit (Button, Tabs, TextLink, Logo, Icons…) | `done` | Shared Button без `glass`; Private kit в `ui/private` (Button / Field / Checkbox / Select / MoneyField, `glass` + `outlineOnDark`). Калькуляторный набор: ChipRadio, Toggle, Field, Select (RAC), RangeSlider, RangeField, Tooltip, Switch. Стенд `/ui`. Helpers: `amountFormat`, `formatPeriod` |
 | Калькулятор вклада | `done` | `DepositCalculator` на главной; `content/common/depo.json` + тексты в `home.json`; расчёт LWD/ED; тогглер только `rub:cifra` |
-| Shared FormFlow / mock forms API | `todo` | FormFlow и старый mock API сняты. Новый стек: RHF + Zod + Zustand + IMask. Ветка `feature/forms-rhf` |
+| Shared forms / mock API | `wip` | RHF + Zod + Zustand + IMask; SMS-переходы, экран результата и заглушки готовы. Серверный контракт и защищённая сессия не подключены. Ветка `feature/forms-rhf` |
 | Cursor rules/skills | `done` | `.cursor/rules`, `.cursor/skills` |
 | Типографика | `done` | `fluid` 768–1440 в `:root`; line-height `1.3`; Header 6 Bold; caption desktop 14. Hero: заголовок h1, текст t1, бейдж t4 |
 | Static export (`build:static`) | `done` | Скрипт в `package.json` |
@@ -57,9 +57,17 @@
 | Offices `/offices-and-atms` | `wip` | Заготовка маршрута |
 | Corporate `/corporate`, SBP, RKO | `wip` | На главной ЮЛ продукты через `CardLink`. Остальные маршруты — каркас |
 | 404 | `done` | `NotFound` + `content/pages/not-found.json` |
-| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер / `#request` UI-kit. Форма `#request` без флоу до RHF. Страницы партнёров — заглушки |
+| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер / `#request` с RHF, SMS- и result-состояниями на заглушках. Визуальная сверка состояний остаётся отдельной задачей; страницы партнёров — заглушки |
 
 ## Changelog (кратко, новые сверху)
+
+### 2026-12-15
+
+- Формы RHF: состояние `lazy` у IMask синхронизировано с фокусом; шаблон телефона не скрывается после внутренних обновлений маски.
+- Формы RHF: SMS блокируется по сроку кода, лимиту попыток и серверным ошибкам; повтор доступен только после задержки. Сессии изолированы по экземплярам, сетевые исключения завершают pending.
+- Формы RHF: типы полей, обязательность и начальные значения согласий применяются из контента; добавлен extension point для шага после SMS. Добавлены 7 компонентных тестов.
+- Private `#request`: успешный результат использует ссылку из контента; при переходе диалог закрывается, вложенные окна корректно снимают блокировку прокрутки.
+- Private `#request`: SMS-диалог оставляет форму на фоне; прокрутка страницы сохраняется и восстанавливается, номер можно изменить без повторного ввода. Маска телефона отображается только при фокусе, каретка ставится в первую позицию ввода, незаполненный шаблон не попадает в данные формы.
 
 ### 2026-12-13
 

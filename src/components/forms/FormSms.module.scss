@@ -1,0 +1,204 @@
+@use '@/styles/breakpoints' as *;
+
+.root {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+
+    @include from(lg) {
+        gap: 48px;
+    }
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+
+    @include from(lg) {
+        gap: 24px;
+    }
+}
+
+.title {
+    margin: 0;
+    font-family: var(--font-heading), sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--pb-text-main, #191919);
+
+    @include from(lg) {
+        font-size: 40px;
+        line-height: 48px;
+    }
+}
+
+.sent {
+    font-size: 16px;
+    line-height: 20px;
+
+    @include from(lg) {
+        font-size: 18px;
+        line-height: 24px;
+    }
+}
+
+.sentText {
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+    color: var(--pb-text-main, #191919);
+}
+
+.textAction {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--pb-text-accent, #2d7d2f);
+    font-family: var(--font-main), sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    cursor: pointer;
+
+    @include from(lg) {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    .sent & {
+        margin-left: 4px;
+        vertical-align: baseline;
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.codeRow {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+
+    @include from(md) {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+}
+
+.field {
+    width: 100%;
+
+    @include from(md) {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+.confirm {
+    width: 100%;
+
+    @include from(md) {
+        width: auto;
+        flex-shrink: 0;
+    }
+}
+
+.confirm :global(button),
+.confirm :global(a) {
+    width: 100%;
+
+    @include from(md) {
+        width: auto;
+        min-height: 56px;
+        padding: 16px 36px;
+        font-size: 18px;
+        line-height: 24px;
+    }
+}
+
+.hint {
+    margin: 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--pb-text-secondary, #717174);
+
+    @include from(lg) {
+        font-size: 14px;
+    }
+}
+
+.error {
+    margin: 0;
+    color: var(--text-red, #ee5555);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.phoneField {
+    width: 100%;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+
+    @include from(md) {
+        flex-direction: row;
+    }
+}
+
+.cancel,
+.submitChange {
+    flex: 1;
+    width: 100%;
+}
+
+.cancel :global(button),
+.submitChange :global(button) {
+    width: 100%;
+
+    @include from(md) {
+        min-height: 56px;
+    }
+}
+
+.cancelBtn {
+    width: 100%;
+    min-height: 48px;
+    padding: 16px 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--pb-text-main, #191919);
+    font-family: var(--font-main), sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    cursor: pointer;
+
+    @include from(md) {
+        min-height: 56px;
+        font-size: 18px;
+        line-height: 24px;
+    }
+}

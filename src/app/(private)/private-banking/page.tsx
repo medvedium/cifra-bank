@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 import { buildPageMetadata } from '@/lib/seo/metadata'
-import { getPrivateBankingPage } from '@/lib/content/loader'
+import { getFormContent, getPrivateBankingPage } from '@/lib/content/loader'
 import HeroPrivate from '@/components/features/private/HeroPrivate'
 import PrivateServices from '@/components/features/private/PrivateServices'
 import PrivateDeposits from '@/components/features/private/PrivateDeposits'
@@ -17,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
     const page = await getPrivateBankingPage()
+    const form = await getFormContent(page.request.formId)
 
     return (
         <>
@@ -57,7 +58,7 @@ export default async function Home() {
                 <PrivateBanner content={page.banner} />
             </section>
             <section className="section" id={page.request.id}>
-                <PrivateRequest content={page.request} />
+                <PrivateRequest content={page.request} form={form} />
             </section>
             <section className="section">
                 <div className="container">

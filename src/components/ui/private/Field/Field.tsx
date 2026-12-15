@@ -1,7 +1,6 @@
 'use client'
 
-import { forwardRef, useState, type FocusEventHandler, type InputHTMLAttributes } from 'react'
-import { applyPrivateFieldMask, type PrivateFieldMask } from '@/lib/helpers/privateFieldMask'
+import { forwardRef, useState, type ChangeEvent, type FocusEventHandler, type InputHTMLAttributes } from 'react'
 import styles from './Field.module.scss'
 
 type FieldSize = 'L' | 'S'
@@ -14,10 +13,10 @@ type Props = {
     size?: FieldSize
     /** Высота 56px рядом с кнопкой. Плавающий label сохраняется. */
     compact?: boolean
-    mask?: PrivateFieldMask
     type?: 'text' | 'tel' | 'email' | 'password'
     inputMode?: InputHTMLAttributes<HTMLInputElement>['inputMode']
     error?: string
+    isInvalid?: boolean
     hint?: string
     isDisabled?: boolean
     isReadOnly?: boolean
@@ -25,6 +24,7 @@ type Props = {
     onBlur?: FocusEventHandler<HTMLInputElement>
     onFocus?: FocusEventHandler<HTMLInputElement>
     autoComplete?: string
+    maskOwned?: boolean
 }
 
 const Field = forwardRef<HTMLInputElement, Props>(function Field(
@@ -35,24 +35,25 @@ const Field = forwardRef<HTMLInputElement, Props>(function Field(
         onChange,
         size = 'L',
         compact = false,
-        mask,
         type = 'text',
         inputMode,
         error,
+        isInvalid,
         hint,
         isDisabled,
         isReadOnly,
         className = '',
         onBlur,
         onFocus,
-        autoComplete
+        autoComplete,
+        maskOwned = false
     },
     ref
 ) {
     const [focused, setFocused] = useState(false)
     const filled = value.trim().length > 0
     const floated = focused || filled
-    const showError = Boolean(error)
+    const showError = Boolean(error || isInvalid)
 
     const rootClass = [
         styles.root,
@@ -75,19 +76,21 @@ const Field = forwardRef<HTMLInputElement, Props>(function Field(
                     className={styles.input}
                     name={name}
                     type={type}
-                    inputMode={inputMode ?? (mask === 'phone' || mask === 'sms' ? 'tel' : undefined)}
-                    value={value}
+                    inputMode={inputMode}
+                    {...(maskOwned
+                        ? {}
+                        : {
+                              value,
+                              onChange: (event: ChangeEvent<HTMLInputElement>) =>
+                                  onChange(event.target.value)
+                          })}
                     placeholder=" "
                     disabled={isDisabled}
                     readOnly={isReadOnly}
                     autoComplete={autoComplete}
                     aria-label={label}
                     aria-invalid={showError || undefined}
-                    aria-describedby={showError || hint ? `${name}-hint` : undefined}
-                    onChange={(event) => {
-                        const next = mask ? applyPrivateFieldMask(mask, event.target.value) : event.target.value
-                        onChange(next)
-                    }}
+                    aria-describedby={error || hint ? `${name}-hint` : undefined}
                     onBlur={(event) => {
                         setFocused(false)
                         onBlur?.(event)
@@ -98,7 +101,7 @@ const Field = forwardRef<HTMLInputElement, Props>(function Field(
                     }}
                 />
             </label>
-            {showError || hint ? (
+            {error || hint ? (
                 <p
                     id={`${name}-hint`}
                     className={showError ? styles.errorText : styles.hint}

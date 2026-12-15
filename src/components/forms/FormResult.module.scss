@@ -1,0 +1,107 @@
+@use '@/styles/breakpoints' as *;
+
+.root {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+    text-align: center;
+
+    @include from(lg) {
+        gap: 48px;
+    }
+}
+
+.body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+
+    @include from(lg) {
+        gap: 32px;
+    }
+}
+
+.icon {
+    display: block;
+    width: 48px;
+    height: 48px;
+
+    @include from(lg) {
+        width: 64px;
+        height: 64px;
+    }
+}
+
+.copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.title {
+    margin: 0;
+    font-family: var(--font-heading), sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--pb-text-main, #191919);
+
+    @include from(lg) {
+        font-size: 32px;
+        line-height: 36px;
+    }
+}
+
+.description {
+    margin: 0;
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--pb-text-secondary, #717174);
+
+    @include from(lg) {
+        font-size: 24px;
+        line-height: 28px;
+    }
+
+    :global(a) {
+        color: inherit;
+        text-decoration: none;
+    }
+}
+
+.html {
+    width: 100%;
+    text-align: left;
+    color: var(--pb-text-main, #191919);
+
+    :global(a) {
+        color: var(--pb-text-accent, #2d7d2f);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+.action {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.action :global(button),
+.action :global(a) {
+    width: 100%;
+    min-height: 48px;
+
+    @include from(md) {
+        width: auto;
+        min-height: 56px;
+        padding: 16px 36px;
+        font-size: 18px;
+        line-height: 24px;
+    }
+}

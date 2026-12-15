@@ -1,3 +1,4 @@
+import type { FormId } from '@/lib/forms/types'
 import type { HeroCtaAction, ImageSource, Seo } from './shared'
 
 export type PrivateButtonVariant =
@@ -194,27 +195,9 @@ export interface PrivateBannerContent {
     }
 }
 
-export type PrivateRequestConsentPart = {
-    text: string
-    href?: string
-}
-
-export type PrivateRequestConsent = {
-    name: string
-    required?: boolean
-    defaultChecked?: boolean
-    parts: PrivateRequestConsentPart[]
-}
-
-export type PrivateRequestField = {
-    name: string
-    label: string
-    type?: 'text' | 'tel' | 'email'
-}
-
 export interface PrivateRequestSection {
     id: string
-    formId: string
+    formId: FormId
     title: string
     description: string
     decor: {
