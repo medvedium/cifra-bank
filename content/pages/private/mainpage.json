@@ -18,7 +18,7 @@
         "image": {
             "alt": "",
             "desktop": {
-                "src": "/assets/images/private/img-private-hero-bg.jpg",
+                "src": "/assets/images/private/services/img-private-hero-bg.jpg",
                 "width": 1920,
                 "height": 906
             }
@@ -54,18 +54,18 @@
                 "descriptionMobile": "Единый абонемент с доступом в студии фитнеса и Wellness",
                 "icon": "lotus",
                 "logo": {
-                    "src": "/assets/images/private/img-private-sport-i-krasota-logo.svg",
+                    "src": "/assets/images/private/services/img-private-sport-i-krasota-logo.svg",
                     "width": 271,
                     "height": 50
                 },
                 "cover": {
                     "desktop": {
-                        "src": "/assets/images/private/img-private-sport-i-krasota.png",
+                        "src": "/assets/images/private/services/img-private-sport-i-krasota.png",
                         "width": 1920,
                         "height": 906
                     },
                     "mobile": {
-                        "src": "/assets/images/private/img-private-sport-i-krasota-mobile.png",
+                        "src": "/assets/images/private/services/img-private-sport-i-krasota-mobile.png",
                         "width": 750,
                         "height": 375
                     }
@@ -94,8 +94,8 @@
                     "informer": null,
                     "contacts": null,
                     "media": {
-                        "src": "/assets/images/private/img-private-sport-i-krasota-mobile.png",
-                        "poster": "/assets/images/private/img-private-sport-i-krasota.png",
+                        "src": "/assets/images/private/services/img-private-sport-i-krasota-mobile.png",
+                        "poster": "/assets/images/private/services/img-private-sport-i-krasota.png",
                         "title": "Как использовать Fitmost"
                     }
                 }
@@ -109,12 +109,12 @@
                 "logo": null,
                 "cover": {
                     "desktop": {
-                        "src": "/assets/images/private/img-private-strahovanie.png",
+                        "src": "/assets/images/private/services/img-private-strahovanie.png",
                         "width": 1920,
                         "height": 906
                     },
                     "mobile": {
-                        "src": "/assets/images/private/img-private-strahovanie-mobile.png",
+                        "src": "/assets/images/private/services/img-private-strahovanie-mobile.png",
                         "width": 750,
                         "height": 375
                     }
@@ -155,12 +155,12 @@
                 "logo": null,
                 "cover": {
                     "desktop": {
-                        "src": "/assets/images/private/img-private-personalny-manager.png",
+                        "src": "/assets/images/private/services/img-private-personalny-manager.png",
                         "width": 1920,
                         "height": 906
                     },
                     "mobile": {
-                        "src": "/assets/images/private/img-private-personalny-manager-mobile.png",
+                        "src": "/assets/images/private/services/img-private-personalny-manager-mobile.png",
                         "width": 750,
                         "height": 375
                     }
@@ -189,18 +189,18 @@
                 "descriptionMobile": "Финансовые, юридические и налоговые решения",
                 "icon": "judge",
                 "logo": {
-                    "src": "/assets/images/private/img-private-uridicheskie-uslugi-logo.svg",
+                    "src": "/assets/images/private/services/img-private-uridicheskie-uslugi-logo.svg",
                     "width": 212,
                     "height": 50
                 },
                 "cover": {
                     "desktop": {
-                        "src": "/assets/images/private/img-private-uridicheskie-uslugi.png",
+                        "src": "/assets/images/private/services/img-private-uridicheskie-uslugi.png",
                         "width": 1920,
                         "height": 906
                     },
                     "mobile": {
-                        "src": "/assets/images/private/img-private-uridicheskie-uslugi-mobile.png",
+                        "src": "/assets/images/private/services/img-private-uridicheskie-uslugi-mobile.png",
                         "width": 750,
                         "height": 375
                     }
@@ -247,18 +247,18 @@
                 "descriptionMobile": "Комфортные поездки с персональным подходом и возможностью выбора оптимального класса\nавтомобиля",
                 "icon": "taxi",
                 "logo": {
-                    "src": "/assets/images/private/img-private-bisnes-taksi-logo.svg",
+                    "src": "/assets/images/private/services/img-private-bisnes-taksi-logo.svg",
                     "width": 362,
                     "height": 50
                 },
                 "cover": {
                     "desktop": {
-                        "src": "/assets/images/private/img-private-bisnes-taksi.png",
+                        "src": "/assets/images/private/services/img-private-bisnes-taksi.png",
                         "width": 1920,
                         "height": 906
                     },
                     "mobile": {
-                        "src": "/assets/images/private/img-private-bisnes-taksi-mobile.png",
+                        "src": "/assets/images/private/services/img-private-bisnes-taksi-mobile.png",
                         "width": 750,
                         "height": 375
                     }
@@ -288,8 +288,8 @@
                     "informer": null,
                     "contacts": null,
                     "media": {
-                        "src": "/assets/images/private/img-private-sport-i-krasota-mobile.png",
-                        "poster": "/assets/images/private/img-private-sport-i-krasota.png"
+                        "src": "/assets/images/private/services/img-private-sport-i-krasota-mobile.png",
+                        "poster": "/assets/images/private/services/img-private-sport-i-krasota.png"
                     }
                 }
             },
@@ -302,12 +302,12 @@
                 "logo": null,
                 "cover": {
                     "desktop": {
-                        "src": "/assets/images/private/img-private-konserzh-servis.png",
+                        "src": "/assets/images/private/services/img-private-konserzh-servis.png",
                         "width": 1920,
                         "height": 906
                     },
                     "mobile": {
-                        "src": "/assets/images/private/img-private-konserzh-servis-mobile.png",
+                        "src": "/assets/images/private/services/img-private-konserzh-servis-mobile.png",
                         "width": 750,
                         "height": 375
                     }
@@ -356,12 +356,12 @@
                 "logo": null,
                 "cover": {
                     "desktop": {
-                        "src": "/assets/images/private/img-private-kurs-valut.png",
+                        "src": "/assets/images/private/services/img-private-kurs-valut.png",
                         "width": 1920,
                         "height": 906
                     },
                     "mobile": {
-                        "src": "/assets/images/private/img-private-kurs-valut-mobile.png",
+                        "src": "/assets/images/private/services/img-private-kurs-valut-mobile.png",
                         "width": 750,
                         "height": 375
                     }
@@ -392,12 +392,12 @@
                 "logo": null,
                 "cover": {
                     "desktop": {
-                        "src": "/assets/images/private/img-private-on-pass.png",
+                        "src": "/assets/images/private/services/img-private-on-pass.png",
                         "width": 1920,
                         "height": 906
                     },
                     "mobile": {
-                        "src": "/assets/images/private/img-private-on-pass-mobile.png",
+                        "src": "/assets/images/private/services/img-private-on-pass-mobile.png",
                         "width": 750,
                         "height": 375
                     }
@@ -427,8 +427,8 @@
                     "informer": null,
                     "contacts": null,
                     "media": {
-                        "src": "/assets/images/private/img-private-sport-i-krasota-mobile.png",
-                        "poster": "/assets/images/private/img-private-sport-i-krasota.png"
+                        "src": "/assets/images/private/services/img-private-sport-i-krasota-mobile.png",
+                        "poster": "/assets/images/private/services/img-private-sport-i-krasota.png"
                     }
                 }
             }
