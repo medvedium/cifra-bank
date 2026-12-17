@@ -13,6 +13,7 @@
 
 # testing
 /coverage
+.junie/plans/
 
 # next.js
 /.next/
