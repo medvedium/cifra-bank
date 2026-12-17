@@ -2,25 +2,27 @@
 name: git-pr-prep
 description: >-
   Prepares a git shipping plan for cifra-bank.ru: branch name, file list,
-  commit message, PR title and body. Use when the user asks to commit, push,
-  open a PR, or «подготовь план деплоя / коммита / PR» — before running git
-  write commands unless they explicitly asked to execute.
+  semantic commit groups and messages, PR title and body. Use when the user
+  asks for a delivery plan; actual Git operations require a separate explicit
+  user command.
 ---
 
 # Git / PR prep (cifra-bank.ru)
 
 ## When this skill applies
 
-User wants to ship work but first needs a **plan** (or an executed commit/PR). Default: **propose the plan, do not commit/push** until they say «коммить», «пуш», «создай PR».
+For a Git delivery-plan request, prepare the plan only; do not proactively offer or initiate commits, pushes, or PR creation. Do not treat approval of a plan or «действуй по плану» as permission to perform Git write operations. A separate, explicit user command naming the requested operation is required.
+
+When preparing a plan, include the current/proposed branch, files grouped by meaning, a separate commit message for each logical change, and the PR title and description. Never combine unrelated work into one commit. Use separate branches only when the changes can be released independently; otherwise keep dependent commits on one branch.
 
 Also used when **starting a stage**: if still on `main`, name the branch and switch before feature edits (see `site-roadmap` / `project-workflow`).
 
 ## Workflow
 
 1. Inspect (read-only): `git status`, `git diff` / `git diff --stat`, `git log -8 --oneline`, current branch vs `main`.
-2. **Split unrelated changes** into separate branches/PRs (Hero ≠ Footer spacing ≠ Cursor skills, unless user wants one dump).
-3. Output a fixed template (Russian is fine for messages — match recent `git log` style).
-4. Only after explicit approval: create branch if needed, `git add` listed files only, commit via HEREDOC, push, `gh pr create`.
+2. Group files into separate commits by logical meaning; never bundle unrelated changes. Use separate branches only when groups can be released independently; keep dependent commits together on one branch.
+3. Output the plan only: current/proposed branch, files per semantic commit, one commit message per group, PR title and description (Russian is fine; match recent `git log` style).
+4. Do not create/switch branches, stage files, commit, push, or create a PR unless the user separately and explicitly requests that exact operation.
 
 ## Start of a stage (before coding)
 
@@ -30,24 +32,24 @@ If `git branch --show-current` is `main`/`master` (or work belongs on a new bran
 2. Create/switch (`git checkout -b …`) unless the user forbids it.
 3. Tell the user the branch name in the same reply as the first assignment.
 
-## Output template (always)
+## Output template (for a requested delivery plan)
 
 ```markdown
 ### Ветка
 `type/short-kebab-name`
 
 ### Файлы в коммит
-- path/one
-- path/two
+- **Коммит 1 — смысловая часть:** `path/one`, `path/two`
+- **Коммит 2 — другая смысловая часть:** `path/three`
 
 ### Не включать
 - path/unrelated (почему)
 
-### Сообщение коммита
+### Сообщения коммитов
 ```
-Краткий заголовок в стиле репо.
+Коммит 1: краткий заголовок в стиле репо.
 
-Опционально 1–2 предложения «зачем».
+Коммит 2: краткий заголовок в стиле репо.
 ```
 
 ### PR
