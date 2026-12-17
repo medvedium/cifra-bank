@@ -1,4 +1,4 @@
-import Tabs from '@/components/ui/Tabs'
+import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@/components/ui/Tabs'
 import type { ExchangeRatesContent, RatesConfig } from '@/lib/content/types'
 import ExchangeRatesInner from '@/components/features/ExchangeRates/ExchangeRatesInner'
 
@@ -14,34 +14,27 @@ export default function ExchangeRatesView({ data, content }: Props) {
             <p>
                 Снимок: {data.meta.city}, офисов {data.offices.length}, дефолт {data.defaultOfficeCode}
             </p>
-            <Tabs.Root
-                defaultValue={'office'}
-                variant={'underline'}
-            >
-                <Tabs.List aria-label={'Способ обмена'}>
+            <Tabs defaultSelectedKey={'office'} variant={'underline'}>
+                <TabList aria-label={'Способ обмена'}>
                     {content.tabs.map((tab) => (
-                        <Tabs.Trigger
-                            value={tab.id}
-                            key={tab.id}
-                        >
+                        <Tab id={tab.id} key={tab.id}>
                             {tab.value}
-                        </Tabs.Trigger>
+                        </Tab>
                     ))}
-                </Tabs.List>
+                </TabList>
 
-                {content.tabs.map((tab) => (
-                    <Tabs.Panel
-                        value={tab.id}
-                        key={tab.id}
-                    >
-                        <ExchangeRatesInner
-                            data={data}
-                            content={content}
-                            tabId={tab.id}
-                        />
-                    </Tabs.Panel>
-                ))}
-            </Tabs.Root>
+                <TabPanels>
+                    {content.tabs.map((tab) => (
+                        <TabPanel id={tab.id} key={tab.id}>
+                            <ExchangeRatesInner
+                                data={data}
+                                content={content}
+                                tabId={tab.id}
+                            />
+                        </TabPanel>
+                    ))}
+                </TabPanels>
+            </Tabs>
         </div>
     )
 }

@@ -9,6 +9,7 @@ import PrivateCards from '@/components/features/private/PrivateCards'
 import PrivatePartners from '@/components/features/private/PrivatePartners'
 import PrivateBanner from '@/components/features/private/PrivateBanner'
 import PrivateRequest from '@/components/features/private/PrivateRequest'
+import PrivateFaq from '@/components/features/private/PrivateFaq'
 
 export async function generateMetadata(): Promise<Metadata> {
     const page = await getPrivateBankingPage()
@@ -60,11 +61,7 @@ export default async function Home() {
             <section className="section" id={page.request.id}>
                 <PrivateRequest content={page.request} form={form} />
             </section>
-            <section className="section">
-                <div className="container">
-                    <h2 className="section-title">Полезно знать</h2>
-                </div>
-            </section>
+            <PrivateFaq content={page.faq} />
             <section className="section">
                 <div className="container">
                     <h2 className="section-title">Документы</h2>

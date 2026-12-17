@@ -2,12 +2,12 @@
 
 > **Source of truth** для статуса работ. Любой новый чат: сначала прочитай этот файл (`@docs/roadmap.md`), бери задачу из **Next**, по завершении обнови статусы и **Changelog**.
 
-Обновлено: 2026-12-15
+Обновлено: 2026-12-17
 
 ## Next (что брать в работу)
 
-1. Формы RHF — согласовать серверный контракт и защищённую привязку СМС к заявке перед реальной интеграцией.
-2. **Курсы валют на главной** — пауза. После стека форм: UI по `bank_source` / `ind-homepage` (`#rates`); модалка брони на новом Form.
+1. Private FAQ — заменить неполный макетный текст утверждёнными вопросами и ответами для всех категорий.
+2. Формы RHF — согласовать серверный контракт и защищённую привязку СМС к заявке перед реальной интеграцией.
 3. Private Banking — продолжить секции по макетам; визуально сверить подвал и `#request`.
 
 Порядок можно менять; в чате явно скажи, если берёшь не первый пункт.
@@ -29,7 +29,7 @@
 | Header / MobileMenu / Search в шапке | `done` | `src/components/layout/Header` |
 | Footer + city select | `done` | `src/components/layout/Footer` |
 | Theme toggler | `wip` | TODO в `src/app/layout.tsx` |
-| UI-kit (Button, Tabs, TextLink, Logo, Icons…) | `done` | Shared Button без `glass`; Private kit в `ui/private` (Button / Field / Checkbox / Select / MoneyField, `glass` + `outlineOnDark`). Калькуляторный набор: ChipRadio, Toggle, Field, Select (RAC), RangeSlider, RangeField, Tooltip, Switch. Стенд `/ui`. Helpers: `amountFormat`, `formatPeriod` |
+| UI-kit (Button, Tabs, TextLink, Logo, Icons…) | `wip` | Shared Button без `glass`; Private kit в `ui/private` (Button / Field / Checkbox / Select / MoneyField, `glass` + `outlineOnDark`). Калькуляторный набор: ChipRadio, Toggle, Field, Select (RAC), RangeSlider, RangeField, Tooltip, Switch. AccordionItem и группа с одним открытым пунктом готовы; заголовок кликабелен по всей площади в Retail и Private, содержит шеврон, панель плавно раскрывается/сворачивается и учитывает `prefers-reduced-motion`; закрытый контент недоступен через `aria-hidden`/`inert`. RAC Tabs поддерживают вертикальную ориентацию, fade-переходы панелей и анимируемый TabPanels; `AccordionTabs` принимает данные извне, сохраняет состояние при переключении, скрывает scrollbar переполненного TabList и показывает градиентные стрелки по краям, подогнанные по высоте списка и скруглённые под его сегментный внешний радиус; горизонтальный overscroll ограничен списком. Private-вариант не выходит за ширину контейнера, а фокус вкладок прокручивает крайние элементы из-под стрелочных оверлеев. Компонент подключён на `/deposits` и в Private с отдельным оформлением. Стенд `/ui`. Helpers: `amountFormat`, `formatPeriod` |
 | Калькулятор вклада | `done` | `DepositCalculator` на главной; `content/common/depo.json` + тексты в `home.json`; расчёт LWD/ED; тогглер только `rub:cifra` |
 | Shared forms / mock API | `wip` | RHF + Zod + Zustand + IMask; SMS-переходы, экран результата и заглушки готовы. Серверный контракт и защищённая сессия не подключены. Ветка `feature/forms-rhf` |
 | Cursor rules/skills | `done` | `.cursor/rules`, `.cursor/skills` |
@@ -52,14 +52,33 @@
 
 | Страница | Статус | Заметки |
 |----------|--------|---------|
+| Savings `/deposits` | `wip` | Интегрирован FAQ «Полезно знать»: 6 категорий, вкладка «Все», 16 вопросов из `content/pages/retail/deposits.json` |
 | Service packages `/service-packages` | `wip` | Фичи + JSON есть; сверять с продом |
 | Search `/search` | `wip` | Client loader под static export |
 | Offices `/offices-and-atms` | `wip` | Заготовка маршрута |
 | Corporate `/corporate`, SBP, RKO | `wip` | На главной ЮЛ продукты через `CardLink`. Остальные маршруты — каркас |
 | 404 | `done` | `NotFound` + `content/pages/not-found.json` |
-| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер / `#request` с RHF, SMS- и result-состояниями на заглушках; адаптивный футер. Визуальная сверка формы остаётся отдельной задачей; страницы партнёров — заглушки |
+| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер / `#request` с RHF, SMS- и result-состояниями на заглушках / `#faq` на `AccordionTabs` с Private-оформлением; FAQ пока содержит только видимые в Figma вопросы и один ответ. Адаптивный футер; визуальная сверка формы остаётся отдельной задачей; страницы партнёров — заглушки |
 
 ## Changelog (кратко, новые сверху)
+
+### 2026-12-17
+
+- Private AccordionItem: кликабельная область заголовка расширена на весь внутренний отступ карточки, сохранив выравнивание текста и ответа.
+- Private FAQ: удалено искусственное расширение панели, стабилизировано положение заголовка аккордеона при анимации, кнопки прокрутки отодвинуты от рамки TabList, а фокус крайних вкладок прокручивает их из-под оверлеев.
+- Private Banking: добавлен FAQ «Полезно знать» на `AccordionTabs` с Private-оформлением; перенесены категории и видимые макетные вопросы/ответ. Остальные ответы и наполнение категорий нужно заменить утверждённым контентом.
+- UI-kit: AccordionItem плавно раскрывает/сворачивает панель через CSS Grid и fade; закрытое содержимое помечается `aria-hidden`/`inert`, переходы отключаются при `prefers-reduced-motion`.
+- UI-kit: стрелки прокрутки в `AccordionTabs` ограничены высотой TabList; наружные углы скруглены под радиус варианта `segment`.
+- UI-kit: стрелки переполненного TabList в `AccordionTabs` размещены поверх его краёв с градиентами по Figma; горизонтальный overscroll остаётся внутри списка.
+- UI-kit: AccordionItem получил шеврон и кликабельный заголовок с padding; переполненный TabList в AccordionTabs прокручивается без видимого scrollbar и с направленными стрелками управления.
+- Savings `/deposits`: компонент `AccordionTabs` подключён с вкладкой «Все» и шестью категориями FAQ; в JSON перенесены 16 вопросов и ответов с прод-страницы.
+- UI-kit: завершён `AccordionTabs` — типизированный компонент принимает табы и accordion items через props, сохраняет состояние каждой группы; добавлены целевые тесты.
+- UI-kit: экспорт `TabPanels` из `@/components/ui/Tabs` подтверждён; `pnpm exec tsc --noEmit` проходит, TS2724 не воспроизводится.
+- UI-kit: панели RAC Tabs плавно появляются/исчезают по `data-entering`/`data-exiting`; RAC удерживает уходящую панель до конца анимации, а `shouldForceMount` можно включить для сохранения состояния.
+- UI-kit: добавлен фасад `TabPanels` с анимацией высоты RAC; добавлена вертикальная раскладка Tabs и клавиатурная навигация вверх/вниз.
+- UI-kit: неактивные панели RAC Tabs остаются смонтированными, но скрываются по `data-inert`; добавлена регрессионная проверка фасада.
+- UI-kit: общий Tabs переведён на RAC; ExchangeRates и ServicePackages используют новый фасад, добавлены тесты ARIA, клавиатуры, вариантов оформления и смонтированных неактивных панелей.
+- UI-kit: добавлена группа аккордеона с одним открытым пунктом и `defaultOpenId`; покрыты начальное состояние, переключение и закрытие повторным нажатием.
 
 ### 2026-12-15
 

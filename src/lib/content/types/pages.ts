@@ -1,6 +1,30 @@
 import type { DepositCalculatorContent } from './deposits'
 import type { ExchangeRatesContent } from './rates'
-import type { HeroItem, Products, Seo } from './shared'
+import type { BreadcrumbItem, HeroItem, Products, Seo } from './shared'
+
+export interface DepositFaqQuestion {
+    id: string
+    title: string
+    content: string
+}
+
+export interface DepositFaqCategory {
+    id: string
+    title: string
+    items: DepositFaqQuestion[]
+}
+
+export interface DepositsPage {
+    slug: string
+    seo: Seo
+    breadcrumbs: BreadcrumbItem[]
+    faq: {
+        title: string
+        ariaLabel: string
+        allLabel: string
+        categories: DepositFaqCategory[]
+    }
+}
 
 export interface HomePage {
     slug: string

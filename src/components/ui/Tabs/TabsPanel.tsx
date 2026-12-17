@@ -1,25 +1,17 @@
 'use client'
 
-import type {ReactNode} from 'react'
-import {useTabsContext} from './TabsContext'
+import { TabPanel as RACTabPanel, type TabPanelProps as RACTabPanelProps } from 'react-aria-components'
+import styles from './Tabs.module.scss'
 
-type TabsPanelProps = {
-    value: string
-    children: ReactNode
-}
+type TabsPanelProps = RACTabPanelProps
 
-export default function TabsPanel({value, children}: TabsPanelProps) {
-    const {activeTab, baseId} = useTabsContext()
-    const isActive = activeTab === value
+export default function TabsPanel({ className, ...props }: TabsPanelProps) {
+    const panelClassName = typeof className === 'function' ? className : () => className
 
     return (
-        <div
-            role={"tabpanel"}
-            id={`${baseId}-panel-${value}`}
-            aria-labelledby={`${baseId}-trigger-${value}`}
-            hidden={!isActive}
-        >
-            {children}
-        </div>
+        <RACTabPanel
+            {...props}
+            className={(renderProps) => [styles.panel, panelClassName(renderProps)].filter(Boolean).join(' ')}
+        />
     )
 }

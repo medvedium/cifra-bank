@@ -1,6 +1,7 @@
 import {
     CorporateHomePage,
     DepositsConfig,
+    DepositsPage,
     FooterContent,
     HomePage,
     Navigation,
@@ -43,6 +44,10 @@ export async function getFooter(): Promise<FooterContent> {
 // 1. Retail
 export async function getHomePage(): Promise<HomePage> {
     return readJson<HomePage>('pages/home.json')
+}
+
+export async function getDepositsPage(): Promise<DepositsPage> {
+    return readJson<DepositsPage>('pages/retail/deposits.json')
 }
 
 export async function getServicePackagesPage(): Promise<ServicePackagesPage> {

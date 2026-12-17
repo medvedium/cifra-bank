@@ -206,6 +206,26 @@ export interface PrivateRequestSection {
     }
 }
 
+export interface PrivateFaqItem {
+    id: string
+    title: string
+    answer?: string
+}
+
+export interface PrivateFaqTab {
+    id: string
+    title: string
+    defaultOpenId?: string
+    items: PrivateFaqItem[]
+}
+
+export interface PrivateFaqSection {
+    id: string
+    title: string
+    ariaLabel: string
+    items: PrivateFaqTab[]
+}
+
 export interface PrivatePage {
     slug: string
     seo: Seo
@@ -217,6 +237,7 @@ export interface PrivatePage {
     cards: PrivateCardsSection
     banner: PrivateBannerContent
     request: PrivateRequestSection
+    faq: PrivateFaqSection
     partners: {
         id: string
         title: string
