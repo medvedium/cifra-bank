@@ -1,0 +1,152 @@
+@use '@/styles/breakpoints' as *;
+
+.item {
+	position: relative;
+	border-radius: 8px;
+	background-color: var(--background-secondary);
+	border: 1px solid var(--lines-light-grey);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	transition: background-color 0.3s linear;
+
+	&.open {
+		background-color: var(--color-background);
+	}
+}
+
+.title {
+	font-family: var(--font-heading), sans-serif;
+	font-size: var(--button-large-size);
+	line-height: var(--button-large-line-height);
+	font-weight: var(--button-weight);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border: 0;
+	width: 100%;
+	padding: 16px;
+	background-color: transparent;
+	cursor: pointer;
+	color: var(--text-main);
+	text-align: left;
+
+	span {
+		flex: 1;
+	}
+
+	&[disabled] {
+		color: var(--text-third);
+	}
+
+	@include from(md) {
+		padding: 24px;
+	}
+}
+
+.chevron {
+	flex-shrink: 0;
+	margin-left: 16px;
+	transition: transform 0.3s ease;
+
+	.open & {
+		transform: rotate(180deg);
+	}
+}
+
+.content {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.3s ease;
+
+	.open & {
+		grid-template-rows: 1fr;
+	}
+}
+
+.contentClip {
+	min-height: 0;
+	overflow: hidden;
+}
+
+.contentInner {
+	padding: 0 16px 16px;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+
+	.open & {
+		opacity: 1;
+	}
+
+	@include from(md) {
+		padding: 0 24px 24px;
+	}
+}
+
+.item[data-appearance='private'] {
+	min-height: 64px;
+	padding: 0;
+	border-color: var(--pb-stroke-decorative);
+	background-color: transparent;
+
+	&.open {
+		background-color: transparent;
+	}
+
+	.title {
+		min-height: 64px;
+		padding: 16px;
+		font-size: 16px;
+		line-height: 20px;
+		font-weight: 500;
+	}
+
+	.chevron {
+		width: 16px;
+		height: 16px;
+		color: var(--pb-icon-secondary);
+	}
+
+	.contentInner {
+		padding: 16px 16px;
+		color: var(--pb-text-secondary);
+		font-family: var(--font-main), sans-serif;
+		font-size: 16px;
+		font-weight: 400;
+		line-height: 20px;
+
+		&:empty {
+			padding: 0;
+		}
+
+		:global(p) {
+			margin: 0;
+		}
+	}
+
+	@include from(md) {
+		min-height: 80px;
+
+		.title {
+			min-height: 80px;
+			padding: 24px;
+			font-size: 18px;
+			line-height: 24px;
+		}
+
+		.contentInner {
+			padding: 16px 24px 24px;
+			font-size: 18px;
+			line-height: 24px;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.item,
+	.chevron,
+	.content,
+	.contentInner {
+		transition: none;
+	}
+}

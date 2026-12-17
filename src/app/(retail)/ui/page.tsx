@@ -9,6 +9,7 @@ import SelectElement from '@/components/ui/Select'
 import RangeField from '@/components/features/RangeField'
 import { formatAmount, type AmountCurrency } from '@/lib/helpers/amountFormat'
 import Tooltip from '@/components/ui/Tooltip'
+import AccordionItem from '@/components/ui/Accordion'
 
 const switchOptions = [
     { value: 'rub', label: 'Рубли' },
@@ -233,6 +234,13 @@ export default function UiPage() {
                         />
                     </div>
                 </div>
+            </section>
+
+            <section className="section">
+                <h2 className="section__title">Аккордеон</h2>
+                <AccordionItem title={'test'} >
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Facere facilis iusto sint. Beatae cum dignissimos doloribus eaque eos et nemo nobis obcaecati perspiciatis, repellat reprehenderit unde? Aspernatur debitis doloribus dolorum ea esse exercitationem, hic iste laborum magnam, minima minus obcaecati odio officiis optio, perferendis quam quas quasi quibusdam rem voluptas! Adipisci commodi incidunt placeat unde voluptatem! Ad, amet aut culpa esse explicabo minus nam nemo nobis quae, quam quos tempora.
+                </AccordionItem>
             </section>
         </div>
     )

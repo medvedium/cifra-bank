@@ -1,13 +1,5 @@
-import TabsRoot from './TabsRoot'
-import TabsList from './TabsList'
-import TabsPanel from './TabsPanel'
-import TabsTrigger from './TabsTrigger'
-
-const Tabs = {
-    Root: TabsRoot,
-    List: TabsList,
-    Panel: TabsPanel,
-    Trigger: TabsTrigger,
-}
-
-export default Tabs
+export { default as Tabs } from './TabsRoot'
+export { default as TabList } from './TabsList'
+export { default as TabPanels } from './TabsPanels'
+export { default as Tab } from './TabsTrigger'
+export { default as TabPanel } from './TabsPanel'

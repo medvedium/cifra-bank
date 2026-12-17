@@ -1,17 +1,14 @@
 'use client'
 
-import { type ReactNode, useId, useState } from 'react'
-import { TabsContext, TabsVariant } from './TabsContext'
+import { Tabs as RACTabs, type TabsProps as RACTabsProps } from 'react-aria-components'
+import styles from './Tabs.module.scss'
 
-type TabsRootProps = {
-    defaultValue: string
+export type TabsVariant = 'segment' | 'underline'
+
+type TabsRootProps = Omit<RACTabsProps, 'className'> & {
     variant?: TabsVariant
-    children: ReactNode
 }
 
-export default function TabsRoot({ defaultValue, variant = 'underline', children }: TabsRootProps) {
-    const [activeTab, setActiveTab] = useState(defaultValue)
-    const baseId = useId()
-
-    return <TabsContext.Provider value={{ activeTab, setActiveTab, baseId, variant }}>{children}</TabsContext.Provider>
+export default function TabsRoot({ variant = 'underline', ...props }: TabsRootProps) {
+    return <RACTabs {...props} className={styles.root} data-variant={variant} />
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import Tabs from '@/components/ui/Tabs'
+import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@/components/ui/Tabs'
 import CardList from '@/components/features/CardList'
 import ServicePackagesTabBlocks from '@/components/features/ServicePackages/ServicePackagesTabBlocks/ServicePackagesTabBlocks'
 import type { ServicePackagesCard, TabItem, TabBlock } from '@/lib/content/types'
@@ -19,27 +19,23 @@ export default function ServicePackagesTabsSection({
     defaultId = 'digital'
 }: ServicePackagesTabsSectionProps) {
     return (
-        <Tabs.Root defaultValue={defaultId} variant={'segment'}>
-            <Tabs.List aria-label={'Тип карты'}>
+        <Tabs defaultSelectedKey={defaultId} variant={'segment'}>
+            <TabList aria-label={'Тип карты'}>
                 {tabs.map((tab) => (
-                    <Tabs.Trigger
-                        value={tab.id}
-                        key={tab.id}
-                    >
+                    <Tab id={tab.id} key={tab.id}>
                         {tab.label}
-                    </Tabs.Trigger>
+                    </Tab>
                 ))}
-            </Tabs.List>
+            </TabList>
 
-            {tabs.map((tab) => (
-                <Tabs.Panel
-                    key={tab.id}
-                    value={tab.id}
-                >
-                    <CardList cards={cards.filter((card) => card.type === tab.id)} />
-                    {tabContent[tab.id]?.blocks && <ServicePackagesTabBlocks blocks={tabContent[tab.id].blocks} />}
-                </Tabs.Panel>
-            ))}
-        </Tabs.Root>
+            <TabPanels>
+                {tabs.map((tab) => (
+                    <TabPanel id={tab.id} key={tab.id}>
+                        <CardList cards={cards.filter((card) => card.type === tab.id)} />
+                        {tabContent[tab.id]?.blocks && <ServicePackagesTabBlocks blocks={tabContent[tab.id].blocks} />}
+                    </TabPanel>
+                ))}
+            </TabPanels>
+        </Tabs>
     )
 }

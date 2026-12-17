@@ -1,0 +1,9 @@
+.accordion {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+
+	&[data-appearance='private'] {
+		gap: 16px;
+	}
+}
