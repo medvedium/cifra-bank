@@ -20,11 +20,13 @@ export default function PrivateFaq({ content }: Props) {
     }))
 
     return (
-        <section className={`section ${styles.section}`} id={content.id}>
-            <div className={`container ${styles.container}`}>
-                <h2 className={styles.title}>{content.title}</h2>
-                <AccordionTabs items={items} ariaLabel={content.ariaLabel} appearance="private" />
-            </div>
-        </section>
+        <div className="container">
+            <h2 className={styles.title}>{content.title}</h2>
+            <AccordionTabs
+                items={items}
+                ariaLabel={content.ariaLabel}
+                appearance="private"
+            />
+        </div>
     )
 }

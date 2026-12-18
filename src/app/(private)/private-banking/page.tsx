@@ -45,23 +45,44 @@ export default async function Home() {
                     <PrivateOffers content={page.offers} />
                 </div>
             </section>
-            <section className="section" id={page.cards.id}>
+            <section
+                className="section"
+                id={page.cards.id}
+            >
                 <div className="container">
                     <PrivateCards content={page.cards} />
                 </div>
             </section>
-            <section className="section" id={page.partners.id}>
+            <section
+                className="section"
+                id={page.partners.id}
+            >
                 <div className="container">
-                    <PrivatePartners partners={page.partners.items} title={page.partners.title} subtitle={page.partners.subtitle} />
+                    <PrivatePartners
+                        partners={page.partners.items}
+                        title={page.partners.title}
+                        subtitle={page.partners.subtitle}
+                    />
                 </div>
             </section>
             <section className="section">
                 <PrivateBanner content={page.banner} />
             </section>
-            <section className="section" id={page.request.id}>
-                <PrivateRequest content={page.request} form={form} />
+            <section
+                className="section"
+                id={page.request.id}
+            >
+                <PrivateRequest
+                    content={page.request}
+                    form={form}
+                />
             </section>
-            <PrivateFaq content={page.faq} />
+            <section
+                className="section"
+                id={page.faq.id}
+            >
+                <PrivateFaq content={page.faq} />
+            </section>
             <section className="section">
                 <div className="container">
                     <h2 className="section-title">Документы</h2>
