@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import type { PrivateServiceItem } from '@/lib/content/types'
-import { PrivateIcon } from '@/components/features/private/PrivateIcons'
+import { PrivateIcon } from '@/components/ui/private'
 import { MaximizeIcon } from '@/components/ui/Icons'
 import styles from './ServiceCard.module.scss'
 

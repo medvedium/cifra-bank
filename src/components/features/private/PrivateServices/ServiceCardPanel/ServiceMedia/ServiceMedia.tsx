@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import type { PrivateServiceItem } from '@/lib/content/types'
-import { PrivatePlayIcon } from '@/components/ui/Icons'
+import { PrivatePlayIcon } from '@/components/ui/private'
 import styles from './ServiceMedia.module.scss'
 
 type ServiceMediaData = NonNullable<PrivateServiceItem['details']['media']>

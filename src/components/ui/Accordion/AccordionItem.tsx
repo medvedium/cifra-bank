@@ -1,7 +1,8 @@
 'use client'
 
 import { useId, useState } from 'react'
-import { ChevronIcon, PrivateChevronIcon } from '@/components/ui/Icons'
+import { ChevronIcon } from '@/components/ui/Icons'
+import { PrivateChevronIcon } from '@/components/ui/private'
 import styles from './AccordionItem.module.scss'
 
 type AccordionAppearance = 'retail' | 'private'

@@ -7,7 +7,7 @@ import dialogStyles from './FormDialog.module.scss'
 import styles from './FormResult.module.scss'
 import type { FormResultAction } from '@/lib/forms/types'
 import type { FormResultProps } from '@/components/forms/kit'
-import { ResultErrorIcon, ResultSuccessIcon } from '@/components/features/private/PrivateIcons'
+import { ResultErrorIcon, ResultSuccessIcon } from '@/components/ui/private'
 
 export default function FormResult({ kind, view, onClose, onRetry, Button }: FormResultProps) {
     const id = useId()

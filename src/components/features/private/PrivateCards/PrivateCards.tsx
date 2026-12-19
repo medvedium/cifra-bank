@@ -3,9 +3,8 @@
 import styles from './PrivateCards.module.scss'
 import { PrivateCardsSection } from '@/lib/content/types'
 import Image from 'next/image'
-import { PrivateButton } from '@/components/ui/private'
+import { PrivateButton, PrivateIcon } from '@/components/ui/private'
 import { ArrowRightLongIcon } from '@/components/ui/Icons'
-import { PrivateIcon } from '@/components/features/private/PrivateIcons'
 import { useIsMobile } from '@/lib/hooks'
 
 interface PrivateCardsProps {
