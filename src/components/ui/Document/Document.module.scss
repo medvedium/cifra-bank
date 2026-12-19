@@ -1,0 +1,59 @@
+@use '@/styles/breakpoints' as *;
+
+.document {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	text-decoration: none;
+
+	@media (hover: hover) {
+		&:hover {
+			.icon,
+			.title {
+				color: var(--text-link);
+			}
+		}
+	}
+}
+
+.icon {
+	color: var(--icons-main);
+	transition: color 0.2s;
+}
+
+.content {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.title {
+	color: var(--text-main);
+	font-size: 14px;
+	line-height: 16px;
+	transition: color 0.2s;
+}
+
+.description {
+	color: var(--text-secondary);
+	font-size: 10px;
+	font-weight: 500;
+	line-height: 16px;
+	letter-spacing: 0.72px;
+}
+
+.meta {
+	color: var(--text-secondary);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 16px;
+	letter-spacing: 0.72px;
+}
+
+.extension {
+	text-transform: uppercase;
+}
+
+.size {
+	text-transform: uppercase;
+}

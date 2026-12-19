@@ -105,3 +105,13 @@ export type BreadcrumbItem = {
     label: string
     href?: string
 }
+
+export type DocumentType = {
+    id?: string
+    title: string
+    href: string
+    extension: string
+    size: string
+    text: string
+    description?: string
+}

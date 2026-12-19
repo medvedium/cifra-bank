@@ -1,0 +1,15 @@
+@use '@/styles/breakpoints' as *;
+
+.list {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 24px;
+
+	@include from(md) {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	@include from(xl) {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}

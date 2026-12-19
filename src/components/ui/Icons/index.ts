@@ -13,7 +13,6 @@ export {
     OnlineCallIcon,
     VisuallyImpairedIcon,
     ChevronIcon,
-    PrivateChevronIcon,
     PinIcon,
     InternetBankIcon,
     SearchIcon,
@@ -22,11 +21,8 @@ export {
     ChevronRightIcon,
     CalculatorFooterIcon,
     MaximizeIcon,
-    PrivateLeftArrowIcon,
-    PrivateRightArrowIcon,
-    PrivateCloseIcon,
     HelpCircleIcon,
-    PrivatePlayIcon,
+    DocumentIcon,
     storeIcons,
     socialIcons
 } from './Icons'
