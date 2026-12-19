@@ -95,7 +95,7 @@
     --tooltip-bg: #24303b;
 
     // Layout
-    --spacing-section: 64px;
+    --spacing-section: 32px;
     --container-max-width: 1200px;
     --container-wide-width: 1440px;
 
@@ -180,6 +180,8 @@
         // Calculator Total Item
         --total-item-size: 40px;
         --total-item-line-height: 1.22;
+
+        --spacing-section: 64px;
     }
 }
 
