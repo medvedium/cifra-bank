@@ -1,5 +1,5 @@
 import type { FormId } from '@/lib/forms/types'
-import type { HeroCtaAction, ImageSource, Seo } from './shared'
+import type { HeroCtaAction, ImageSource, Seo, DocumentType } from './shared'
 
 export type PrivateButtonVariant =
     | 'primary'
@@ -226,6 +226,13 @@ export interface PrivateFaqSection {
     items: PrivateFaqTab[]
 }
 
+export interface PrivateDocumentsSection {
+    id: string
+    title: string
+    items: DocumentType[]
+    archive: DocumentType[]
+}
+
 export interface PrivatePage {
     slug: string
     seo: Seo
@@ -244,6 +251,7 @@ export interface PrivatePage {
         subtitle: string
         items: PrivatePartner[]
     }
+    documents: PrivateDocumentsSection
 }
 
 export interface PrivateHero {

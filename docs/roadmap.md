@@ -2,7 +2,7 @@
 
 > **Source of truth** для статуса работ. Любой новый чат: сначала прочитай этот файл (`@docs/roadmap.md`), бери задачу из **Next**, по завершении обнови статусы и **Changelog**.
 
-Обновлено: 2026-12-17
+Обновлено: 2026-12-19
 
 ## Next (что брать в работу)
 
@@ -58,9 +58,17 @@
 | Offices `/offices-and-atms` | `wip` | Заготовка маршрута |
 | Corporate `/corporate`, SBP, RKO | `wip` | На главной ЮЛ продукты через `CardLink`. Остальные маршруты — каркас |
 | 404 | `done` | `NotFound` + `content/pages/not-found.json` |
-| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер / `#request` с RHF, SMS- и result-состояниями на заглушках / `#faq` на `AccordionTabs` с Private-оформлением; FAQ пока содержит только видимые в Figma вопросы и один ответ. Адаптивный футер; визуальная сверка формы остаётся отдельной задачей; страницы партнёров — заглушки |
+| Private Banking `/private-banking` | `wip` | Hero / сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер / `#request` с RHF, SMS- и result-состояниями на заглушках / `#faq` на `AccordionTabs` с Private-оформлением / `#documents` с действующим списком и архивом (пока тестовые данные); FAQ пока содержит только видимые в Figma вопросы и один ответ. Адаптивный футер; визуальная сверка формы остаётся отдельной задачей; страницы партнёров — заглушки |
 
 ## Changelog (кратко, новые сверху)
+
+### 2026-12-19
+
+- Private Banking: добавлены тесты для списка документов и архива — ссылок, метаданных, optional description, legacy-записей без `id` и поведения пустого архива. Тестовые ссылки и данные остаются временными до подключения бэкенда.
+
+### 2026-12-18
+
+- Private UI-kit: иконки Private перенесены из общего `ui/Icons` в `ui/private/Icons` и экспортируются из private barrel.
 
 ### 2026-12-17
 

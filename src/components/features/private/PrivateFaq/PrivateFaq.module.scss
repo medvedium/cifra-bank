@@ -1,20 +1,5 @@
 @use '@/styles/breakpoints' as *;
 
-.section {
-    padding-block: 32px;
-    background-color: var(--pb-bg-faq);
-
-    @include from(md) {
-        padding-block: 64px;
-    }
-}
-
-.container {
-    @include from(xl) {
-        max-width: 1440px;
-    }
-}
-
 .title {
     margin: 0 0 32px;
     color: var(--pb-text-main);
