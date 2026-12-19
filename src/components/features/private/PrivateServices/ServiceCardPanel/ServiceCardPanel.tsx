@@ -1,6 +1,5 @@
 import { PrivateServiceItem } from '@/lib/content/types'
-import { PrivateIcon } from '@/components/features/private/PrivateIcons'
-import { PrivateCloseIcon } from '@/components/ui/Icons'
+import { PrivateCloseIcon, PrivateIcon } from '@/components/ui/private'
 import ServiceMedia from './ServiceMedia/ServiceMedia'
 
 import styles from './ServiceCardPanel.module.scss'

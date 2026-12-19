@@ -2,7 +2,7 @@
 
 import { Label, ListBox, ListBoxItem, Popover, Select, SelectValue, Button } from 'react-aria-components/Select'
 import { Text } from 'react-aria-components'
-import { PrivateChevronIcon } from '@/components/ui/Icons'
+import { PrivateChevronIcon } from '@/components/ui/private/Icons'
 import styles from './Select.module.scss'
 
 type Option = {
@@ -35,9 +35,9 @@ export default function PrivateSelect({
         <Select
             className={`${styles.root} ${styles[`size${size}`]} ${className}`.trim()}
             name={name}
-            selectedKey={value}
+            value={value || null}
             isDisabled={isDisabled}
-            onSelectionChange={(key) => {
+            onChange={(key) => {
                 if (key != null) onChange(String(key))
             }}
         >

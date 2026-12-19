@@ -1,4 +1,4 @@
-import { PrivateLeftArrowIcon, PrivateRightArrowIcon } from '@/components/ui/Icons'
+import { PrivateLeftArrowIcon, PrivateRightArrowIcon } from '@/components/ui/private'
 import styles from './SwiperNav.module.scss'
 
 export default function SwiperNav({

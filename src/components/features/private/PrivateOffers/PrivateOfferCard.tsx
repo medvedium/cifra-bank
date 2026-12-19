@@ -1,7 +1,6 @@
 import Image from 'next/image'
 import styles from './PrivateOfferCard.module.scss'
-import { PrivateIcon } from '@/components/features/private/PrivateIcons'
-import { PrivateButton } from '@/components/ui/private'
+import { PrivateButton, PrivateIcon } from '@/components/ui/private'
 import { ArrowRightLongIcon } from '@/components/ui/Icons'
 import type { ImageSource, PrivateOfferCardContent, PrivateOfferCta } from '@/lib/content/types'
 

@@ -3,7 +3,7 @@
 import { createPortal } from 'react-dom'
 import { useCallback, useEffect, useId, type ReactNode } from 'react'
 import { useIsClient } from '@/lib/hooks'
-import { PrivateCloseIcon } from '@/components/ui/Icons'
+import { PrivateCloseIcon } from '@/components/ui/private'
 import type { FormResultKind } from '@/lib/forms/types'
 import styles from './FormDialog.module.scss'
 

@@ -1,6 +1,28 @@
-import type { SVGProps } from 'react'
+import type { ReactNode, SVGProps } from 'react'
 
 type IconProps = SVGProps<SVGSVGElement>
+
+function Icon({
+    className,
+    viewBox,
+    width,
+    height,
+    children
+}: IconProps & { viewBox: string; width: number; height: number; children: ReactNode }) {
+    return (
+        <svg
+            className={className}
+            width={width}
+            height={height}
+            viewBox={viewBox}
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden
+        >
+            {children}
+        </svg>
+    )
+}
 
 function LotusIcon({ className, ...props }: IconProps) {
     return (
@@ -564,6 +586,91 @@ const privateIcons = {
     resultSuccess: ResultSuccessIcon,
     resultError: ResultErrorIcon
 } as const
+
+/** Private select chevron (icon_x24_chevron / Private). */
+export function PrivateChevronIcon({ className }: IconProps) {
+    return (
+        <Icon
+            className={className}
+            viewBox="0 0 24 24"
+            width={24}
+            height={24}
+        >
+            <path
+                d="M21 8.73635C19.1561 9.12105 17.2465 10.6086 15.6627 12.3917C14.0836 14.1695 12.9894 16.0559 12.6909 17L10.9827 16.8909C10.9093 16.4865 10.6423 15.8151 10.1609 14.9815C9.69027 14.1665 9.04996 13.2567 8.2925 12.3839C6.75152 10.6082 4.84312 9.12089 3 8.73635L3.35835 7C5.76421 7.50186 7.99061 9.33837 9.62251 11.2188C10.4515 12.174 11.1575 13.1756 11.6864 14.0917C11.7702 14.2367 11.8496 14.3819 11.9259 14.5253C12.5342 13.4847 13.3718 12.3093 14.3473 11.211C16.0111 9.338 18.2366 7.50168 20.6417 7L21 8.73635Z"
+                fill="currentColor"
+            />
+        </Icon>
+    )
+}
+
+export function PrivateRightArrowIcon({ className }: IconProps) {
+    return (
+        <Icon
+            className={className}
+            width={23}
+            height={14}
+            viewBox="0 0 23 14"
+        >
+            <path
+                d="M12.2158 0C12.6481 1.25688 14.029 2.66415 15.9541 3.8252C17.8502 4.96867 20.1069 5.77025 22.0684 5.92871V7.62402C20.1069 7.78248 17.8502 8.58407 15.9541 9.72754C14.029 10.8886 12.6481 12.2959 12.2158 13.5527L10.6084 13C11.235 11.178 13.0308 9.50609 15.0762 8.27246C15.4537 8.04475 15.8458 7.82867 16.248 7.62598H0V5.92676H16.248C15.8458 5.72406 15.4537 5.50799 15.0762 5.28027C13.0308 4.04664 11.235 2.37473 10.6084 0.552734L12.2158 0Z"
+                fill="currentColor"
+            />
+        </Icon>
+    )
+}
+
+export function PrivateLeftArrowIcon({ className }: IconProps) {
+    return (
+        <Icon
+            className={className}
+            width={23}
+            height={14}
+            viewBox="0 0 23 14"
+        >
+            <path
+                d="M9.85449 13.5527C9.4222 12.2959 8.04128 10.8886 6.11621 9.72754C4.22013 8.58407 1.96343 7.78248 0.00195312 7.62402V5.92871C1.96343 5.77025 4.22013 4.96867 6.11621 3.8252C8.04128 2.66415 9.4222 1.25688 9.85449 0L11.4619 0.552734C10.8353 2.37473 9.03956 4.04664 6.99414 5.28027C6.61657 5.50799 6.22453 5.72406 5.82227 5.92676H22.0703V7.62598H5.82227C6.22453 7.82867 6.61657 8.04475 6.99414 8.27246C9.03956 9.50609 10.8353 11.178 11.4619 13L9.85449 13.5527Z"
+                fill="currentColor"
+            />
+        </Icon>
+    )
+}
+
+export function PrivateCloseIcon({ className }: IconProps) {
+    return (
+        <Icon
+            className={className}
+            width={24}
+            height={24}
+            viewBox="0 0 24 24"
+        >
+            <path
+                d="M17.9046 5.41602L18.5833 6.09474L6.09278 18.5843L5.41406 17.9061L17.9046 5.41602Z"
+                fill="currentColor"
+            />
+            <path
+                d="M6.0928 5.41603L18.5834 17.9056L17.9046 18.5848L5.41408 6.09523L6.0928 5.41603Z"
+                fill="currentColor"
+            />
+        </Icon>
+    )
+}
+
+export function PrivatePlayIcon({ className }: IconProps) {
+    return (
+        <Icon
+            className={className}
+            width={24}
+            height={24}
+            viewBox="0 0 24 24"
+        >
+            <path
+                d="M18.0455 10.5144C19.3182 11.1747 19.3182 12.8253 18.0455 13.4856L7.86364 18.7676C6.59091 19.4279 5 18.6026 5 17.282L5 6.71795C5 5.39744 6.59091 4.57212 7.86364 5.23238L18.0455 10.5144Z"
+                fill="#191919"
+            />
+        </Icon>
+    )
+}
 
 function ResultSuccessIcon({ className, ...props }: IconProps) {
     return (

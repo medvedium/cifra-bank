@@ -3,8 +3,7 @@
 import Image from 'next/image'
 import type { PrivateRequestSection } from '@/lib/content/types'
 import Form from '@/components/forms/Form'
-import { PrivateButton, PrivateCheckbox, PrivateField } from '@/components/ui/private'
-import { PrivateRightArrowIcon } from '@/components/ui/Icons'
+import { PrivateButton, PrivateCheckbox, PrivateField, PrivateRightArrowIcon } from '@/components/ui/private'
 import styles from './PrivateRequest.module.scss'
 import type { FormContent } from '@/lib/forms/types'
 

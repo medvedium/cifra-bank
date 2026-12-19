@@ -4,7 +4,8 @@ import styles from './Select.module.scss'
 import { Label, ListBox, ListBoxItem, Popover, Select, SelectValue, Button } from 'react-aria-components/Select'
 import { Autocomplete, Input, SearchField, Text } from 'react-aria-components'
 import { useFilter } from 'react-aria-components/Autocomplete'
-import { ChevronIcon, PrivateChevronIcon, SearchIcon } from '@/components/ui/Icons'
+import { ChevronIcon, SearchIcon } from '@/components/ui/Icons'
+import { PrivateChevronIcon } from '@/components/ui/private'
 import { useState } from 'react'
 
 interface SelectProps {
