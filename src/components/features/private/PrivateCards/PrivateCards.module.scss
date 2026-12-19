@@ -1,4 +1,4 @@
-@use 'breakpoints' as *;
+@use '@/styles/breakpoints' as *;
 
 .wrapper {
     display: flex;
@@ -13,6 +13,13 @@
 .image {
     display: flex;
     justify-content: center;
+    max-width: 100%;
+
+    img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
 }
 
 .title {

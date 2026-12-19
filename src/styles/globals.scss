@@ -56,6 +56,11 @@ body {
 .section {
     margin-top: var(--spacing-section);
 
+    [data-palette="private"] & {
+        margin-top: 0;
+        padding-block: var(--spacing-section);
+    }
+
     &__title {
         font-family: var(--font-heading), sans-serif;
         font-size: var(--h2-size);
