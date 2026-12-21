@@ -19,7 +19,7 @@ export default async function FooterPrivate() {
                         className={styles.consultation}
                         variant="outlineOnDark"
                         size="L"
-                        href="/private-banking#request"
+                        href="#request"
                     >
                         Получить консультацию
                     </PrivateButton>
