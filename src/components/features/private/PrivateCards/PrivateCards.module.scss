@@ -13,7 +13,12 @@
 .image {
     display: flex;
     justify-content: center;
+    width: fluid(280px, 404px, breakpoint(md), breakpoint(xl));
     max-width: 100%;
+
+    @include until(lg) {
+        margin-inline: auto;
+    }
 
     img {
         width: 100%;

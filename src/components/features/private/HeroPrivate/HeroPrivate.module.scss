@@ -1,9 +1,10 @@
-@use 'breakpoints' as *;
+@use '@/styles/breakpoints' as *;
 
 .hero {
 	position: relative;
 	display: flex;
 	flex-direction: column;
+	animation: hero-enter 700ms ease both;
 	// overflow:hidden ломает backdrop-filter у glass-кнопки
 	// компенсируем padding-block: 16px у .main
 	margin-top: -16px;
@@ -22,6 +23,12 @@
 	// без z-index: иначе stacking context у .inner режет backdrop-filter у glass
 }
 
+.parallaxLayer {
+	position: absolute;
+	inset: -16% 0;
+	will-change: transform;
+}
+
 .image {
 	object-fit: cover;
 	// mobile: катер ближе к центру баннера
@@ -29,6 +36,21 @@
 
 	@include from(lg) {
 		object-position: center bottom;
+	}
+}
+
+@keyframes hero-enter {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero {
+		animation: none;
+	}
+
+	.parallaxLayer {
+		transform: none !important;
 	}
 }
 

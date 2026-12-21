@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { getFooter } from '@/lib/content/loader'
-import { OnlineCallIcon, VisuallyImpairedIcon } from '@/components/ui/Icons'
+import { VisuallyImpairedIcon } from '@/components/ui/Icons'
 import LogoPrivate from '@/components/ui/LogoPrivate'
 import { PrivateButton } from '@/components/ui/private'
 import styles from './FooterPrivate.module.scss'
@@ -55,15 +55,6 @@ export default async function FooterPrivate() {
                                 </li>
                             ))}
                         </ul>
-                        <PrivateButton
-                            className={styles.onlineCall}
-                            type="button"
-                            variant="outlineOnDark"
-                            size="S"
-                        >
-                            <OnlineCallIcon className={styles.icon} />
-                            {footer.onlineCall.label}
-                        </PrivateButton>
                     </div>
                 </div>
 

@@ -1,9 +1,9 @@
 import type { HTMLAttributes } from 'react'
 import styles from './HeroPrivate.module.scss'
 import { PrivateButton } from '@/components/ui/private'
-import Image from 'next/image'
 import { ArrowRightLongIcon } from '@/components/ui/Icons'
 import type { PrivateHero } from '@/lib/content/types'
+import PrivateHeroParallax from './PrivateHeroParallax'
 
 interface HeroPrivateProps extends HTMLAttributes<HTMLElement> {
     heroItem: PrivateHero
@@ -17,16 +17,7 @@ export default function HeroPrivate({ heroItem, className, ...rest }: HeroPrivat
             className={[styles.hero, className].filter(Boolean).join(' ')}
             {...rest}
         >
-            <div className={styles.media}>
-                <Image
-                    src={heroItem.image.desktop.src}
-                    alt={heroItem.image.alt}
-                    fill
-                    priority
-                    sizes="100vw"
-                    className={styles.image}
-                />
-            </div>
+            <PrivateHeroParallax src={heroItem.image.desktop.src} alt={heroItem.image.alt} />
 
             <div className={`container ${styles.inner}`}>
                 <div className={styles.copy}>

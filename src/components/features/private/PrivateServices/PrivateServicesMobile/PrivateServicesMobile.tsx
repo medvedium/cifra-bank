@@ -16,6 +16,7 @@ import ServiceModal from '@/components/features/private/PrivateServices/PrivateS
 import SwiperNav from '@/components/features/private/PrivateServices/SwiperNav/SwiperNav'
 import { mapSwiperProgress, SWIPER_PROGRESS_MIN } from '@/components/features/private/PrivateServices/mapSwiperProgress'
 import { useIsClient } from '@/lib/hooks'
+import PrivateScrollReveal from '@/components/features/private/PrivateScrollReveal'
 
 export default function PrivateServicesMobile({ data }: { data: PrivateService }) {
     const swiperRef = useRef<SwiperType | null>(null)
@@ -98,14 +99,20 @@ export default function PrivateServicesMobile({ data }: { data: PrivateService }
                     }
                 }}
             >
-                {data.items.map((item) => (
+                {data.items.map((item, index) => (
                     <SwiperSlide key={item.slug}>
-                        <ServiceCard
-                            item={item}
-                            variant="mobile"
-                            isActive={item.slug === activeSlug}
-                            onSelect={handleSelect}
-                        />
+                        <PrivateScrollReveal
+                            className={styles.cardReveal}
+                            delay={index * 50}
+                            animateOnLoad
+                        >
+                            <ServiceCard
+                                item={item}
+                                variant="mobile"
+                                isActive={item.slug === activeSlug}
+                                onSelect={handleSelect}
+                            />
+                        </PrivateScrollReveal>
                     </SwiperSlide>
                 ))}
             </Swiper>
