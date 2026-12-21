@@ -1,7 +1,9 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'motion/react'
+import PrivateScrollReveal from '@/components/features/private/PrivateScrollReveal'
 import styles from './PrivateServicesDesktop.module.scss'
 import type { PrivateService, PrivateServiceItem } from '@/lib/content/types'
 import ServiceCard from '@/components/features/private/PrivateServices/ServiceCard/ServiceCard'
@@ -211,64 +213,70 @@ export default function PrivateServicesDesktop({ data }: { data: PrivateService 
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0, transition: { duration: 0.15 } }}
                     >
-                        {data.items.map((item) => (
-                            <li
+                        {data.items.map((item, index) => (
+                            <PrivateScrollReveal
+                                as="li"
                                 key={item.slug}
                                 data-service-slug={item.slug}
                                 className={styles.cardCell}
+                                delay={index * 50}
+                                animateOnLoad
                             >
                                 <ServiceCard
                                     item={item}
                                     onSelect={handleSelect}
                                 />
-                            </li>
+                            </PrivateScrollReveal>
                         ))}
                     </motion.ul>
                 ) : null}
             </AnimatePresence>
 
-            {overlay && overlayItem ? (
-                <motion.div
-                    className={styles.flipOverlay}
-                    style={{
-                        top: overlay.expanded.top,
-                        left: overlay.expanded.left,
-                        width: overlay.expanded.width,
-                        height: overlay.expanded.height
-                    }}
-                    initial={
-                        flip
-                            ? overlay.dir === 'in'
-                                ? getCollapsedTransform(overlay.card, overlay.expanded)
-                                : FLIP_OPENED
-                            : false
-                    }
-                    animate={
-                        overlay.dir === 'in'
-                            ? FLIP_OPENED
-                            : getCollapsedTransform(overlay.card, overlay.expanded)
-                    }
-                    transition={flip ? FLIP_TRANSITION : { duration: 0 }}
-                    onAnimationComplete={flip ? handleFlipComplete : undefined}
-                >
-                    {/* Close: initial opacity 1 — оверлей монтируется с нуля */}
-                    <motion.div
-                        className={styles.flipLayer}
-                        initial={overlay.dir === 'out' ? { opacity: 1 } : false}
-                        animate={{ opacity: overlay.dir === 'in' ? 1 : 0 }}
-                        transition={
-                            overlay.dir === 'out'
-                                ? { duration: 0.2, delay: 0.14, ease: 'easeIn' }
-                                : { duration: 0 }
-                        }
-                    >
-                        <ExpandedBody
-                            item={overlayItem}
-                            onClose={closeService}
-                        />
-                    </motion.div>
-                </motion.div>
-            ) : null}
+            {overlay && overlayItem && typeof document !== 'undefined'
+                ? createPortal(
+                      <motion.div
+                          className={styles.flipOverlay}
+                          style={{
+                              top: overlay.expanded.top,
+                              left: overlay.expanded.left,
+                              width: overlay.expanded.width,
+                              height: overlay.expanded.height
+                          }}
+                          initial={
+                              flip
+                                  ? overlay.dir === 'in'
+                                      ? getCollapsedTransform(overlay.card, overlay.expanded)
+                                      : FLIP_OPENED
+                                  : false
+                          }
+                          animate={
+                              overlay.dir === 'in'
+                                  ? FLIP_OPENED
+                                  : getCollapsedTransform(overlay.card, overlay.expanded)
+                          }
+                          transition={flip ? FLIP_TRANSITION : { duration: 0 }}
+                          onAnimationComplete={flip ? handleFlipComplete : undefined}
+                      >
+                          {/* Close: initial opacity 1 — оверлей монтируется с нуля */}
+                          <motion.div
+                              className={styles.flipLayer}
+                              initial={overlay.dir === 'out' ? { opacity: 1 } : false}
+                              animate={{ opacity: overlay.dir === 'in' ? 1 : 0 }}
+                              transition={
+                                  overlay.dir === 'out'
+                                      ? { duration: 0.2, delay: 0.14, ease: 'easeIn' }
+                                      : { duration: 0 }
+                              }
+                          >
+                              <ExpandedBody
+                                  item={overlayItem}
+                                  onClose={closeService}
+                              />
+                          </motion.div>
+                      </motion.div>,
+                      document.body
+                  )
+                : null}
         </div>
     )
 }

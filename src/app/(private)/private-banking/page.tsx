@@ -11,6 +11,7 @@ import PrivateBanner from '@/components/features/private/PrivateBanner'
 import PrivateRequest from '@/components/features/private/PrivateRequest'
 import PrivateFaq from '@/components/features/private/PrivateFaq'
 import DocumentsSection from '@/components/features/DocumentsSection'
+import PrivateScrollReveal from '@/components/features/private/PrivateScrollReveal'
 
 export async function generateMetadata(): Promise<Metadata> {
     const page = await getPrivateBankingPage()
@@ -23,38 +24,46 @@ export default async function Home() {
 
     return (
         <>
-            <HeroPrivate heroItem={page.hero} />
-            <section
+            <PrivateScrollReveal>
+                <HeroPrivate heroItem={page.hero} />
+            </PrivateScrollReveal>
+            <PrivateScrollReveal
+                as="section"
                 className="section"
                 id={page.services.id}
+                animateOnLoad
             >
                 <PrivateServices data={page.services} />
-            </section>
-            <section
+            </PrivateScrollReveal>
+            <PrivateScrollReveal
+                as="section"
                 className="section"
                 id={page.deposits.id}
             >
                 <div className="container">
                     <PrivateDeposits content={page.deposits} />
                 </div>
-            </section>
-            <section
+            </PrivateScrollReveal>
+            <PrivateScrollReveal
+                as="section"
                 className="section"
                 id={page.offers.id}
             >
                 <div className="container">
                     <PrivateOffers content={page.offers} />
                 </div>
-            </section>
-            <section
+            </PrivateScrollReveal>
+            <PrivateScrollReveal
+                as="section"
                 className="section"
                 id={page.cards.id}
             >
                 <div className="container">
                     <PrivateCards content={page.cards} />
                 </div>
-            </section>
-            <section
+            </PrivateScrollReveal>
+            <PrivateScrollReveal
+                as="section"
                 className="section"
                 id={page.partners.id}
             >
@@ -65,9 +74,12 @@ export default async function Home() {
                         subtitle={page.partners.subtitle}
                     />
                 </div>
-            </section>
-            <PrivateBanner content={page.banner} />
-            <section
+            </PrivateScrollReveal>
+            <PrivateScrollReveal as="section">
+                <PrivateBanner content={page.banner} />
+            </PrivateScrollReveal>
+            <PrivateScrollReveal
+                as="section"
                 className="section"
                 id={page.request.id}
             >
@@ -75,20 +87,23 @@ export default async function Home() {
                     content={page.request}
                     form={form}
                 />
-            </section>
-            <section
+            </PrivateScrollReveal>
+            <PrivateScrollReveal
+                as="section"
                 className="section"
                 id={page.faq.id}
             >
                 <PrivateFaq content={page.faq} />
-            </section>
-            <DocumentsSection
-                id={page.documents.id}
-                title={page.documents.title}
-                documents={page.documents.items}
-                archive={page.documents.archive}
-                appearance="private"
-            />
+            </PrivateScrollReveal>
+            <PrivateScrollReveal>
+                <DocumentsSection
+                    id={page.documents.id}
+                    title={page.documents.title}
+                    documents={page.documents.items}
+                    archive={page.documents.archive}
+                    appearance="private"
+                />
+            </PrivateScrollReveal>
         </>
     )
 }
