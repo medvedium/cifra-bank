@@ -16,6 +16,9 @@ export default function PrivatePartners({ partners, title, subtitle }: { partner
     const [progress, setProgress] = useState(SWIPER_PROGRESS_MIN)
     const [isPrevDisabled, setIsPrevDisabled] = useState(true)
     const [isNextDisabled, setIsNextDisabled] = useState(false)
+    const uniquePartners = partners.filter(
+        (partner, index) => partners.findIndex(({ slug }) => slug === partner.slug) === index
+    )
 
     function syncNavigation(swiper: SwiperType) {
         setProgress(mapSwiperProgress(swiper.progress))
@@ -37,7 +40,7 @@ export default function PrivatePartners({ partners, title, subtitle }: { partner
                 onSlideChange={syncNavigation}
                 onResize={syncNavigation}
             >
-                {partners.map((partner) => (
+                {uniquePartners.map((partner) => (
                     <SwiperSlide key={partner.slug} className={styles.slide}>
                         <Link className={styles.card} href={`/partners/${partner.slug}`}>
                             <span className={styles.cover} style={{ backgroundImage: `linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55)), url("${partner.cover}")` }} />

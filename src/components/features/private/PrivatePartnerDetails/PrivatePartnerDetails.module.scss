@@ -1,0 +1,384 @@
+@use '@/styles/breakpoints' as *;
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: 16px 40px;
+    background: var(--pb-bg-page, #f1eeea);
+
+    @include from(md) {
+        padding-top: 40px;
+        padding-bottom: 60px;
+    }
+}
+
+.cover {
+    position: absolute;
+    z-index: 0;
+    inset: 104px 0 auto;
+    height: 240px;
+    overflow: hidden;
+    background: var(--pb-bg-accent-block, #dad6d1);
+
+    @include from(md) {
+        top: 0;
+        left: 48%;
+        height: 560px;
+    }
+
+    @include from(wide) {
+        left: 50%;
+        height: 640px;
+    }
+
+    &::after {
+        position: absolute;
+        inset: 0;
+        content: '';
+        background:
+            linear-gradient(180deg, transparent 20%, rgba(241, 238, 234, .2) 55%, var(--pb-bg-page, #f1eeea) 100%),
+            linear-gradient(90deg, var(--pb-bg-page, #f1eeea) 0%, rgba(241, 238, 234, .72) 18%, transparent 72%);
+    }
+}
+
+.coverImage {
+    object-fit: cover;
+    object-position: center right;
+}
+
+.inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 16px;
+
+    @include from(md) {
+        padding-inline: 32px;
+    }
+
+    @include from(wide) {
+        padding-inline: 40px;
+    }
+}
+
+.breadcrumbs {
+    margin-bottom: 32px;
+
+    > * {
+        margin: 0;
+        width: 100%;
+        max-width: none;
+        padding-inline: 0;
+    }
+
+    @include from(md) {
+        margin-bottom: 80px;
+    }
+
+    @include from(wide) {
+        margin-bottom: 104px;
+    }
+}
+
+.heading {
+    max-width: 680px;
+}
+
+.title {
+    margin: 0;
+    color: var(--pb-text-main, #191919);
+    font-family: var(--font-heading), sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+
+    @include from(md) {
+        font-size: 48px;
+        line-height: 1.2;
+    }
+
+    @include from(wide) {
+        font-size: 72px;
+        line-height: 80px;
+    }
+}
+
+.description {
+    max-width: 600px;
+    margin: 12px 0 0;
+    color: var(--pb-text-main, #191919);
+    font-size: 16px;
+    line-height: 20px;
+
+    @include from(md) {
+        margin-top: 16px;
+        font-size: 18px;
+        line-height: 24px;
+    }
+}
+
+.partnerCards {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 32px;
+
+    @include from(md) {
+        margin-top: 40px;
+    }
+}
+
+.card {
+    position: relative;
+    padding: 28px 16px 24px;
+    border-radius: 12px;
+    background: var(--pb-bg-input, #fff);
+
+    @include from(md) {
+        margin-top: 40px;
+        padding: 40px 32px 32px;
+        border-radius: 16px;
+    }
+
+    @include from(wide) {
+        padding: 40px;
+    }
+}
+
+.logoBadge {
+    position: absolute;
+    top: -24px;
+    right: 16px;
+    display: grid;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(25, 25, 25, .08);
+
+    @include from(md) {
+        top: -40px;
+        right: 32px;
+        width: 100px;
+        height: 100px;
+    }
+
+    @include from(wide) {
+        right: 40px;
+        width: 130px;
+        height: 130px;
+    }
+}
+
+.logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cardContent {
+    width: 100%;
+}
+
+.partnerName {
+    max-width: calc(100% - 76px);
+    margin: 0;
+    color: var(--pb-text-main, #191919);
+    font-family: var(--font-heading), sans-serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+
+    @include from(md) {
+        max-width: calc(100% - 120px);
+        font-size: 36px;
+    }
+
+    @include from(wide) {
+        max-width: calc(100% - 160px);
+        font-size: 48px;
+        line-height: 58px;
+    }
+}
+
+.partnerDescription {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+    color: var(--pb-text-secondary, #717174);
+    font-size: 14px;
+    line-height: 20px;
+
+    p {
+        margin: 0;
+    }
+
+    @include from(md) {
+        gap: 16px;
+        margin-top: 20px;
+        font-size: 18px;
+        line-height: 24px;
+    }
+}
+
+.detailsToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px auto 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--pb-text-accent, #2d7d2f);
+    font: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    cursor: pointer;
+
+    &::after {
+        width: 8px;
+        height: 8px;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        content: '';
+        transform: translateY(-2px) rotate(45deg);
+        transition: transform 0.2s ease;
+    }
+
+    &[aria-expanded='true']::after {
+        transform: translateY(2px) rotate(225deg);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--pb-a11y-accent, #256625);
+        outline-offset: 4px;
+    }
+
+    @include from(wide) {
+        margin-top: 32px;
+        font-size: 18px;
+        line-height: 24px;
+    }
+}
+
+.detailsPanel[hidden] {
+    display: none;
+}
+
+.services {
+    margin-top: 24px;
+
+    @include from(md) {
+        margin-top: 40px;
+    }
+
+    @include from(wide) {
+        margin-top: 48px;
+    }
+}
+
+.servicesTitle {
+    margin: 0;
+    color: var(--pb-text-main, #191919);
+    font-family: var(--font-heading), sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+
+    @include from(wide) {
+        font-size: 24px;
+    }
+}
+
+.servicesList {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+
+    @include from(md) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 20px;
+        margin-top: 24px;
+    }
+
+    @include from(xl) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.service {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+    color: var(--pb-text-main, #191919);
+    font-size: 14px;
+    line-height: 20px;
+
+    @include from(wide) {
+        gap: 16px;
+        font-size: 18px;
+        line-height: 24px;
+    }
+}
+
+.serviceNumber {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    place-items: center;
+    border: 1px solid var(--pb-icon-secondary, #717174);
+    border-radius: 50%;
+    color: var(--pb-icon-secondary, #717174);
+    font-size: 14px;
+    line-height: 20px;
+
+    @include from(wide) {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+        font-size: 16px;
+    }
+}
+
+.partnerLink {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px auto 0;
+    color: var(--pb-text-accent, #2d7d2f);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    text-decoration: none;
+
+    &:focus-visible {
+        outline: 2px solid var(--pb-a11y-accent, #256625);
+        outline-offset: 4px;
+    }
+
+    @include from(wide) {
+        margin-top: 48px;
+        font-size: 18px;
+    }
+}
+
+.partnerLinkIcon {
+    width: 24px;
+    height: 24px;
+}

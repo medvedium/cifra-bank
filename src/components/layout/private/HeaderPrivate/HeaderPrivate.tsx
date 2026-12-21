@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import LogoPrivate from '@/components/ui/LogoPrivate'
 import { PrivateButton } from '@/components/ui/private'
 import TextLink from '@/components/ui/TextLink'
@@ -24,8 +25,9 @@ const topLinks = [
 
 export default function HeaderPrivate({ menuItems, tone = 'dark' }: HeaderPrivateProps) {
     const panelId = useId()
+    const pathname = usePathname()
     const [open, setOpen] = useState(false)
-    const isLight = tone === 'light'
+    const isLight = tone === 'light' && pathname === '/private-banking'
 
     useEffect(() => {
         document.documentElement.classList.toggle('is-mobile-open', open)
@@ -83,6 +85,7 @@ export default function HeaderPrivate({ menuItems, tone = 'dark' }: HeaderPrivat
                         variant={isLight ? 'outlineOnDark' : 'primary'}
                         size="S"
                         className={`${styles.cta} ${styles.desktopOnly}`}
+                        href="#request"
                     >
                         Получить консультацию
                     </PrivateButton>
@@ -161,6 +164,7 @@ export default function HeaderPrivate({ menuItems, tone = 'dark' }: HeaderPrivat
                     variant="primary"
                     size="S"
                     className={styles.cta}
+                    href="#request"
                     onClick={closeMenu}
                 >
                     Получить консультацию
