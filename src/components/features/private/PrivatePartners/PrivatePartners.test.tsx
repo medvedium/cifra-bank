@@ -16,4 +16,14 @@ describe('PrivatePartners', () => {
         }
         expect(screen.getByRole('button', { name: 'Назад' })).toBeDisabled()
     })
+
+    it('показывает одну карточку для нескольких записей одной страницы партнёров', () => {
+        vi.stubGlobal('matchMedia', () => ({ matches: false }))
+        const [partner] = page.partners.items
+        const partners = [partner, { ...partner, partnerName: 'Second partner' }]
+
+        render(<PrivatePartners partners={partners} title={page.partners.title} subtitle={page.partners.subtitle} />)
+
+        expect(screen.getAllByRole('link', { name: partner.title })).toHaveLength(1)
+    })
 })

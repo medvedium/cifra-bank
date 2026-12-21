@@ -28,6 +28,12 @@ export interface PrivatePartner {
     partnerName: string
     logo: string
     cover: string
+    details: {
+        description: string[]
+        listTitle: string
+        items: string[]
+        websiteUrl: string
+    }
 }
 
 export type PrivateServiceBody =
@@ -249,6 +255,9 @@ export interface PrivatePage {
         id: string
         title: string
         subtitle: string
+        detailDescription: string
+        websiteLabel: string
+        detailsLabel: string
         items: PrivatePartner[]
     }
     documents: PrivateDocumentsSection
