@@ -1,5 +1,6 @@
 import {
     CorporateHomePage,
+    CookieNoticeContent,
     DepositsConfig,
     DepositsPage,
     FooterContent,
@@ -37,6 +38,10 @@ export async function getNavigation(audience: string): Promise<Navigation> {
 
 export async function getFooter(): Promise<FooterContent> {
     return readJson<FooterContent>('footer.json')
+}
+
+export async function getCookieNoticeContent(): Promise<CookieNoticeContent> {
+    return readJson<CookieNoticeContent>('common/cookies.json')
 }
 
 // Получение данных для страниц сайта

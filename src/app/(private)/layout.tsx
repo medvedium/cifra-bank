@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react'
 import HeaderPrivate from '@/components/layout/private/HeaderPrivate'
 import FooterPrivate from '@/components/layout/private/FooterPrivate'
-import { getPrivateBankingPage } from '@/lib/content/loader'
+import { getCookieNoticeContent, getPrivateBankingPage } from '@/lib/content/loader'
+import CookieNotice from '@/components/features/CookieNotice'
 
 export default async function PrivateLayout({ children }: { children: ReactNode }) {
     const page = await getPrivateBankingPage()
+    const cookies = await getCookieNoticeContent()
 
     return (
         <>
@@ -19,6 +21,7 @@ export default async function PrivateLayout({ children }: { children: ReactNode 
                 {children}
             </main>
             <FooterPrivate />
+            <CookieNotice content={cookies} appearance="private" />
         </>
     )
 }

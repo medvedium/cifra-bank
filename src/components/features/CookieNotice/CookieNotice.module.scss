@@ -1,0 +1,64 @@
+@use '@/styles/breakpoints' as *;
+
+.cookies {
+	position: fixed;
+	padding: 16px;
+	background-color: var(--background-main);
+	border-radius: var(--border-radius);
+	z-index: 1000;
+	right: 16px;
+	bottom: 16px;
+	box-shadow: 0 0 27px #00000014;
+	max-width: 640px;
+
+	@include from(md) {
+		padding: 24px;
+		right: 32px;
+		bottom: 32px;
+	}
+
+	&[data-appearance="private"] {
+		border-radius: 4px;
+
+	}
+}
+
+.header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.title {
+	font-size: 24px;
+	font-weight: 500;
+}
+
+.close {
+	border: none;
+	background-color: transparent;
+	color: var(--text-main);
+	cursor: pointer;
+}
+
+.content {
+	margin-top: 8px;
+}
+
+.link {
+	color: var(--text-link);
+	text-decoration: none;
+}
+
+.footer {
+	margin-top: 12px;
+}
+
+.button {
+
+
+	@include until(md) {
+		width: 100%;
+	}
+}
