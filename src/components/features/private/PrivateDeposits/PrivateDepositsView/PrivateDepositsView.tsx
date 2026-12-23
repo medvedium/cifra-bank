@@ -7,8 +7,8 @@ import type {
     PrivateDepositsConfig,
     PrivateDepositsViewSection
 } from '@/lib/content/types'
-import PrivateDepositsCard from '@/components/features/private/PrivateDeposits/PrivateDepositsCard/PrivateDepositsCard'
-import PrivateDepositsDetailsModal from '@/components/features/private/PrivateDeposits/PrivateDepositsDetailsModal/PrivateDepositsDetailsModal'
+import PrivateDepositsCard from '@/components/features/private/PrivateDeposits/PrivateDepositsCard'
+import PrivateDepositsDetailsModal from '@/components/features/private/PrivateDeposits/PrivateDepositsDetailsModal'
 import { usePrivateDepositCalculator } from '@/components/features/private/PrivateDeposits/usePrivateDepositCalculator'
 import Select from '@/components/ui/Select'
 import RangeField from '@/components/features/RangeField'
