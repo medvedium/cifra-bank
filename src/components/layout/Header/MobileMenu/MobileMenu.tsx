@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { AudienceItem, HeaderButton, MainMenuItem, SiteSearch } from '@/lib/content/types'
 import TextLink from '@/components/ui/TextLink'
@@ -38,7 +39,6 @@ export default function MobileMenu({
     const panelRef = useRef<HTMLDivElement>(null)
     const [menuPathname, setMenuPathname] = useState(pathname)
     const [open, setOpen] = useState(false)
-    const [tab, setTab] = useState(audience)
     const [openIndex, setOpenIndex] = useState<number | null>(null)
     const [query, setQuery] = useState('')
 
@@ -46,7 +46,6 @@ export default function MobileMenu({
         setMenuPathname(pathname)
         setOpen(false)
         setOpenIndex(null)
-        setTab(audience)
         setQuery('')
     }
 
@@ -78,8 +77,8 @@ export default function MobileMenu({
         return () => document.removeEventListener('keydown', onKeyDown)
     }, [open])
 
-    const items = menus[tab] ?? []
-    const { offices, internet, openAccount } = actions[tab] ?? {}
+    const items = menus[audience] ?? []
+    const { offices, internet, openAccount } = actions[audience] ?? {}
 
     return (
         <div className={styles.root}>
@@ -138,27 +137,25 @@ export default function MobileMenu({
                     </button>
                 </form>
 
-                <div
+                <nav
                     className={styles.switch}
-                    role="tablist"
                     aria-label="Тип клиента"
                 >
                     {audienceItems.map((item) => (
-                        <button
-                            type="button"
-                            role="tab"
+                        <Link
                             key={item.id}
-                            className={`${styles.switchBtn} ${tab === item.id ? styles.switchBtnActive : ''}`}
-                            aria-selected={tab === item.id}
+                            href={item.href}
+                            className={`${styles.switchBtn} ${audience === item.id ? styles.switchBtnActive : ''}`}
+                            aria-current={audience === item.id ? 'page' : undefined}
                             onClick={() => {
-                                setTab(item.id)
+                                setOpen(false)
                                 setOpenIndex(null)
                             }}
                         >
                             {item.label}
-                        </button>
+                        </Link>
                     ))}
-                </div>
+                </nav>
 
                 <ul className={styles.nav}>
                     {items.map((item, index) => {
