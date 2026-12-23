@@ -2,7 +2,7 @@
 
 > **Source of truth** для статуса работ. Любой новый чат: сначала прочитай этот файл (`@docs/roadmap.md`), бери задачу из **Next**, по завершении обнови статусы и **Changelog**.
 
-Обновлено: 2026-12-21
+Обновлено: 2026-12-24
 
 ## Next (что брать в работу)
 
@@ -25,7 +25,7 @@
 
 | Область | Статус | Заметки |
 |---------|--------|---------|
-| Каркас Next (app router, layout, SEO helpers) | `done` | `next` / `eslint-config-next` 16.4.6. См. `src/app`, `src/lib` |
+| Каркас Next (app router, layout, SEO helpers) | `done` | `next` / `eslint-config-next` 16.5.3; React / React DOM 19.3.1. См. `src/app`, `src/lib` |
 | Header / MobileMenu / Search в шапке | `done` | `src/components/layout/Header` |
 | Footer + city select | `done` | `src/components/layout/Footer` |
 | Theme toggler | `wip` | TODO в `src/app/layout.tsx` |
@@ -61,6 +61,15 @@
 | Private Banking `/private-banking` | `wip` | Hero: параллакс изображения и fade-in при входе; секции и карточки Services появляются при прокрутке (stagger 50 ms), эффекты учитывают `prefers-reduced-motion`. Изображение карты плавно уменьшается от 404 px на `xl` до 280 px на `md`. Состав страницы: сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер / `#request` с RHF, SMS- и result-состояниями на заглушках; ссылки к форме прокручивают плавно / `#faq` на `AccordionTabs` с Private-оформлением / `#documents` с действующим списком и архивом (пока тестовые данные); страницы партнёров адаптированы под одиночную и сгруппированную выдачу, header и Hero выровнены по макетам. Записи с одинаковым `slug` выводятся на общей странице партнёра, в JSON есть тестовый пример группировки; FAQ пока содержит только видимые в Figma вопросы и один ответ. Адаптивный футер. До публикации проверить тестовые URL и повтор услуги Whitewill |
 
 ## Changelog (кратко, новые сверху)
+
+### 2026-12-24
+
+- CookieNotice синхронизирует сохранённое годовое согласие через `useSyncExternalStore`; крестик только закрывает уведомление до следующей загрузки, а кнопка отправляет POST на `/ajax/cookies.php`.
+
+### 2026-12-23
+
+- Header: переключатель типа клиента в мобильном меню ведёт напрямую на главные страницы для частных и юридических лиц.
+- Обновлены Next.js и `eslint-config-next` до 16.5.3, React / React DOM до 19.3.1, типы React и Node, Vitest и React-плагин Vite; pnpm overrides фиксируют уязвимые транзитивные зависимости. `pnpm audit` и `pnpm audit --prod` не находят известных уязвимостей.
 
 ### 2026-12-21
 

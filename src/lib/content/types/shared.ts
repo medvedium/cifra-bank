@@ -15,6 +15,21 @@ export interface SiteInfo {
     search: SiteSearch
 }
 
+export interface CookieNoticeContent {
+    title: string
+    content: {
+        beforeLink: string
+        link: {
+            label: string
+            href: string
+        }
+        afterLink: string
+    }
+    button: {
+        label: string
+    }
+}
+
 export interface Phones {
     russia: string
     russiaHref: string
