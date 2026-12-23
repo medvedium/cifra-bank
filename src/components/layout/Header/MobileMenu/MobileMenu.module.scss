@@ -171,7 +171,10 @@
 }
 
 .switchBtn {
+    display: flex;
     flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
     min-height: 36px;
     padding: 8px 15px;
     border: 0;
@@ -183,6 +186,7 @@
     font-weight: var(--button-weight);
     line-height: var(--button-small-line-height);
     cursor: pointer;
+    text-decoration: none;
 }
 
 .switchBtnActive {
