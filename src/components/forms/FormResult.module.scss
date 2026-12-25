@@ -46,25 +46,25 @@
 .title {
     margin: 0;
     font-family: var(--font-heading), sans-serif;
-    font-size: 22px;
+    font-size: var(--pb-font-size-22, 22px);
     font-weight: 500;
     line-height: 26px;
     color: var(--pb-text-main, #191919);
 
     @include from(lg) {
-        font-size: 32px;
+        font-size: var(--pb-font-size-32, 32px);
         line-height: 36px;
     }
 }
 
 .description {
     margin: 0;
-    font-size: 16px;
+    font-size: var(--pb-font-size-16, 16px);
     line-height: 20px;
     color: var(--pb-text-secondary, #717174);
 
     @include from(lg) {
-        font-size: 24px;
+        font-size: var(--pb-font-size-24, 24px);
         line-height: 28px;
     }
 
@@ -101,7 +101,7 @@
         width: auto;
         min-height: 56px;
         padding: 16px 36px;
-        font-size: 18px;
+        font-size: var(--pb-font-size-18, 18px);
         line-height: 24px;
     }
 }

@@ -8,13 +8,13 @@ import {
     BioIcon,
     FeedbackIcon,
     OnlineCallIcon,
-    VisuallyImpairedIcon,
     socialIcons,
     storeIcons
 } from '@/components/ui/Icons'
 import CitySelect from './CitySelect'
 import NavGroup from './NavGroup'
 import styles from './Footer.module.scss'
+import AccessibilityToggle from '@/components/features/AccessibilityMode/AccessibilityToggle'
 
 interface FooterProps {
     navigation: Navigation
@@ -172,13 +172,11 @@ export default async function Footer({ navigation, site, audience }: FooterProps
                         </div>
                         <div className={styles.action}>
                             <span className={styles.blockTitle}>{footer.accessibility.label}</span>
-                            <button
-                                type="button"
+                            <AccessibilityToggle
+                                appearance={'retail'}
+                                label={footer.accessibility.buttonLabel}
                                 className={styles.impaired}
-                            >
-                                <VisuallyImpairedIcon />
-                                <span>{footer.accessibility.offLabel}</span>
-                            </button>
+                            />
                         </div>
                     </div>
                 </div>

@@ -24,7 +24,8 @@ export default function PrivateScrollReveal({
     const elementRef = useRef<HTMLElement | null>(null)
     const [isReady, setIsReady] = useState(false)
     const [isRevealed, setIsRevealed] = useState(false)
-    const [isInitialReveal, setIsInitialReveal] = useState(false)
+    // animateOnLoad анимируется CSS-ом с первого кадра, не дожидаясь гидрации.
+    const [isInitialReveal, setIsInitialReveal] = useState(animateOnLoad)
 
     useEffect(() => {
         const element = elementRef.current
@@ -46,6 +47,9 @@ export default function PrivateScrollReveal({
             setIsRevealed(true)
             return
         }
+
+        // Вне экрана стартовая анимация прошла незаметно — дальше проявление по скроллу.
+        setIsInitialReveal(false)
 
         const observer = new IntersectionObserver(([entry]) => {
             if (!entry?.isIntersecting) return

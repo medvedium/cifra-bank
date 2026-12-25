@@ -71,13 +71,13 @@
     margin: 0;
     width: 100%;
     font-family: var(--font-heading), sans-serif;
-    font-size: 28px;
+    font-size: var(--pb-font-size-28);
     font-weight: 500;
     line-height: 32px;
     color: var(--pb-text-main, #191919);
 
     @include from(md) {
-        font-size: 48px;
+        font-size: var(--pb-font-size-48);
         line-height: 58px;
     }
 }
@@ -85,12 +85,12 @@
 .description {
     margin: 0;
     width: 100%;
-    font-size: 16px;
+    font-size: var(--pb-font-size-16);
     line-height: 20px;
     color: var(--pb-text-secondary, #717174);
 
     @include from(md) {
-        font-size: 18px;
+        font-size: var(--pb-font-size-18);
         line-height: 24px;
     }
 }

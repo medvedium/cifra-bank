@@ -26,6 +26,7 @@ export default function PrivatePartnerDetails({ partners, description, websiteLa
                     className={styles.coverImage}
                     src={pagePartner.cover}
                     alt=""
+                    data-accessibility-image
                     fill
                     preload
                     sizes="(min-width: 1440px) 50vw, (min-width: 768px) 52vw, 100vw"

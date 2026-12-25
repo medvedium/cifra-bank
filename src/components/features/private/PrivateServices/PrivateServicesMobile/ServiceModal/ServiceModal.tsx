@@ -55,6 +55,7 @@ export default function ServiceModal({ items, activeSlug, onClose, onSelect }: S
                 <Image
                     src={active.cover.mobile.src}
                     alt=""
+                    data-accessibility-image
                     width={active.cover.mobile.width}
                     height={active.cover.mobile.height}
                     className={styles.coverImage}
@@ -62,6 +63,7 @@ export default function ServiceModal({ items, activeSlug, onClose, onSelect }: S
                 <div
                     className={styles.shade}
                     aria-hidden
+                    data-accessibility-image
                 />
             </div>
             <button

@@ -1,4 +1,4 @@
-@use 'breakpoints' as *;
+@use '@/styles/breakpoints' as *;
 
 .card {
 	position: relative;
@@ -44,7 +44,7 @@
 	}
 
 	.title {
-		font-size: fluid(20px, 24px, 991px, 1200px);
+		font-size: var(--pb-font-size-service-card-title);
 		font-weight: 500;
 		margin-bottom: 8px;
 
@@ -54,16 +54,16 @@
 
 		.isMobile & {
 			margin-bottom: 4px;
-			font-size: 20px;
+			font-size: var(--pb-font-size-20);
 		}
 	}
 
 	.subtitle {
-		font-size: fluid(16px, 18px, 991px, 1200px);
+		font-size: var(--pb-font-size-service-card-subtitle);
 		color: var(--text-secondary);
 
 		.isMobile & {
-			font-size: 16px;
+			font-size: var(--pb-font-size-16);
 		}
 	}
 
@@ -119,5 +119,22 @@
 		.subtitle {
 			color: #ffffff;
 		}
+	}
+}
+
+html[data-accessibility="on"] .card {
+	&,
+	&:not(.isMobile):hover {
+		color: var(--text-main);
+		background: var(--background-secondary);
+	}
+
+	&.isMobile .title {
+		color: var(--text-main);
+	}
+
+	&.isMobile .subtitle,
+	&:not(.isMobile):hover .subtitle {
+		color: var(--text-secondary);
 	}
 }

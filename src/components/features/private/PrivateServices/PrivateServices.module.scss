@@ -12,3 +12,15 @@
 .services {
 	margin-top: fluid(24px, 48px);
 }
+
+.mobile {
+	@include from(lg) {
+		display: none;
+	}
+}
+
+.desktop {
+	@include until(lg) {
+		display: none;
+	}
+}

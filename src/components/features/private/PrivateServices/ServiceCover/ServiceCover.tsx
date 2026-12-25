@@ -10,6 +10,7 @@ export default function ServiceCover({ item }: { item: PrivateServiceItem }) {
             <Image
                 src={cover.src}
                 alt=""
+                data-accessibility-image
                 width={cover.width}
                 height={cover.height}
                 className={styles.photo}

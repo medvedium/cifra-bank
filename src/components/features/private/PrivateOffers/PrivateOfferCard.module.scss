@@ -1,4 +1,4 @@
-@use 'breakpoints' as *;
+@use '@/styles/breakpoints' as *;
 
 .card {
 	position: relative;
@@ -13,6 +13,11 @@
 	@include from(xl) {
 		height: 500px;
 		padding: 40px;
+	}
+
+	html[data-accessibility="on"] & {
+		--text-white: var(--text-main);
+		background: var(--background-secondary);
 	}
 }
 
@@ -176,13 +181,13 @@
 .cardTitle {
 	margin: 0;
 	font-family: var(--font-heading), sans-serif;
-	font-size: 24px;
+	font-size: var(--pb-font-size-24);
 	font-weight: 500;
 	line-height: 28px;
 	color: var(--text-white);
 
 	@include from(xl) {
-		font-size: 32px;
+		font-size: var(--pb-font-size-32);
 		line-height: 36px;
 	}
 }
@@ -239,11 +244,11 @@
 .featureTitle {
 	margin: 0;
 	color: var(--text-white);
-	font-size: 16px;
+	font-size: var(--pb-font-size-16);
 	line-height: 20px;
 
 	@include from(xl) {
-		font-size: 18px;
+		font-size: var(--pb-font-size-18);
 		line-height: 24px;
 	}
 }
@@ -265,13 +270,13 @@
 	margin: 0;
 	max-width: 184px;
 	color: var(--text-secondary);
-	font-size: 12px;
+	font-size: var(--pb-font-size-12);
 	line-height: 16px;
 
 	@include from(xl) {
 		flex: 1;
 		max-width: none;
-		font-size: 14px;
+		font-size: var(--pb-font-size-14);
 		line-height: 20px;
 	}
 }
@@ -330,7 +335,7 @@
 }
 
 .ratePrefix {
-	font-size: 18px;
+	font-size: var(--pb-font-size-18);
 	line-height: 24px;
 }
 
@@ -338,13 +343,13 @@
 	position: relative;
 	top: 2px;
 	font-family: var(--font-heading), sans-serif;
-	font-size: 28px;
+	font-size: var(--pb-font-size-28);
 	font-weight: 500;
 	line-height: 32px;
 
 	@include from(xl) {
 		top: 6px;
-		font-size: 48px;
+		font-size: var(--pb-font-size-48);
 		line-height: 49px;
 	}
 }
@@ -352,12 +357,12 @@
 .rateCaption {
 	margin: 4px 0 0;
 	color: var(--text-white);
-	font-size: 14px;
+	font-size: var(--pb-font-size-14);
 	line-height: 18px;
 
 	@include from(xl) {
 		margin-top: 8px;
-		font-size: 18px;
+		font-size: var(--pb-font-size-18);
 		line-height: 24px;
 	}
 }
@@ -402,9 +407,15 @@
 	width: 154px;
 	min-width: 0;
 	color: var(--text-white);
-	font-size: 14px;
+	font-size: var(--pb-font-size-14);
 	line-height: 18px;
 	white-space: pre-line;
+
+	html[data-accessibility="on"] & {
+		@include from(xl) {
+			min-width: max-content;
+		}
+	}
 
 	@include from(xl) {
 		flex: 1 1 auto;
@@ -424,7 +435,7 @@
 	box-shadow: none;
 	gap: 16px;
 	color: var(--text-white);
-	font-size: 18px;
+	font-size: var(--pb-font-size-18);
 	font-weight: 500;
 	line-height: 24px;
 

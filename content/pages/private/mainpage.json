@@ -94,7 +94,7 @@
                     "informer": null,
                     "contacts": null,
                     "media": {
-                        "src": "/assets/images/private/services/img-private-sport-i-krasota-mobile.png",
+                        "src": "/assets/video/placeholder.mp4",
                         "poster": "/assets/images/private/services/img-private-sport-i-krasota.png",
                         "title": "Как использовать Fitmost"
                     }
@@ -288,7 +288,7 @@
                     "informer": null,
                     "contacts": null,
                     "media": {
-                        "src": "/assets/images/private/services/img-private-sport-i-krasota-mobile.png",
+                        "src": "/assets/video/placeholder.mp4",
                         "poster": "/assets/images/private/services/img-private-sport-i-krasota.png"
                     }
                 }
@@ -427,7 +427,7 @@
                     "informer": null,
                     "contacts": null,
                     "media": {
-                        "src": "/assets/images/private/services/img-private-sport-i-krasota-mobile.png",
+                        "src": "/assets/video/placeholder.mp4",
                         "poster": "/assets/images/private/services/img-private-sport-i-krasota.png"
                     }
                 }

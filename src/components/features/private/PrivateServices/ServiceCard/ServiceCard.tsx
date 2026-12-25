@@ -25,6 +25,7 @@ export default function ServiceCard({
             <Image
                 src={item.cover.mobile.src}
                 alt=""
+                data-accessibility-image
                 width={item.cover.mobile.width}
                 height={item.cover.mobile.height}
                 className={styles.coverImage}
@@ -32,6 +33,7 @@ export default function ServiceCard({
             <div
                 className={styles.shade}
                 aria-hidden
+                data-accessibility-image
             />
             <PrivateIcon
                 name={item.icon}

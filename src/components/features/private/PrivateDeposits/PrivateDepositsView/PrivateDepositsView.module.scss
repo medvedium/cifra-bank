@@ -16,7 +16,7 @@
 .title {
 	margin: 0;
 	font-family: var(--font-heading), sans-serif;
-	font-size: 24px;
+	font-size: var(--pb-font-size-24);
 	font-weight: 500;
 	line-height: 28px;
 	color: var(--text-main);
@@ -31,11 +31,11 @@
 .subtitle {
 	margin: 0;
 	color: var(--text-secondary);
-	font-size: 16px;
+	font-size: var(--pb-font-size-16);
 	line-height: 20px;
 
 	@include from(lg) {
-		font-size: 18px;
+		font-size: var(--pb-font-size-18);
 		line-height: 24px;
 	}
 }
@@ -215,6 +215,8 @@
 	@include from(lg) {
 		order: 1;
 		flex-direction: row;
+		// Не хватает места — название уходит строкой выше, чипы не переносятся.
+		flex-wrap: wrap-reverse;
 		align-items: flex-start;
 		justify-content: space-between;
 		gap: 24px;
@@ -231,7 +233,7 @@
 
 .period {
 	display: flex;
-	flex: 1;
+	flex: 0 1 auto;
 	flex-direction: column;
 	gap: 12px;
 	min-width: 0;
@@ -239,8 +241,12 @@
 
 .legend {
 	color: #7f8482;
-	font-size: 14px;
+	font-size: var(--pb-font-size-14);
 	line-height: 20px;
+
+	html[data-accessibility="on"] & {
+		color: var(--text-secondary);
+	}
 }
 
 .productTitle {
@@ -248,15 +254,18 @@
 	margin: 0;
 	color: var(--text-secondary);
 	font-family: var(--font-heading), sans-serif;
-	font-size: 24px;
+	font-size: var(--pb-font-size-24);
 	font-weight: 500;
 	line-height: 28px;
 	text-align: right;
 
 	@include from(lg) {
 		display: block;
-		flex-shrink: 0;
-		width: 196px;
+		// Сжимается до самого длинного слова раньше, чем переносятся чипы.
+		flex: 1 1 0;
+		min-width: min-content;
+		max-width: 196px;
+		margin-left: auto;
 	}
 }
 
@@ -302,7 +311,7 @@
 
 .summaryValue {
 	font-family: var(--font-heading), sans-serif;
-	font-size: 24px;
+	font-size: var(--pb-font-size-24);
 	font-weight: 500;
 	line-height: 28px;
 	color: var(--text-main);
@@ -310,13 +319,13 @@
 
 .summaryTotalValue {
 	font-family: var(--font-heading), sans-serif;
-	font-size: 32px;
+	font-size: var(--pb-font-size-32);
 	font-weight: 500;
 	line-height: 36px;
 	color: var(--text-main);
 
 	@include from(lg) {
-		font-size: 48px;
+		font-size: var(--pb-font-size-48);
 		line-height: 56px;
 	}
 }
@@ -326,11 +335,11 @@
 	gap: 4px;
 	align-items: center;
 	color: var(--text-secondary);
-	font-size: 16px;
+	font-size: var(--pb-font-size-16);
 	line-height: 24px;
 
 	@include from(lg) {
-		font-size: 18px;
+		font-size: var(--pb-font-size-18);
 	}
 }
 
@@ -354,7 +363,7 @@
 
 .footnote {
 	color: var(--accent, #2d7d2f);
-	font-size: 18px;
+	font-size: var(--pb-font-size-18);
 	line-height: 24px;
 }
 
@@ -363,7 +372,8 @@
 	flex-direction: column;
 	gap: 16px;
 
-	@include from(lg) {
+	// До 1220px подписи кнопок в ряд переносятся на две строки.
+	@media (min-width: 1221px) {
 		flex-direction: row;
 		gap: 24px;
 	}
@@ -397,6 +407,6 @@
 .disclaimer {
 	margin: 0;
 	color: var(--text-secondary);
-	font-size: 14px;
+	font-size: var(--pb-font-size-14);
 	line-height: 20px;
 }

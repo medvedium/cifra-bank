@@ -1,4 +1,4 @@
-@use 'breakpoints' as *;
+@use '@/styles/breakpoints' as *;
 
 .header {
 	position: relative;
@@ -15,11 +15,41 @@
 .toneLight {
 	--header-color: var(--pb-text-on-control, #fff);
 	--header-divider: rgb(255 255 255 / 20%);
+
+	html[data-accessibility="on"] & {
+		--header-color: var(--pb-text-main, #191919);
+		--header-divider: rgb(25 25 25 / 12%);
+	}
+
+	// Кнопка рассчитана на тёмное фото Hero, в режиме фото скрыто.
+	html[data-accessibility="on"] & .cta {
+		border-color: var(--pb-stroke-accent, #2d7d2f);
+		color: var(--pb-text-accent, #2d7d2f);
+
+		&:hover:not(:disabled) {
+			background: rgb(45 125 47 / 8%);
+		}
+	}
 }
 
 .toneDark {
 	--header-color: var(--pb-text-main, #191919);
 	--header-divider: rgb(25 25 25 / 12%);
+}
+
+// Открытое мобильное меню — полноэкранный светлый слой со своей шапкой, независимо от прокрутки.
+.isOpen {
+	@include until(lg) {
+		--header-color: var(--pb-text-main, #191919);
+		--header-divider: var(--pb-stroke-decorative);
+
+		position: fixed;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		overflow: auto;
+		background: var(--background-main);
+	}
 }
 
 .topbar {
@@ -103,6 +133,19 @@
 	font-weight: var(--t2-weight);
 	text-decoration: none;
 	white-space: nowrap;
+	transition: opacity 0.25s;
+}
+
+// Как в основном меню: при наведении на ряд соседние пункты чуть гаснут.
+@include from(lg) {
+	.mainNavigation:hover .mainLink {
+		opacity: 0.55;
+	}
+
+	.mainNavigation:hover .mainLink:hover,
+	.mainNavigation:hover .mainLink:focus-visible {
+		opacity: 1;
+	}
 }
 
 .menuToggle {
@@ -152,15 +195,12 @@
 }
 
 .panel {
-	position: fixed;
-	inset: 94px 0 0;
-	z-index: 999;
 	display: flex;
+	flex: 1 0 auto;
 	flex-direction: column;
+	justify-content: space-between;
 	gap: 32px;
-	overflow: auto;
-	padding: 24px 16px;
-	background: var(--background-main);
+	padding: 24px 16px 48px;
 	color: var(--text-main);
 
 	&[hidden] {
@@ -171,14 +211,16 @@
 .panelNav {
 	display: flex;
 	flex-direction: column;
-	gap: 16px;
+	align-items: flex-start;
+	gap: 24px;
 }
 
 .panelLink {
 	color: var(--text-main);
-	font-size: var(--t1-size);
-	line-height: var(--t1-line-height);
-	font-weight: var(--t1-weight);
+	font-family: var(--font-heading), sans-serif;
+	font-size: var(--pb-font-size-20);
+	font-weight: 500;
+	line-height: 24px;
 	text-decoration: none;
 }
 
@@ -192,6 +234,19 @@
 
 .mobileOnly {
 	display: flex;
+}
+
+@include until(lg) {
+	.subbar .barInner {
+		min-height: 42px;
+	}
+
+	// Mobile T4 12 Caps: Regular, без разрядки.
+	.topLink {
+		font-weight: 400;
+		line-height: 14px;
+		letter-spacing: 0;
+	}
 }
 
 @include from(lg) {

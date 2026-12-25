@@ -20,6 +20,7 @@ export default function ServicePackagesAdvantagesBlock({ title, featured, items 
                         <Image
                             src={item.imageUrl}
                             alt={item.imageAlt}
+                            data-accessibility-image
                             width={205}
                             height={205}
                             className={styles.featuredImage}

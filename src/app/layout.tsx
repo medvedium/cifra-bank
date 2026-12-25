@@ -3,6 +3,7 @@ import localFont from 'next/font/local'
 
 import '@/styles/globals.scss'
 import ThemeInitScript from '@/components/features/ThemeToggler/ThemeInitScript'
+import AccessibilityInitScript from '@/components/features/AccessibilityMode/AccessibilityInitScript'
 
 const gtAmerica = localFont({
     src: [
@@ -108,6 +109,9 @@ export default function RootLayout({
             data-scroll-behavior="smooth"
             suppressHydrationWarning
         >
+            <head>
+                <AccessibilityInitScript />
+            </head>
             <body>
                 <ThemeInitScript />
                 {children}

@@ -13,7 +13,6 @@ import FormResult from '@/components/forms/FormResult'
 import FormPending from '@/components/forms/FormPending'
 import FormSms from '@/components/forms/FormSms'
 import DefaultButton from '@/components/ui/Button'
-import { useFormSession } from '@/lib/forms/store'
 import { formClient } from '@/lib/forms/client'
 import type { FormApiResponse } from '@/lib/forms/api'
 import {
@@ -31,6 +30,7 @@ import type {
     FormResultKit,
     FormSmsKit
 } from '@/components/forms/kit'
+import { useFormSession } from '@/lib/stores/formSessionStore'
 
 type FormValues = z.infer<(typeof formRegistry)[FormId]['schema']>
 

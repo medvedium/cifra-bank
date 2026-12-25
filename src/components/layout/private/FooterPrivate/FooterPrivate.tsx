@@ -1,9 +1,9 @@
 import Link from 'next/link'
 import { getFooter } from '@/lib/content/loader'
-import { VisuallyImpairedIcon } from '@/components/ui/Icons'
 import LogoPrivate from '@/components/ui/LogoPrivate'
 import { PrivateButton } from '@/components/ui/private'
 import styles from './FooterPrivate.module.scss'
+import AccessibilityToggle from '@/components/features/AccessibilityMode/AccessibilityToggle'
 
 export default async function FooterPrivate() {
     const footer = await getFooter()
@@ -76,14 +76,10 @@ export default async function FooterPrivate() {
                         <br />
                         <Link href="/personal-data-policy">Политика обработки персональных данных</Link>
                     </p>
-                    <PrivateButton
-                        className={styles.accessibility}
-                        variant="outlineOnDark"
-                        size="L"
-                    >
-                        <VisuallyImpairedIcon />
-                        {footer.accessibility.offLabel}
-                    </PrivateButton>
+                    <AccessibilityToggle
+                        appearance={'private'}
+                        label={footer.accessibility.buttonLabel}
+                    />
                 </div>
             </div>
         </footer>

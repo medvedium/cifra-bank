@@ -1,6 +1,6 @@
 
 @forward 'breakpoints';
-@use 'breakpoints' as *;
+@use '@/styles/breakpoints' as *;
 
 :root {
     // Text

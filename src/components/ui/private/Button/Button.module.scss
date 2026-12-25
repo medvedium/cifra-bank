@@ -23,7 +23,7 @@
     min-height: var(--pb-button-height-s, 44px);
     padding: 10px 32px;
     gap: 12px;
-    font-size: 14px;
+    font-size: var(--pb-font-size-14);
     line-height: 18px;
 }
 
@@ -31,14 +31,14 @@
     min-height: var(--pb-button-height-s, 44px);
     padding: 10px 32px;
     gap: 12px;
-    font-size: 14px;
+    font-size: var(--pb-font-size-14);
     line-height: 18px;
 
     @include from(md) {
         min-height: var(--pb-button-height-l, 64px);
         padding: 20px 32px;
         gap: 16px;
-        font-size: 18px;
+        font-size: var(--pb-font-size-18);
         line-height: 24px;
     }
 }
@@ -113,6 +113,20 @@
             inset 1px 0 0 rgb(255 255 255 / 34%),
             inset 0 -1px 0 rgb(255 255 255 / 12%),
             inset -1px 0 0 rgb(255 255 255 / 14%);
+    }
+
+    html[data-accessibility="on"] & {
+        background: transparent;
+        border-color: var(--pb-stroke-accent, #2d7d2f);
+        color: var(--pb-text-accent, #2d7d2f);
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+
+        &:hover:not(:disabled) {
+            background: rgb(45 125 47 / 8%);
+            box-shadow: none;
+        }
     }
 }
 

@@ -22,6 +22,7 @@ interface ButtonProps {
     className?: string
     onClick?: () => void
     'aria-label'?: string
+    'aria-pressed'?: boolean
 }
 
 function ButtonSpinner({ compact = false }: { compact?: boolean }) {
@@ -169,7 +170,8 @@ export default function Button(props: ButtonProps) {
         type = 'button',
         className = '',
         onClick,
-        'aria-label': ariaLabel
+        'aria-label': ariaLabel,
+        'aria-pressed': ariaPressed
     } = props
 
     const buttonClassNames = [
@@ -209,6 +211,7 @@ export default function Button(props: ButtonProps) {
                 aria-disabled={disabled || undefined}
                 aria-busy={loading || undefined}
                 aria-label={ariaLabel}
+                aria-pressed={ariaPressed}
             >
                 {content}
             </button>

@@ -59,6 +59,7 @@ export default function PrivateDepositsDetailsModal({
                     src="/assets/images/private/deposits/img-private-deposit-modal-pattern-mobile.svg"
                     alt=""
                     aria-hidden
+                    data-accessibility-image
                 />
                 {/* eslint-disable-next-line @next/next/no-img-element -- декоративный SVG из public */}
                 <img
@@ -66,6 +67,7 @@ export default function PrivateDepositsDetailsModal({
                     src="/assets/images/private/deposits/img-private-deposit-modal-pattern.svg"
                     alt=""
                     aria-hidden
+                    data-accessibility-image
                 />
                 <button
                     type="button"

@@ -1,4 +1,4 @@
-@use 'breakpoints' as *;
+@use '@/styles/breakpoints' as *;
 
 .cover {
 	position: relative;
@@ -11,6 +11,11 @@
 	border-radius: var(--border-radius);
 	overflow: hidden;
 	color: #fff;
+
+	html[data-accessibility="on"] & {
+		color: var(--text-main);
+		background: var(--background-secondary);
+	}
 }
 
 .photo {
@@ -42,14 +47,14 @@
 
 .title {
 	margin: 0;
-	font-size: fluid(32px, 48px, 991px, 1200px);
+	font-size: var(--pb-font-size-service-cover);
 	font-weight: 500;
 	line-height: 58px;
 }
 
 .subtitle {
 	margin: 0;
-	font-size: 20px;
+	font-size: var(--pb-font-size-20);
 	line-height: 24px;
 }
 
@@ -60,4 +65,9 @@
 	//height: 50px;
 	object-fit: contain;
 	object-position: left center;
+
+	// Логотипы партнёров белые, рассчитаны на фото.
+	html[data-accessibility="on"] & {
+		filter: brightness(0);
+	}
 }

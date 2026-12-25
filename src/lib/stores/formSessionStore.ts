@@ -47,7 +47,7 @@ type FormSessionStore = {
     setError: (sessionId: string, error: string | null) => void
     setAttempts: (sessionId: string, attempts: number, maxAttempts?: number) => void
     blockSms: (sessionId: string) => void
-    startSms: (sessionId: string, timers: {resendAt: number; expiresAt: number; maxAttempts?: number}) => void
+    startSms: (sessionId: string, timers: { resendAt: number; expiresAt: number; maxAttempts?: number }) => void
     showResult: (sessionId: string, payload: FormResultPayload) => void
     reset: (sessionId: string) => void
 }

@@ -1,4 +1,4 @@
-@use 'breakpoints' as *;
+@use '@/styles/breakpoints' as *;
 
 .panel {
     overflow-y: auto;
@@ -30,14 +30,14 @@
 }
 
 .value {
-    font-size: 16px;
+    font-size: var(--pb-font-size-16);
     line-height: 20px;
 }
 
 .note {
     margin: 16px 0 0;
     color: var(--text-secondary);
-    font-size: 18px;
+    font-size: var(--pb-font-size-18);
     line-height: 24px;
 }
 

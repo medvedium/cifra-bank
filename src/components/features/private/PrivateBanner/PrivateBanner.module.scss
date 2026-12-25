@@ -1,4 +1,4 @@
-@use 'breakpoints' as *;
+@use '@/styles/breakpoints' as *;
 
 .banner {
     padding-block: 48px;
@@ -10,6 +10,11 @@
         background-image: var(--banner-desktop-image);
         background-position: center;
         background-size: cover;
+    }
+
+    html[data-accessibility="on"] & {
+        color: var(--text-main);
+        background: var(--background-secondary);
     }
 }
 
@@ -32,19 +37,19 @@
 .title {
     margin: 0 0 24px;
     font-family: var(--font-heading), sans-serif;
-    font-size: 24px;
+    font-size: var(--pb-font-size-24);
     font-weight: 500;
     line-height: 28px;
 
-    @include from(lg) { margin-bottom: 16px; font-size: 48px; line-height: 58px; }
+    @include from(lg) { margin-bottom: 16px; font-size: var(--pb-font-size-48); line-height: 58px; }
 }
 
 .subtitle, .description {
     margin: 0;
-    font-size: 16px;
+    font-size: var(--pb-font-size-16);
     line-height: 20px;
 
-    @include from(lg) { font-size: 18px; line-height: 24px; }
+    @include from(lg) { font-size: var(--pb-font-size-18); line-height: 24px; }
 }
 
 .subtitle { max-width: 296px; @include from(lg) { max-width: none; } }

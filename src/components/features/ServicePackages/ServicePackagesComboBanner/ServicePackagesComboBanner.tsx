@@ -34,6 +34,7 @@ export default function ServicePackagesComboBanner(props: ComboBannerBlock) {
             <Image
                 src={props.imageUrl}
                 alt={props.imageAlt}
+                data-accessibility-image
                 width={486}
                 height={285}
                 className={styles.image}

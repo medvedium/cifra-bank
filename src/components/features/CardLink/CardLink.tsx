@@ -32,6 +32,7 @@ export default function CardLink({ item, className }: CardLinkProps) {
             </div>
             <Image
                 className={styles.cardLink__image}
+                data-accessibility-image
                 src={item.imageUrl}
                 alt={item.imageAlt}
                 width={item.imageWidth}

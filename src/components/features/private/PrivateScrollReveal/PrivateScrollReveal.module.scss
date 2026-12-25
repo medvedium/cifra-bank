@@ -29,11 +29,19 @@
     }
 }
 
+@mixin no-motion {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        animation: none !important;
-        transition: none !important;
+        @include no-motion;
     }
+}
+
+html[data-accessibility="on"] .reveal {
+    @include no-motion;
 }

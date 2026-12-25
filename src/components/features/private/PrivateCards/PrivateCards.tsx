@@ -20,6 +20,7 @@ export default function PrivateCards({ content }: PrivateCardsProps) {
                 <Image
                     src={content.image.src}
                     alt={content.image.alt ?? ''}
+                    data-accessibility-image
                     width={content.image.width}
                     height={content.image.height}
                 />

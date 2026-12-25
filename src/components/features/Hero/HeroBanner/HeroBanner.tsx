@@ -78,6 +78,7 @@ export default function HeroBanner({ slide }: HeroBannerProps) {
                     <Image
                         src={slide.image.desktop.src}
                         alt=""
+                        data-accessibility-image
                         width={slide.image.desktop.width}
                         height={slide.image.desktop.height}
                         loading="eager"

@@ -29,14 +29,14 @@
 
 .title {
 	color: var(--text-main);
-	font-size: 14px;
+	font-size: var(--pb-font-size-14, 14px);
 	line-height: 16px;
 	transition: color 0.2s;
 }
 
 .description {
 	color: var(--text-secondary);
-	font-size: 10px;
+	font-size: var(--pb-font-size-10, 10px);
 	font-weight: 500;
 	line-height: 16px;
 	letter-spacing: 0.72px;
@@ -44,7 +44,7 @@
 
 .meta {
 	color: var(--text-secondary);
-	font-size: 12px;
+	font-size: var(--pb-font-size-12, 12px);
 	font-weight: 500;
 	line-height: 16px;
 	letter-spacing: 0.72px;
