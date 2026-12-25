@@ -21,29 +21,56 @@ function releaseBodyScrollLock(id: string) {
     release()
 }
 
-function acquireBodyScrollLock() {
-    if (bodyScrollLockCount === 0) {
-        const body = document.body
-        const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth)
-        const currentPaddingRight = Number.parseFloat(window.getComputedStyle(body).paddingRight) || 0
-        previousBodyStyles = {
-            overflow: body.style.overflow,
-            position: body.style.position,
-            top: body.style.top,
-            left: body.style.left,
-            right: body.style.right,
-            width: body.style.width,
-            paddingRight: body.style.paddingRight
-        }
-        lockedScrollY = window.scrollY
-        body.style.position = 'fixed'
-        body.style.top = `-${lockedScrollY}px`
-        body.style.left = '0'
-        body.style.right = '0'
-        body.style.width = 'auto'
-        body.style.paddingRight = `${currentPaddingRight + scrollbarWidth}px`
-        body.style.overflow = 'hidden'
+function restoreLockedScroll(scrollY: number) {
+    if (scrollY === 0) return
+    const root = document.documentElement
+    const previousScrollBehavior = root.style.scrollBehavior
+    root.style.scrollBehavior = 'auto'
+    window.scrollTo(0, scrollY)
+    root.style.scrollBehavior = previousScrollBehavior
+}
+
+function restoreBodyScroll() {
+    if (bodyScrollLockCount !== 0 || !previousBodyStyles) return
+    const body = document.body
+    const scrollY = lockedScrollY
+    body.style.overflow = previousBodyStyles.overflow
+    body.style.position = previousBodyStyles.position
+    body.style.top = previousBodyStyles.top
+    body.style.left = previousBodyStyles.left
+    body.style.right = previousBodyStyles.right
+    body.style.width = previousBodyStyles.width
+    body.style.paddingRight = previousBodyStyles.paddingRight
+    previousBodyStyles = null
+    lockedScrollY = 0
+    restoreLockedScroll(scrollY)
+}
+
+function lockBodyScroll() {
+    const body = document.body
+    const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth)
+    const currentPaddingRight = Number.parseFloat(window.getComputedStyle(body).paddingRight) || 0
+    previousBodyStyles = {
+        overflow: body.style.overflow,
+        position: body.style.position,
+        top: body.style.top,
+        left: body.style.left,
+        right: body.style.right,
+        width: body.style.width,
+        paddingRight: body.style.paddingRight
     }
+    lockedScrollY = window.scrollY
+    body.style.position = 'fixed'
+    body.style.top = `-${lockedScrollY}px`
+    body.style.left = '0'
+    body.style.right = '0'
+    body.style.width = 'auto'
+    body.style.paddingRight = `${currentPaddingRight + scrollbarWidth}px`
+    body.style.overflow = 'hidden'
+}
+
+function acquireBodyScrollLock() {
+    if (bodyScrollLockCount === 0 && !previousBodyStyles) lockBodyScroll()
     bodyScrollLockCount += 1
     let released = false
 
@@ -51,19 +78,7 @@ function acquireBodyScrollLock() {
         if (released) return
         released = true
         bodyScrollLockCount -= 1
-        if (bodyScrollLockCount === 0 && previousBodyStyles) {
-            const body = document.body
-            body.style.overflow = previousBodyStyles.overflow
-            body.style.position = previousBodyStyles.position
-            body.style.top = previousBodyStyles.top
-            body.style.left = previousBodyStyles.left
-            body.style.right = previousBodyStyles.right
-            body.style.width = previousBodyStyles.width
-            body.style.paddingRight = previousBodyStyles.paddingRight
-            previousBodyStyles = null
-            if (lockedScrollY !== 0) window.scrollTo(0, lockedScrollY)
-            lockedScrollY = 0
-        }
+        if (bodyScrollLockCount === 0) queueMicrotask(restoreBodyScroll)
     }
 }
 

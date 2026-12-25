@@ -43,9 +43,10 @@ function AdditionalStep({ onSubmit, Button }: FormAdditionalStepProps) {
     )
 }
 
-afterEach(() => {
+afterEach(async () => {
     vi.restoreAllMocks()
     vi.useRealTimers()
+    await Promise.resolve()
 })
 
 describe('Form', () => {
@@ -346,8 +347,42 @@ describe('Form', () => {
         }
 
         await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-        expect(document.body.style.overflow).toBe('')
+        await waitFor(() => expect(document.body.style.overflow).toBe(''))
         expect(document.body.style.position).toBe('')
         expect(scrollTo).toHaveBeenCalledWith(0, 320)
+    })
+
+    it('сохраняет прокрутку страницы при переходе к вводу кода из СМС', async () => {
+        const pageScrollY = 640
+        vi.spyOn(window, 'scrollY', 'get').mockImplementation(() => (
+            document.body.style.position === 'fixed' ? 0 : pageScrollY
+        ))
+        vi.spyOn(window, 'scrollTo').mockImplementation(() => {
+            // Плавная прокрутка не успевает вернуть позицию до следующей модалки.
+        })
+        const now = Date.now()
+        vi.spyOn(formClient, 'presendSms').mockResolvedValue({
+            status: 'ok',
+            resendAt: now + 60_000,
+            expiresAt: now + 120_000,
+            maxAttempts: 3
+        })
+        const { container } = render(<Form formId="private-request" propsForm={content} />)
+        const form = container.querySelector('form')
+        if (!form) throw new Error('Missing form')
+        fillValidForm(form)
+
+        await act(async () => {
+            fireEvent.submit(form)
+            await Promise.resolve()
+        })
+
+        expect(await screen.findByRole('heading', { name: content.sms?.title })).toBeInTheDocument()
+        expect(document.body.style.position).toBe('fixed')
+        expect(document.body.style.top).toBe('-640px')
+
+        fireEvent.click(screen.getByRole('button', { name: content.sms?.changeNumber }))
+        expect(await screen.findByRole('heading', { name: content.sms?.changeTitle })).toBeInTheDocument()
+        expect(document.body.style.top).toBe('-640px')
     })
 })
