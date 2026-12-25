@@ -11,6 +11,10 @@
 	box-shadow: 0 0 27px #00000014;
 	max-width: 640px;
 
+	html[data-accessibility="on"] & {
+		font-size: var(--t1-size);
+	}
+
 	@include from(md) {
 		padding: 24px;
 		right: 32px;

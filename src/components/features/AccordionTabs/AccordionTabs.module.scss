@@ -116,7 +116,7 @@
             padding: 12px 16px;
             border-radius: 4px;
             color: var(--pb-text-secondary);
-            font-size: 16px;
+            font-size: var(--pb-font-size-16);
             line-height: 20px;
 
             &[data-selected] {
@@ -130,7 +130,7 @@
             :global([role='tab']) {
                 flex: 1 0 0;
                 padding: 16px 32px;
-                font-size: 18px;
+                font-size: var(--pb-font-size-18);
                 line-height: 24px;
             }
         }

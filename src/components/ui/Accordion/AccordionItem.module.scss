@@ -96,7 +96,7 @@
 	.title {
 		min-height: 64px;
 		padding: 16px;
-		font-size: 16px;
+		font-size: var(--pb-font-size-16);
 		line-height: 20px;
 		font-weight: 500;
 	}
@@ -111,7 +111,7 @@
 		padding: 16px 16px;
 		color: var(--pb-text-secondary);
 		font-family: var(--font-main), sans-serif;
-		font-size: 16px;
+		font-size: var(--pb-font-size-16);
 		font-weight: 400;
 		line-height: 20px;
 
@@ -130,13 +130,13 @@
 		.title {
 			min-height: 80px;
 			padding: 24px;
-			font-size: 18px;
+			font-size: var(--pb-font-size-18);
 			line-height: 24px;
 		}
 
 		.contentInner {
 			padding: 16px 24px 24px;
-			font-size: 18px;
+			font-size: var(--pb-font-size-18);
 			line-height: 24px;
 		}
 	}

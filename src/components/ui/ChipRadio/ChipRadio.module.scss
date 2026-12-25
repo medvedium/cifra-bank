@@ -71,5 +71,17 @@
 			background-color: #24303b;
 			color: #fff;
 		}
+
+		// 18px в режиме для слабовидящих: на узком экране три срока не влезают в строку.
+		html[data-accessibility="on"] & {
+			@include until(md) {
+				gap: 8px;
+
+				.chipRadioButton {
+					flex: 1 0 auto;
+					padding-inline: 8px;
+				}
+			}
+		}
 	}
 }
