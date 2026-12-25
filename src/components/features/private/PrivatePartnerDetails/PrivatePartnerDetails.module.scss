@@ -91,18 +91,18 @@
     margin: 0;
     color: var(--pb-text-main, #191919);
     font-family: var(--font-heading), sans-serif;
-    font-size: 32px;
+    font-size: var(--pb-font-size-32);
     font-weight: 500;
     line-height: 1.12;
     overflow-wrap: anywhere;
 
     @include from(md) {
-        font-size: 48px;
+        font-size: var(--pb-font-size-48);
         line-height: 1.2;
     }
 
     @include from(wide) {
-        font-size: 72px;
+        font-size: var(--pb-font-size-72);
         line-height: 80px;
     }
 }
@@ -111,12 +111,12 @@
     max-width: 600px;
     margin: 12px 0 0;
     color: var(--pb-text-main, #191919);
-    font-size: 16px;
+    font-size: var(--pb-font-size-16);
     line-height: 20px;
 
     @include from(md) {
         margin-top: 16px;
-        font-size: 18px;
+        font-size: var(--pb-font-size-18);
         line-height: 24px;
     }
 }
@@ -191,19 +191,19 @@
     margin: 0;
     color: var(--pb-text-main, #191919);
     font-family: var(--font-heading), sans-serif;
-    font-size: 28px;
+    font-size: var(--pb-font-size-28);
     font-weight: 500;
     line-height: 1.2;
     overflow-wrap: anywhere;
 
     @include from(md) {
         max-width: calc(100% - 120px);
-        font-size: 36px;
+        font-size: var(--pb-font-size-36);
     }
 
     @include from(wide) {
         max-width: calc(100% - 160px);
-        font-size: 48px;
+        font-size: var(--pb-font-size-48);
         line-height: 58px;
     }
 }
@@ -214,7 +214,7 @@
     gap: 12px;
     margin-top: 16px;
     color: var(--pb-text-secondary, #717174);
-    font-size: 14px;
+    font-size: var(--pb-font-size-14);
     line-height: 20px;
 
     p {
@@ -224,7 +224,7 @@
     @include from(md) {
         gap: 16px;
         margin-top: 20px;
-        font-size: 18px;
+        font-size: var(--pb-font-size-18);
         line-height: 24px;
     }
 }
@@ -240,7 +240,7 @@
     background: transparent;
     color: var(--pb-text-accent, #2d7d2f);
     font: inherit;
-    font-size: 14px;
+    font-size: var(--pb-font-size-14);
     line-height: 20px;
     cursor: pointer;
 
@@ -265,7 +265,7 @@
 
     @include from(wide) {
         margin-top: 32px;
-        font-size: 18px;
+        font-size: var(--pb-font-size-18);
         line-height: 24px;
     }
 }
@@ -290,12 +290,12 @@
     margin: 0;
     color: var(--pb-text-main, #191919);
     font-family: var(--font-heading), sans-serif;
-    font-size: 20px;
+    font-size: var(--pb-font-size-20);
     font-weight: 500;
     line-height: 28px;
 
     @include from(wide) {
-        font-size: 24px;
+        font-size: var(--pb-font-size-24);
     }
 }
 
@@ -324,12 +324,12 @@
     align-items: center;
     gap: 12px;
     color: var(--pb-text-main, #191919);
-    font-size: 14px;
+    font-size: var(--pb-font-size-14);
     line-height: 20px;
 
     @include from(wide) {
         gap: 16px;
-        font-size: 18px;
+        font-size: var(--pb-font-size-18);
         line-height: 24px;
     }
 }
@@ -343,14 +343,14 @@
     border: 1px solid var(--pb-icon-secondary, #717174);
     border-radius: 50%;
     color: var(--pb-icon-secondary, #717174);
-    font-size: 14px;
+    font-size: var(--pb-font-size-14);
     line-height: 20px;
 
     @include from(wide) {
         width: 40px;
         height: 40px;
         flex-basis: 40px;
-        font-size: 16px;
+        font-size: var(--pb-font-size-16);
     }
 }
 
@@ -362,7 +362,7 @@
     gap: 12px;
     margin: 24px auto 0;
     color: var(--pb-text-accent, #2d7d2f);
-    font-size: 16px;
+    font-size: var(--pb-font-size-16);
     font-weight: 500;
     line-height: 24px;
     text-decoration: none;
@@ -374,7 +374,7 @@
 
     @include from(wide) {
         margin-top: 48px;
-        font-size: 18px;
+        font-size: var(--pb-font-size-18);
     }
 }
 

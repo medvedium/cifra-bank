@@ -14,9 +14,10 @@ export default function PrivateHeroParallax({ src, alt }: PrivateHeroParallaxPro
     const mediaRef = useRef<HTMLDivElement>(null)
     const { scrollYProgress } = useScroll({
         target: mediaRef,
-        offset: ['start end', 'end start']
+        // Hero стоит вверху страницы: при загрузке прогресс 0 и сдвиг 0, как в SSR.
+        offset: ['start start', 'end start']
     })
-    const y = useTransform(scrollYProgress, [0, 1], [-128, 128])
+    const y = useTransform(scrollYProgress, [0, 1], [0, 128])
     const shouldReduceMotion = useReducedMotion()
 
     return (
@@ -25,6 +26,7 @@ export default function PrivateHeroParallax({ src, alt }: PrivateHeroParallaxPro
                 <Image
                     src={src}
                     alt={alt}
+                    data-accessibility-image
                     fill
                     priority
                     sizes="100vw"

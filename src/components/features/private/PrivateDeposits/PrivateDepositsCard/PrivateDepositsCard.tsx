@@ -1,6 +1,6 @@
 'use client'
 
-import type { KeyboardEvent } from 'react'
+import { Fragment, type KeyboardEvent } from 'react'
 import Image from 'next/image'
 import styles from './PrivateDepositsCard.module.scss'
 import type { PrivateDepositCardContent } from '@/lib/content/types'
@@ -100,6 +100,7 @@ export default function PrivateDepositsCard({
                     <Image
                         src={card.cover.src}
                         alt=""
+                        data-accessibility-image
                         width={card.cover.width}
                         height={card.cover.height}
                         className={styles.coverImage}
@@ -108,6 +109,7 @@ export default function PrivateDepositsCard({
                 <div
                     className={styles.coverShade}
                     aria-hidden
+                    data-accessibility-image
                 />
                 <h3 className={styles.cardTitle}>{card.title}</h3>
             </div>
@@ -139,14 +141,19 @@ export default function PrivateDepositsCard({
                     </button>
                 </div>
                 <ul className={styles.stats}>
-                    {card.stats.map((stat) => (
-                        <li
-                            key={stat.label}
-                            className={styles.stat}
-                        >
-                            <span className={styles.statValue}>{stat.value}</span>
-                            <span className={styles.statLabel}>{stat.label}</span>
-                        </li>
+                    {card.stats.map((stat, index) => (
+                        <Fragment key={stat.label}>
+                            {index > 0 ? (
+                                <li
+                                    className={styles.statDivider}
+                                    aria-hidden
+                                />
+                            ) : null}
+                            <li className={styles.stat}>
+                                <span className={styles.statValue}>{stat.value}</span>
+                                <span className={styles.statLabel}>{stat.label}</span>
+                            </li>
+                        </Fragment>
                     ))}
                 </ul>
                 <div

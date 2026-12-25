@@ -22,6 +22,7 @@ export default function PrivateRequest({ content, form }: Props) {
                 width={522}
                 height={699}
                 aria-hidden
+                data-accessibility-image
             />
             <Image
                 className={styles.decoRight}
@@ -30,6 +31,7 @@ export default function PrivateRequest({ content, form }: Props) {
                 width={600}
                 height={699}
                 aria-hidden
+                data-accessibility-image
             />
 
             <div className={styles.inner}>

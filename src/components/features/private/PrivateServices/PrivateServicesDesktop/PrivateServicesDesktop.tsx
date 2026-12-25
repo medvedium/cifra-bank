@@ -1,8 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
-import { motion, AnimatePresence } from 'motion/react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { animate, useReducedMotionConfig } from 'motion/react'
 import PrivateScrollReveal from '@/components/features/private/PrivateScrollReveal'
 import styles from './PrivateServicesDesktop.module.scss'
 import type { PrivateService, PrivateServiceItem } from '@/lib/content/types'
@@ -10,15 +9,17 @@ import ServiceCard from '@/components/features/private/PrivateServices/ServiceCa
 import ServiceCover from '@/components/features/private/PrivateServices/ServiceCover/ServiceCover'
 import ServiceCardPanel from '@/components/features/private/PrivateServices/ServiceCardPanel/ServiceCardPanel'
 import {
-    FLIP_OPENED,
-    FLIP_TRANSITION,
-    type FlipState,
-    getCardRect,
-    getCollapsedTransform,
-    getExpandedRect,
-    stackSideForIndex,
-    toRect
+    clipInset,
+    EXPAND_TRANSITION,
+    fullInset,
+    GHOST_FADE,
+    placeRest,
+    relativeRect,
+    restTarget,
+    stackSideForIndex
 } from './flip'
+
+type Phase = 'idle' | 'opening' | 'open' | 'closing'
 
 function ExpandedBody({
     item,
@@ -40,65 +41,45 @@ function ExpandedBody({
     )
 }
 
+function noop() {}
+
+/**
+ * Раскрытие: соседи разъезжаются в стороны, выбранная карточка растёт
+ * из своей ячейки и прижимается к краю. Закрытие — обратно.
+ */
 export default function PrivateServicesDesktop({ data }: { data: PrivateService }) {
     const stageRef = useRef<HTMLDivElement>(null)
-    const flipDoneRef = useRef(false)
-    const closingRef = useRef(false)
+    const expandedRef = useRef<HTMLDivElement>(null)
+    const ghostRef = useRef<HTMLDivElement>(null)
+    const reduceMotion = useReducedMotionConfig()
 
     const [activeSlug, setActiveSlug] = useState<string | null>(null)
-    const [flip, setFlip] = useState<FlipState | null>(null)
-    /** Open handoff: оверлей ещё кадр поверх уже видимого track */
-    const [handoff, setHandoff] = useState<FlipState | null>(null)
+    const [phase, setPhase] = useState<Phase>('idle')
 
     const active = data.items.find((i) => i.slug === activeSlug) ?? null
     const activeIndex = data.items.findIndex((i) => i.slug === activeSlug)
     const stackSide = stackSideForIndex(activeIndex)
-    const restItems = active ? data.items.filter((i) => i.slug !== activeSlug) : []
-    const overlay = flip ?? handoff
-    const overlayItem = overlay ? data.items.find((i) => i.slug === overlay.slug) : null
-
-    // Open: сразу track+peek; close: сетка под оверлеем
-    const showTrack = Boolean(activeSlug && flip?.dir !== 'out')
-    const showGrid = !activeSlug || flip?.dir === 'out'
-    const hideExpandedSlot = Boolean(flip?.dir === 'in' || handoff)
+    const placements = active ? placeRest(data.items.length, activeIndex) : []
+    const isAnimating = phase === 'opening' || phase === 'closing'
 
     function openService(slug: string) {
-        if (flip || activeSlug) return
-        const stage = stageRef.current
-        if (!stage) return
-
-        const cardEl = stage.querySelector<HTMLElement>(`[data-service-slug="${slug}"]`)
-        const stageRect = stage.getBoundingClientRect()
-        const index = data.items.findIndex((i) => i.slug === slug)
-        const card = cardEl ? toRect(cardEl.getBoundingClientRect()) : getCardRect(stageRect, index)
-        const expanded = getExpandedRect(stageRect, stackSideForIndex(index))
-
-        flipDoneRef.current = false
-        closingRef.current = false
+        if (phase !== 'idle') return
         setActiveSlug(slug)
-        setFlip({ slug, dir: 'in', card, expanded })
+        setPhase(reduceMotion ? 'open' : 'opening')
     }
 
     function closeService() {
-        if (flip || !activeSlug) return
-        const stage = stageRef.current
-        if (!stage) return
-
-        const index = data.items.findIndex((i) => i.slug === activeSlug)
-        const stageRect = stage.getBoundingClientRect()
-        const expandedEl = stage.querySelector<HTMLElement>(`[data-expanded-slot]`)
-        const expanded = expandedEl
-            ? toRect(expandedEl.getBoundingClientRect())
-            : getExpandedRect(stageRect, stackSide)
-        const card = getCardRect(stageRect, index)
-
-        flipDoneRef.current = false
-        closingRef.current = true
-        setFlip({ slug: activeSlug, dir: 'out', card, expanded })
+        if (phase !== 'open') return
+        if (reduceMotion) {
+            setActiveSlug(null)
+            setPhase('idle')
+            return
+        }
+        setPhase('closing')
     }
 
     function handleSelect(slug: string) {
-        if (flip) return
+        if (isAnimating) return
         if (activeSlug === slug) {
             closeService()
             return
@@ -110,173 +91,199 @@ export default function PrivateServicesDesktop({ data }: { data: PrivateService 
         openService(slug)
     }
 
-    function handleFlipComplete() {
-        if (flipDoneRef.current) return
-        flipDoneRef.current = true
+    useLayoutEffect(() => {
+        if (!activeSlug) return
+        const stage = stageRef.current
+        const expanded = expandedRef.current
+        if (!stage || !expanded) return
 
-        if (closingRef.current) {
-            closingRef.current = false
-            setFlip(null)
-            setActiveSlug(null)
-            return
+        const origin = stage.getBoundingClientRect()
+        const radius = parseFloat(getComputedStyle(stage).getPropertyValue('--border-radius')) || 0
+        const cellOf = (slug: string) => stage.querySelector(`[data-service-slug="${slug}"]`)
+        const activeCell = cellOf(activeSlug)
+        if (!activeCell) return
+
+        const cardRect = relativeRect(activeCell, origin)
+        const stageWidth = origin.width
+        const activeCol = activeIndex % 4
+        const restPlacements = placeRest(data.items.length, activeIndex)
+
+        // Конечные места соседей считаем от ячеек сетки, а не от старой ленты.
+        stage.querySelectorAll<HTMLElement>('[data-rest-index]').forEach((restEl) => {
+            const index = Number(restEl.dataset.restIndex)
+            const cellEl = stage.querySelector(`[data-service-slug="${data.items[index]?.slug}"]`)
+            const placement = restPlacements.find((item) => item.index === index)
+            if (!cellEl || !placement) return
+            const cell = relativeRect(cellEl, origin)
+            const target = restTarget(placement, cell, stageWidth, stackSide, activeCol)
+            restEl.style.top = `${target.top}px`
+            restEl.style.left = `${target.left}px`
+            restEl.style.width = `${target.width}px`
+            restEl.style.height = `${target.height}px`
+        })
+
+        if (!isAnimating) return
+        const ghost = ghostRef.current
+        if (!ghost) return
+
+        const opening = phase === 'opening'
+        const expandedRect = relativeRect(expanded, origin)
+        const collapsedClip = clipInset(cardRect, expandedRect, radius)
+
+        Object.assign(ghost.style, {
+            top: `${cardRect.top - expandedRect.top}px`,
+            left: `${cardRect.left - expandedRect.left}px`,
+            width: `${cardRect.width}px`,
+            height: `${cardRect.height}px`,
+            opacity: opening ? '1' : '0'
+        })
+        expanded.style.clipPath = opening ? collapsedClip : fullInset(radius)
+
+        const contentShift = { x: cardRect.left - expandedRect.left, y: cardRect.top - expandedRect.top }
+        const content = expanded.firstElementChild as HTMLElement | null
+        if (content) {
+            content.style.transform = opening ? `translate(${contentShift.x}px, ${contentShift.y}px)` : 'none'
         }
 
-        const finished = flip
-        if (!finished) return
-        // Ещё кадр поверх track, чтобы не мигнуло
-        setHandoff({
-            ...finished,
-            dir: 'in',
-            card: finished.expanded,
-            expanded: finished.expanded
+        const animations = [
+            animate(
+                expanded,
+                { clipPath: opening ? [collapsedClip, fullInset(radius)] : [fullInset(radius), collapsedClip] },
+                EXPAND_TRANSITION
+            ),
+            animate(
+                ghost,
+                { opacity: opening ? [1, 0] : [0, 1] },
+                opening ? GHOST_FADE : { ...GHOST_FADE, delay: EXPAND_TRANSITION.duration - GHOST_FADE.duration }
+            )
+        ]
+
+        if (content) {
+            animations.push(
+                animate(
+                    content,
+                    opening
+                        ? { x: [contentShift.x, 0], y: [contentShift.y, 0] }
+                        : { x: [0, contentShift.x], y: [0, contentShift.y] },
+                    EXPAND_TRANSITION
+                )
+            )
+        }
+
+        stage.querySelectorAll<HTMLElement>('[data-rest-index]').forEach((restEl) => {
+            const index = Number(restEl.dataset.restIndex)
+            const cellEl = stage.querySelector(`[data-service-slug="${data.items[index]?.slug}"]`)
+            if (!cellEl) return
+            const cell = relativeRect(cellEl, origin)
+            const dx = cell.left - restEl.offsetLeft
+            const dy = cell.top - restEl.offsetTop
+            if (opening) restEl.style.transform = `translate(${dx}px, ${dy}px)`
+            animations.push(
+                animate(restEl, opening ? { x: [dx, 0], y: [dy, 0] } : { x: [0, dx], y: [0, dy] }, EXPAND_TRANSITION)
+            )
         })
-        setFlip(null)
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                setHandoff(null)
-            })
+
+        let cancelled = false
+        Promise.all(animations.map((a) => a.finished)).then(() => {
+            if (cancelled) return
+            if (content) content.style.transform = ''
+            if (opening) {
+                setPhase('open')
+                return
+            }
+            setActiveSlug(null)
+            setPhase('idle')
         })
-    }
+
+        return () => {
+            cancelled = true
+            animations.forEach((a) => a.stop())
+        }
+    }, [phase, activeSlug, isAnimating, activeIndex, data.items, stackSide])
 
     useEffect(() => {
-        if (activeSlug === null && !flip) return
+        if (phase !== 'open') return
 
         function onKeyDown(e: KeyboardEvent) {
             if (e.key === 'Escape') closeService()
         }
         document.addEventListener('keydown', onKeyDown)
         return () => document.removeEventListener('keydown', onKeyDown)
-    }, [activeSlug, flip])
-
-    const restList = (
-        <div className={styles.peek}>
-            <ul className={styles.rest}>
-                {restItems.map((item) => (
-                    <li
-                        key={item.slug}
-                        className={styles.restItem}
-                    >
-                        <ServiceCard
-                            item={item}
-                            onSelect={handleSelect}
-                        />
-                    </li>
-                ))}
-            </ul>
-        </div>
-    )
+    })
 
     return (
         <div
             ref={stageRef}
             className={styles.stage}
-            data-expanded={active || overlay ? 'true' : undefined}
-            data-stack={
-                active
-                    ? stackSide
-                    : overlay
-                      ? stackSideForIndex(data.items.findIndex((i) => i.slug === overlay.slug))
-                      : undefined
-            }
+            data-expanded={active ? 'true' : undefined}
+            data-animating={isAnimating ? 'true' : undefined}
+            data-stack={active ? stackSide : undefined}
         >
-            <AnimatePresence
-                mode="popLayout"
-                initial={false}
+            {/* Сетка остаётся смонтированной: по ней меряются ячейки, а reveal не перезапускается после закрытия. */}
+            <ul
+                className={styles.grid}
+                aria-hidden={active ? true : undefined}
+                inert={active ? true : undefined}
             >
-                {showTrack && active ? (
-                    <div
-                        className={styles.track}
-                        key="expanded"
+                {data.items.map((item, index) => (
+                    <PrivateScrollReveal
+                        as="li"
+                        key={item.slug}
+                        data-service-slug={item.slug}
+                        className={styles.cardCell}
+                        delay={index * 50}
+                        animateOnLoad
                     >
-                        {stackSide === 'left' && restList}
-                        <div
-                            className={styles.expanded}
-                            data-expanded-slot
-                            style={
-                                hideExpandedSlot ? { visibility: 'hidden' } : undefined
-                            }
-                        >
-                            <ExpandedBody
-                                item={active}
-                                onClose={closeService}
-                            />
-                        </div>
-                        {stackSide === 'right' && restList}
-                    </div>
-                ) : null}
+                        <ServiceCard
+                            item={item}
+                            onSelect={handleSelect}
+                        />
+                    </PrivateScrollReveal>
+                ))}
+            </ul>
 
-                {showGrid ? (
-                    <motion.ul
-                        className={styles.grid}
-                        key="grid"
-                        initial={false}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                    >
-                        {data.items.map((item, index) => (
-                            <PrivateScrollReveal
-                                as="li"
+            {active ? (
+                <div className={styles.track}>
+                    {placements.map((placement) => {
+                        const item = data.items[placement.index]
+                        return (
+                            <div
                                 key={item.slug}
-                                data-service-slug={item.slug}
-                                className={styles.cardCell}
-                                delay={index * 50}
-                                animateOnLoad
+                                className={styles.restItem}
+                                data-rest-index={placement.index}
                             >
                                 <ServiceCard
                                     item={item}
                                     onSelect={handleSelect}
                                 />
-                            </PrivateScrollReveal>
-                        ))}
-                    </motion.ul>
-                ) : null}
-            </AnimatePresence>
-
-            {overlay && overlayItem && typeof document !== 'undefined'
-                ? createPortal(
-                      <motion.div
-                          className={styles.flipOverlay}
-                          style={{
-                              top: overlay.expanded.top,
-                              left: overlay.expanded.left,
-                              width: overlay.expanded.width,
-                              height: overlay.expanded.height
-                          }}
-                          initial={
-                              flip
-                                  ? overlay.dir === 'in'
-                                      ? getCollapsedTransform(overlay.card, overlay.expanded)
-                                      : FLIP_OPENED
-                                  : false
-                          }
-                          animate={
-                              overlay.dir === 'in'
-                                  ? FLIP_OPENED
-                                  : getCollapsedTransform(overlay.card, overlay.expanded)
-                          }
-                          transition={flip ? FLIP_TRANSITION : { duration: 0 }}
-                          onAnimationComplete={flip ? handleFlipComplete : undefined}
-                      >
-                          {/* Close: initial opacity 1 — оверлей монтируется с нуля */}
-                          <motion.div
-                              className={styles.flipLayer}
-                              initial={overlay.dir === 'out' ? { opacity: 1 } : false}
-                              animate={{ opacity: overlay.dir === 'in' ? 1 : 0 }}
-                              transition={
-                                  overlay.dir === 'out'
-                                      ? { duration: 0.2, delay: 0.14, ease: 'easeIn' }
-                                      : { duration: 0 }
-                              }
-                          >
-                              <ExpandedBody
-                                  item={overlayItem}
-                                  onClose={closeService}
-                              />
-                          </motion.div>
-                      </motion.div>,
-                      document.body
-                  )
-                : null}
+                            </div>
+                        )
+                    })}
+                    <div
+                        ref={expandedRef}
+                        className={styles.expanded}
+                        data-expanded-slot
+                    >
+                        <ExpandedBody
+                            item={active}
+                            onClose={closeService}
+                        />
+                        {isAnimating ? (
+                            <div
+                                ref={ghostRef}
+                                className={styles.ghost}
+                                aria-hidden
+                                inert
+                            >
+                                <ServiceCard
+                                    item={active}
+                                    onSelect={noop}
+                                />
+                            </div>
+                        ) : null}
+                    </div>
+                </div>
+            ) : null}
         </div>
     )
 }

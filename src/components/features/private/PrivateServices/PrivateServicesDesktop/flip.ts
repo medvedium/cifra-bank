@@ -1,67 +1,83 @@
-export const PEEK = 108
-export const TRACK_GAP = 24
-export const GRID_GAP = 24
 export const GRID_COLS = 4
+export const GRID_GAP = 24
+export const PEEK = 108
 
-export const FLIP_TRANSITION = {
-    type: 'spring' as const,
-    stiffness: 280,
-    damping: 34,
-    mass: 0.9
+export const EXPAND_TRANSITION = {
+    duration: 0.6,
+    ease: [0.22, 1, 0.36, 1] as const
 }
+
+/** Свёрнутый вид выбранной карточки гаснет в начале раскрытия и проявляется в конце закрытия. */
+export const GHOST_FADE = { duration: 0.2 }
 
 export type Rect = { top: number; left: number; width: number; height: number }
 
-export type FlipTransform = {
-    x: number
-    y: number
-    scaleX: number
-    scaleY: number
+export type StackSide = 'left' | 'right'
+
+/** Последний столбец прижимает раскрытую карточку к правому краю, остальные — к левому. */
+export function stackSideForIndex(index: number): StackSide {
+    return index >= 0 && index % GRID_COLS === GRID_COLS - 1 ? 'left' : 'right'
 }
 
-export type FlipState = {
-    slug: string
-    dir: 'in' | 'out'
-    card: Rect
-    expanded: Rect
+export type RestPlacement = {
+    index: number
+    row: number
+    /** Сдвиг от исходной ячейки: правые столбцы вправо, левые и тот же столбец — влево. */
+    direction: 'left' | 'right'
 }
 
-export const FLIP_OPENED: FlipTransform = { x: 0, y: 0, scaleX: 1, scaleY: 1 }
+export function placeRest(count: number, activeIndex: number): RestPlacement[] {
+    const activeCol = activeIndex % GRID_COLS
 
-/** Scale-FLIP: layout всегда expanded, визуальный размер — через scale от card */
-export function getCollapsedTransform(card: Rect, expanded: Rect): FlipTransform {
-    return {
-        x: card.left - expanded.left,
-        y: card.top - expanded.top,
-        scaleX: expanded.width > 0 ? card.width / expanded.width : 1,
-        scaleY: expanded.height > 0 ? card.height / expanded.height : 1
+    return Array.from({ length: count }, (_, index) => index)
+        .filter((index) => index !== activeIndex)
+        .map((index) => ({
+            index,
+            row: Math.floor(index / GRID_COLS),
+            direction: index % GRID_COLS > activeCol ? 'right' : 'left'
+        }))
+}
+
+/** Конечная позиция соседа: ближайший к раскрытой карточке виден в окне peek, остальные уходят за край. */
+export function restTarget(
+    placement: RestPlacement,
+    cell: Rect,
+    stageWidth: number,
+    side: StackSide,
+    activeCol: number
+): Rect {
+    const col = placement.index % GRID_COLS
+    const step = cell.width + GRID_GAP
+
+    if (side === 'left') {
+        // Лента слева: карточки последнего столбца стоят у раскрытой, остальные левее.
+        const order = GRID_COLS - 1 - col
+        return { ...cell, left: PEEK - cell.width - order * step }
     }
-}
 
-export function toRect(r: DOMRect): Rect {
-    return { top: r.top, left: r.left, width: r.width, height: r.height }
-}
-
-export function stackSideForIndex(index: number): 'left' | 'right' {
-    return index >= 0 && index % GRID_COLS === 3 ? 'left' : 'right'
-}
-
-export function getExpandedRect(stage: DOMRect, stackSide: 'left' | 'right'): Rect {
-    const width = stage.width - PEEK - TRACK_GAP
-    const left = stackSide === 'right' ? stage.left : stage.left + PEEK + TRACK_GAP
-    return { top: stage.top, left, width, height: stage.height }
-}
-
-export function getCardRect(stage: DOMRect, index: number): Rect {
-    const col = index % GRID_COLS
-    const row = Math.floor(index / GRID_COLS)
-    const cellW = (stage.width - GRID_GAP * (GRID_COLS - 1)) / GRID_COLS
-    const rows = 2
-    const cellH = (stage.height - GRID_GAP * (rows - 1)) / rows
-    return {
-        top: stage.top + row * (cellH + GRID_GAP),
-        left: stage.left + col * (cellW + GRID_GAP),
-        width: cellW,
-        height: cellH
+    if (placement.direction === 'right') {
+        const order = col - activeCol - 1
+        return { ...cell, left: stageWidth - PEEK + order * step }
     }
+
+    // Уезжают влево целиком, сохраняя порядок столбцов.
+    return { ...cell, left: cell.left - (activeCol + 1) * step }
+}
+
+export function relativeRect(element: Element, origin: DOMRect): Rect {
+    const r = element.getBoundingClientRect()
+    return { top: r.top - origin.top, left: r.left - origin.left, width: r.width, height: r.height }
+}
+
+/** clip-path окна размером с `inner` внутри `outer`. */
+export function clipInset(inner: Rect, outer: Rect, radius: number) {
+    const top = inner.top - outer.top
+    const left = inner.left - outer.left
+    const right = outer.left + outer.width - (inner.left + inner.width)
+    const bottom = outer.top + outer.height - (inner.top + inner.height)
+    return `inset(${top}px ${right}px ${bottom}px ${left}px round ${radius}px)`
+}
+
+export function fullInset(radius: number) {
+    return `inset(0px 0px 0px 0px round ${radius}px)`
 }

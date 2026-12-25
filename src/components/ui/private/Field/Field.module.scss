@@ -55,7 +55,7 @@
     left: 16px;
     max-width: calc(100% - 32px);
     color: var(--pb-text-secondary, #717174);
-    font-size: 16px;
+    font-size: var(--pb-font-size-16);
     line-height: 20px;
     pointer-events: none;
     transform: translateY(-50%);
@@ -70,7 +70,7 @@
     @include from(md) {
         left: 24px;
         max-width: calc(100% - 48px);
-        font-size: 18px;
+        font-size: var(--pb-font-size-18);
         line-height: 24px;
     }
 }
@@ -78,11 +78,11 @@
 .compact .label {
     left: 20px;
     max-width: calc(100% - 40px);
-    font-size: 16px;
+    font-size: var(--pb-font-size-16);
     line-height: 20px;
 
     @include from(md) {
-        font-size: 18px;
+        font-size: var(--pb-font-size-18);
         line-height: 24px;
     }
 }
@@ -91,19 +91,19 @@
     top: 10px;
     transform: none;
     color: var(--pb-text-muted, #7f8482);
-    font-size: 12px;
+    font-size: var(--pb-font-size-12);
     line-height: 16px;
 
     @include from(md) {
         top: 12px;
-        font-size: 14px;
+        font-size: var(--pb-font-size-14);
         line-height: 16px;
     }
 }
 
 .compact.floated .label {
     top: 6px;
-    font-size: 12px;
+    font-size: var(--pb-font-size-12);
     line-height: 14px;
 }
 
@@ -115,14 +115,14 @@
     background: transparent;
     color: var(--pb-text-main, #191919);
     font-family: var(--font-main), sans-serif;
-    font-size: 16px;
+    font-size: var(--pb-font-size-16);
     line-height: 20px;
     outline: none;
     transform: translateY(0);
     transition: transform 0.2s ease;
 
     @include from(md) {
-        font-size: 18px;
+        font-size: var(--pb-font-size-18);
         line-height: 24px;
     }
 
@@ -141,11 +141,11 @@
 }
 
 .compact .input {
-    font-size: 16px;
+    font-size: var(--pb-font-size-16);
     line-height: 20px;
 
     @include from(md) {
-        font-size: 18px;
+        font-size: var(--pb-font-size-18);
         line-height: 24px;
     }
 }
@@ -167,7 +167,7 @@
 .errorText,
 .hint {
     margin: 0;
-    font-size: 14px;
+    font-size: var(--pb-font-size-14);
     line-height: 16px;
 }
 

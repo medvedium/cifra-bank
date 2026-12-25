@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import type { Swiper as SwiperType } from 'swiper'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Grid } from 'swiper/modules'
@@ -70,6 +71,7 @@ export default function PrivateServicesMobile({ data }: { data: PrivateService }
                 spaceBetween={12}
                 grid={{ rows: 2, fill: 'row' }}
                 className={styles.swiper}
+                style={{ '--services-columns': Math.ceil(data.items.length / 2) } as CSSProperties}
                 onSwiper={(swiper) => {
                     swiperRef.current = swiper
                     setSwiperProgress(mapSwiperProgress(swiper.progress))

@@ -10,6 +10,10 @@
 	}
 }
 
+.stage[data-expanded] .grid {
+	visibility: hidden;
+}
+
 .grid {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
@@ -32,21 +36,34 @@
 }
 
 .track {
-	// absolute: не выталкивает сетку из stage во время FLIP close
+	// absolute: поверх скрытой сетки, которая остаётся в потоке
 	position: absolute;
 	inset: 0;
-	display: flex;
-	gap: var(--services-track-gap);
 	height: 100%;
 	width: 100%;
 }
 
 .expanded {
-	position: relative;
-	flex: 1;
-	min-width: 0;
-	height: 100%;
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	z-index: 1;
 	overflow: hidden;
+
+	// Со 2-го столбца раскрытая карточка прижата к левому краю, последний столбец — к правому.
+	.stage[data-stack='right'] & {
+		right: calc(var(--services-peek) + var(--services-track-gap));
+		left: 0;
+	}
+
+	.stage[data-stack='left'] & {
+		right: 0;
+		left: calc(var(--services-peek) + var(--services-track-gap));
+	}
+
+	.stage[data-animating] & {
+		will-change: clip-path;
+	}
 }
 
 .expandedInner {
@@ -57,29 +74,15 @@
 	min-width: 0;
 }
 
-// Scale-FLIP: layout = expanded-rect, анимируются x/y/scaleX/scaleY (transform)
-.flipOverlay {
-	position: fixed;
-	z-index: 20;
-	overflow: hidden;
-	border-radius: var(--border-radius);
-	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
-	pointer-events: none;
-	transform-origin: 0 0;
-	will-change: transform;
-}
-
-.flipLayer {
+// Свёрнутый вид выбранной карточки поверх растущего окна — геометрия задаётся из JS.
+.ghost {
 	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
+	z-index: 1;
+	pointer-events: none;
 
 	> * {
-		height: 100%;
 		width: 100%;
+		height: 100%;
 	}
 }
 
@@ -92,73 +95,42 @@
 	overflow: auto;
 }
 
-// Окно 108px: видны только соседние карточки, не cover/panel
-.peek {
-	position: relative;
-	flex-shrink: 0;
-	width: var(--services-peek);
-	height: 100%;
-	overflow: hidden;
-
-	&::after {
-		content: '';
-		position: absolute;
-		top: 0;
-		bottom: 0;
-		width: var(--services-fade);
-		pointer-events: none;
-		z-index: 2;
-	}
-
-	.stage[data-stack='right'] &::after {
-		right: 0;
-		background: linear-gradient(
-			to left,
-			color-mix(in srgb, var(--background-main) 78%, transparent) 21.635%,
-			transparent
-		);
-	}
-
-	.stage[data-stack='left'] &::after {
-		left: 0;
-		background: linear-gradient(
-			to right,
-			color-mix(in srgb, var(--background-main) 78%, transparent) 21.635%,
-			transparent
-		);
-	}
-}
-
-.rest {
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	display: grid;
-	grid-template-columns: repeat(4, 282px);
-	grid-template-rows: repeat(2, 1fr);
-	gap: 24px;
-	width: max-content;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-
-	.stage[data-stack='right'] & {
-		left: 0;
-	}
-
-	// Слева показываем правый край сетки (карточки у expanded)
-	.stage[data-stack='left'] & {
-		right: 0;
-		direction: rtl;
-	}
-}
-
+// Соседи позиционируются из JS: правые столбцы уезжают вправо, левые и тот же столбец — влево.
 .restItem {
-	min-height: 0;
-	direction: ltr;
+	position: absolute;
+	z-index: 0;
 
 	> * {
+		width: 100%;
 		height: 100%;
 		min-height: 0;
 	}
+}
+
+.track::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: var(--services-fade);
+	pointer-events: none;
+	z-index: 2;
+}
+
+.stage[data-stack='right'] .track::after {
+	right: 0;
+	background: linear-gradient(
+		to left,
+		color-mix(in srgb, var(--background-main) 78%, transparent) 21.635%,
+		transparent
+	);
+}
+
+.stage[data-stack='left'] .track::after {
+	left: 0;
+	background: linear-gradient(
+		to right,
+		color-mix(in srgb, var(--background-main) 78%, transparent) 21.635%,
+		transparent
+	);
 }

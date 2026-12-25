@@ -1,7 +1,26 @@
+@use '@/styles/breakpoints' as *;
+
 .swiper {
 	:global(.swiper-slide) {
 		height: auto !important; // Swiper Grid ставит inline height при rows: 2
 		display: flex;
+	}
+
+	// До инициализации Swiper повторяем геометрию Grid (2 ряда, slidesPerView), чтобы блок не менял высоту.
+	&:not(:global(.swiper-initialized)) :global(.swiper-wrapper) {
+		--slide-width: calc((100% - 6px) / 1.5);
+
+		display: grid;
+		grid-template-columns: repeat(var(--services-columns), var(--slide-width));
+		gap: 12px;
+
+		@media (min-width: 460px) {
+			--slide-width: calc((100% - 12px) / 2);
+		}
+
+		@include from(md) {
+			--slide-width: calc((100% - 24px) / 3);
+		}
 	}
 }
 

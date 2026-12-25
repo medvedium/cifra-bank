@@ -9,7 +9,10 @@ import type { PrivateOfferCardContent } from '@/lib/content/types'
 import base from '@/components/features/private/PrivateDeposits/PrivateDepositsDetailsModal/PrivateDepositsDetailsModal.module.scss'
 import styles from './PrivateSavingsModal.module.scss'
 
-export default function PrivateSavingsModal({ details, onClose }: {
+export default function PrivateSavingsModal({
+    details,
+    onClose
+}: {
     details: NonNullable<PrivateOfferCardContent['details']>
     onClose: () => void
 }) {
@@ -55,15 +58,39 @@ export default function PrivateSavingsModal({ details, onClose }: {
     if (!isClient) return null
 
     return createPortal(
-        <div className={base.modal} onClick={onClose}>
-            <div className={`${base.panel} ${styles.panel}`} role="dialog" aria-modal="true" aria-labelledby="private-savings-title" onClick={(event) => event.stopPropagation()}>
-                <button ref={closeRef} type="button" className={base.close} onClick={onClose} aria-label="Закрыть">
+        <div
+            className={base.modal}
+            onClick={onClose}
+        >
+            <div
+                className={`${base.panel} ${styles.panel}`}
+                data-accessibility-background
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="private-savings-title"
+                onClick={(event) => event.stopPropagation()}
+            >
+                <button
+                    ref={closeRef}
+                    type="button"
+                    className={base.close}
+                    onClick={onClose}
+                    aria-label="Закрыть"
+                >
                     <PrivateCloseIcon />
                 </button>
-                <h2 id="private-savings-title" className={base.title}>{details.title}</h2>
+                <h2
+                    id="private-savings-title"
+                    className={base.title}
+                >
+                    {details.title}
+                </h2>
                 <dl className={`${base.rows} ${styles.rows}`}>
                     {details.rows.map((row) => (
-                        <div key={row.label} className={`${base.row} ${styles.row}`}>
+                        <div
+                            key={row.label}
+                            className={`${base.row} ${styles.row}`}
+                        >
                             <dt className={base.label}>{row.label}</dt>
                             <dd className={`${base.value} ${styles.value}`}>
                                 {row.value}
@@ -73,8 +100,13 @@ export default function PrivateSavingsModal({ details, onClose }: {
                     ))}
                 </dl>
                 <div className={styles.action}>
-                    <PrivateButton href={details.cta.href} onClick={onClose} variant="primary">
-                        {details.cta.label}<ArrowRightLongIcon />
+                    <PrivateButton
+                        href={details.cta.href}
+                        onClick={onClose}
+                        variant="primary"
+                    >
+                        {details.cta.label}
+                        <ArrowRightLongIcon />
                     </PrivateButton>
                 </div>
             </div>

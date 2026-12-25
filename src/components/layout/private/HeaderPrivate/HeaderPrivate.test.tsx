@@ -47,6 +47,7 @@ describe('HeaderPrivate', () => {
 
         fireEvent.click(menuToggle)
 
+        expect(screen.getByRole('banner')).toHaveClass(styles.isOpen)
         expect(panel).not.toBeNull()
         const consultationLink = within(panel as HTMLElement).getByRole('link', { name: 'Получить консультацию' })
         expect(consultationLink).toHaveAttribute('href', '#request')
@@ -54,5 +55,6 @@ describe('HeaderPrivate', () => {
         fireEvent.click(consultationLink)
 
         expect(panel).not.toBeVisible()
+        expect(screen.getByRole('banner')).not.toHaveClass(styles.isOpen)
     })
 })

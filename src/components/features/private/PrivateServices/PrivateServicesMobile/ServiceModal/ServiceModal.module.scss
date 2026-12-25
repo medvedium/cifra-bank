@@ -52,6 +52,10 @@
 
 	:global(path) {
 		fill: #fff;
+
+		html[data-accessibility="on"] & {
+			fill: var(--text-main);
+		}
 	}
 }
 
@@ -66,23 +70,36 @@
 .title {
 	color: #fff;
 	font-family: var(--font-heading), sans-serif;
-	font-size: 28px;
+	font-size: var(--pb-font-size-28);
 	font-weight: 500;
 	line-height: 32px;
 	white-space: pre-wrap;
+
+	html[data-accessibility="on"] & {
+		color: var(--text-main);
+	}
 }
 
 .description {
 	color: #ffffff;
 	margin-top: 16px;
-	font-size: 16px;
+	font-size: var(--pb-font-size-16);
 	line-height: 20px;
+
+	html[data-accessibility="on"] & {
+		color: var(--text-main);
+	}
 }
 
 .logoImage {
 	margin-top: 32px;
 	height: 30px;
 	width: auto;
+
+	// Логотипы партнёров белые, рассчитаны на фото.
+	html[data-accessibility="on"] & {
+		filter: brightness(0);
+	}
 }
 
 .content {

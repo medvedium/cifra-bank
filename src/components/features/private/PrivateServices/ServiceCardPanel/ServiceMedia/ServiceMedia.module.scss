@@ -12,6 +12,11 @@
 	text-align: left;
 	color: #fff;
 
+	html[data-accessibility="on"] & {
+		color: var(--text-main);
+		background: var(--pb-bg-accent-block);
+	}
+
 	@media (hover: hover) {
 		&:hover .play {
 			transform: translate(-50%, -50%) scale(1.1);
@@ -61,8 +66,52 @@
 	bottom: 32px;
 	z-index: 1;
 	font-family: var(--font-heading), sans-serif;
-	font-size: 24px;
+	font-size: var(--pb-font-size-24);
 	font-weight: 500;
 	line-height: 28px;
 	pointer-events: none;
+}
+
+.modal {
+	position: fixed;
+	inset: 0;
+	z-index: 1200;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: rgba(25, 25, 25, 0.72);
+}
+
+.dialog {
+	position: relative;
+	width: min(100%, 960px);
+	background: #000;
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+.close {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(25, 25, 25, 0.64);
+	color: #fff;
+	cursor: pointer;
+}
+
+.video {
+	display: block;
+	width: 100%;
+	max-height: calc(100dvh - 32px);
+	background: #000;
 }

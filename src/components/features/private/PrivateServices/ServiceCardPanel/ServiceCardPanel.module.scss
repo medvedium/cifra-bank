@@ -1,4 +1,4 @@
-@use 'breakpoints' as *;
+@use '@/styles/breakpoints' as *;
 
 .panel {
 	display: flex;
@@ -20,12 +20,12 @@
 
 .title {
 	font-family: var(--font-heading), sans-serif;
-	font-size: 24px;
+	font-size: var(--pb-font-size-24);
 	line-height: 28px;
 	font-weight: 500;
 
 	@include until(lg) {
-		font-size: 20px;
+		font-size: var(--pb-font-size-20);
 		line-height: 24px;
 	}
 }
@@ -135,25 +135,25 @@
 }
 
 .featureTitle {
-	font-size: 16px;
+	font-size: var(--pb-font-size-16);
 	font-weight: 400;
 	line-height: 20px;
 
 	@include from(lg) {
-		font-size: 18px;
+		font-size: var(--pb-font-size-18);
 		line-height: 24px;
 	}
 }
 
 .featureText {
-	font-size: 14px;
+	font-size: var(--pb-font-size-14);
 	line-height: 20px;
 	color: var(--text-secondary);
 }
 
 .informer {
 	padding: 8px;
-	font-size: 14px;
+	font-size: var(--pb-font-size-14);
 	line-height: 20px;
 	border: 1px solid var(--informer-border);
 	border-radius: var(--border-radius);
@@ -179,14 +179,14 @@
 }
 
 .contactsLink {
-	font-size: 16px;
+	font-size: var(--pb-font-size-16);
 	line-height: 20px;
 	color: var(--contacts-link);
 	transition: color 0.2s ease-in-out;
 	text-decoration: none;
 
 	@include from(lg) {
-		font-size: 18px;
+		font-size: var(--pb-font-size-18);
 		line-height: 24px;
 
 	}

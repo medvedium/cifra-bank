@@ -8,7 +8,7 @@
 }
 
 .label {
-    font-size: 14px;
+    font-size: var(--pb-font-size-14);
     line-height: 20px;
     color: var(--pb-text-muted, #7f8482);
 }
@@ -29,13 +29,13 @@
     background: var(--pb-bg-input, #fff);
     color: var(--pb-text-main, #191919);
     font-family: var(--font-main), sans-serif;
-    font-size: 16px;
+    font-size: var(--pb-font-size-16);
     line-height: 20px;
     outline: none;
     box-sizing: border-box;
 
     @include from(md) {
-        font-size: 18px;
+        font-size: var(--pb-font-size-18);
         line-height: 24px;
     }
 
@@ -64,7 +64,7 @@
     justify-content: space-between;
     gap: 12px;
     margin-top: 8px;
-    font-size: 14px;
+    font-size: var(--pb-font-size-14);
     line-height: 20px;
     color: var(--pb-text-secondary, #717174);
 }

@@ -1,4 +1,5 @@
 import { act, render, screen } from '@testing-library/react'
+import { renderToString } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import PrivateScrollReveal from './PrivateScrollReveal'
 
@@ -80,6 +81,17 @@ describe('PrivateScrollReveal', () => {
         expect(section).toHaveAttribute('data-revealed', 'true')
         expect(section).toHaveAttribute('data-reveal-initial', 'true')
         expect(observe).not.toHaveBeenCalled()
+    })
+
+    it('starts the animateOnLoad animation in server HTML without waiting for hydration', () => {
+        const html = renderToString(
+            <PrivateScrollReveal as="section" animateOnLoad>
+                <p>Секция</p>
+            </PrivateScrollReveal>
+        )
+
+        expect(html).toContain('data-reveal-initial="true"')
+        expect(html).not.toContain('data-reveal-ready')
     })
 
     it('does not animate an initially visible element unless animateOnLoad is enabled', () => {

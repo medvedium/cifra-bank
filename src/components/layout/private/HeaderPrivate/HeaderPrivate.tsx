@@ -51,7 +51,12 @@ export default function HeaderPrivate({ menuItems, tone = 'dark' }: HeaderPrivat
 
     return (
         <header
-            className={[styles.header, isLight ? styles.toneLight : styles.toneDark, isLight && styles.overlay]
+            className={[
+                styles.header,
+                isLight ? styles.toneLight : styles.toneDark,
+                isLight && styles.overlay,
+                open && styles.isOpen
+            ]
                 .filter(Boolean)
                 .join(' ')}
         >

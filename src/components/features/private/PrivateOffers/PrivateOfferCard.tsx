@@ -62,6 +62,7 @@ function Photo({
         <Image
             src={image.src}
             alt=""
+            data-accessibility-image
             width={image.width}
             height={image.height}
             sizes="(min-width: 1200px) 588px, 100vw"
@@ -78,6 +79,7 @@ export default function PrivateOfferCard({ card, onDetails }: { card: PrivateOff
             <div
                 className={styles.media}
                 aria-hidden
+                data-accessibility-image
             >
                 {isSavings ? (
                     <>

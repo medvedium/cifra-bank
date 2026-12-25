@@ -1,4 +1,4 @@
-@use 'breakpoints' as *;
+@use '@/styles/breakpoints' as *;
 
 .card {
 	display: flex;
@@ -47,6 +47,11 @@
 		min-height: 129px;
 		padding: 24px;
 	}
+
+	html[data-accessibility="on"] & {
+		background: transparent;
+		color: var(--text-main);
+	}
 }
 
 .coverImage {
@@ -71,12 +76,12 @@
 	margin: 0;
 	font-family: var(--font-heading), sans-serif;
 	font-weight: 500;
-	font-size: 20px;
+	font-size: var(--pb-font-size-20);
 	line-height: 24px;
 	white-space: pre-line;
 
 	@include from(lg) {
-		font-size: 24px;
+		font-size: var(--pb-font-size-24);
 		line-height: 28px;
 	}
 }
@@ -125,24 +130,24 @@
 
 .highlightPrefix {
 	color: var(--text-secondary);
-	font-size: 16px;
+	font-size: var(--pb-font-size-16);
 	line-height: 20px;
 
 	@include from(lg) {
-		font-size: 18px;
+		font-size: var(--pb-font-size-18);
 		line-height: 24px;
 	}
 }
 
 .highlightValue {
 	font-family: var(--font-heading), sans-serif;
-	font-size: 28px;
+	font-size: var(--pb-font-size-28);
 	font-weight: 500;
 	line-height: 32px;
 	color: var(--text-main);
 
 	@include from(lg) {
-		font-size: 48px;
+		font-size: var(--pb-font-size-48);
 		line-height: 56px;
 	}
 }
@@ -152,11 +157,11 @@
 	gap: 4px;
 	align-items: center;
 	color: var(--text-secondary);
-	font-size: 16px;
+	font-size: var(--pb-font-size-16);
 	line-height: 20px;
 
 	@include from(lg) {
-		font-size: 18px;
+		font-size: var(--pb-font-size-18);
 		line-height: 24px;
 	}
 }
@@ -181,7 +186,7 @@
 
 .footnote {
 	color: var(--accent, #2d7d2f);
-	font-size: 24px;
+	font-size: var(--pb-font-size-24);
 	line-height: 28px;
 }
 
@@ -211,16 +216,27 @@
 .stats {
 	display: flex;
 	flex-wrap: nowrap;
-	gap: 32px;
+	align-items: stretch;
 	width: auto;
 	max-width: 100%;
 	margin: 0;
 	padding: 0;
 	list-style: none;
+
+	// Как space-around: по краям половина промежутка между статами.
+	&::before,
+	&::after {
+		content: '';
+		flex: 0.5 1 0;
+	}
+
+	html[data-accessibility="on"] & .statDivider {
+		flex-basis: 16px;
+		min-width: 16px;
+	}
 }
 
 .stat {
-	position: relative;
 	display: flex;
 	flex: 0 0 auto;
 	flex-direction: column;
@@ -228,20 +244,29 @@
 	width: max-content;
 	max-width: none;
 	white-space: nowrap;
+}
 
-	&:not(:first-child)::before {
+// Забирает свободное место между статами, черта стоит по его центру.
+.statDivider {
+	position: relative;
+	flex: 1 1 32px;
+	min-width: 32px;
+	list-style: none;
+
+	&::before {
 		content: '';
 		position: absolute;
 		top: 0;
-		left: -16px;
+		left: 50%;
 		width: 1px;
 		height: 48px;
 		background: #dad6d1;
+		transform: translateX(-50%);
 	}
 }
 
 .statValue {
-	font-size: 16px;
+	font-size: var(--pb-font-size-16);
 	line-height: 20px;
 	color: var(--text-main);
 	white-space: nowrap;
@@ -249,7 +274,7 @@
 }
 
 .statLabel {
-	font-size: 14px;
+	font-size: var(--pb-font-size-14);
 	line-height: 20px;
 	color: var(--text-secondary);
 	white-space: nowrap;
@@ -268,7 +293,8 @@
 
 /* Desktop stack (<5): cover слева, контент справа */
 .stack {
-	@include from(lg) {
+	// Уже 1440px обложка 245px не оставляет места под stats — карточка вертикальная.
+	@include from(wide) {
 		flex-direction: row;
 		align-items: stretch;
 		min-height: 0;
@@ -282,18 +308,17 @@
 		.body {
 			min-width: 0;
 		}
+	}
 
+	@include from(lg) {
 		.highlightValue {
-			font-size: 40px;
+			font-size: var(--pb-font-size-40);
 			line-height: 48px;
 		}
 
-		.stats {
-			gap: 24px;
-		}
-
-		.stat:not(:first-child)::before {
-			left: -12px;
+		.statDivider {
+			flex-basis: 24px;
+			min-width: 24px;
 		}
 	}
 }
@@ -313,25 +338,22 @@
 			background: #fff;
 		}
 
-		.stats {
-			gap: 32px;
-		}
-
-		.stat:not(:first-child)::before {
-			left: -16px;
+		.statDivider {
+			flex-basis: 32px;
+			min-width: 32px;
 		}
 
 		.statValue {
-			font-size: 20px;
+			font-size: var(--pb-font-size-20);
 			line-height: 24px;
 		}
 
 		.statLabel {
-			font-size: 16px;
+			font-size: var(--pb-font-size-16);
 		}
 
 		.highlightCaption {
-			font-size: 20px;
+			font-size: var(--pb-font-size-20);
 		}
 	}
 }
