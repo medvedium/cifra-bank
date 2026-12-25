@@ -93,8 +93,7 @@
     },
     "accessibility": {
         "label": "Доступность",
-        "offLabel": "Версия для слабовидящих",
-        "onLabel": "Обычная версия"
+        "buttonLabel": "Версия для слабовидящих"
     },
     "nav": {
         "primary": [

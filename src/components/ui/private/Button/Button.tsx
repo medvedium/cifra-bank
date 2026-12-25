@@ -26,6 +26,7 @@ type Props = {
     className?: string
     onClick?: () => void
     'aria-label'?: string
+    'aria-pressed'?: boolean
 }
 
 function ButtonLink({
@@ -87,7 +88,8 @@ export default function Button({
     target,
     className = '',
     onClick,
-    'aria-label': ariaLabel
+    'aria-label': ariaLabel,
+    'aria-pressed': ariaPressed
 }: Props) {
     const classNames = [
         styles.button,
@@ -140,6 +142,7 @@ export default function Button({
             aria-label={ariaLabel}
             aria-busy={loading || undefined}
             onClick={onClick}
+            aria-pressed={ariaPressed}
         >
             {content}
         </button>

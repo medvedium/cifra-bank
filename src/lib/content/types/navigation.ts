@@ -64,8 +64,7 @@ export interface FooterContent {
     }
     accessibility: {
         label: string
-        offLabel: string
-        onLabel: string
+        buttonLabel: string
     }
     nav: {
         primary: FooterNavGroup[]
