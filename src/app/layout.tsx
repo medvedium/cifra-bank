@@ -101,7 +101,6 @@ export default function RootLayout({
 }: Readonly<{
     children: React.ReactNode
 }>) {
-    // TODO Переписать theme-toggler
     return (
         <html
             lang="ru"
