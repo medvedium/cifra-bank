@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import styles from './HeroBanner.module.scss'
 import { HeroCta, HeroItem } from '@/lib/content/types'
 import Button from '@/components/ui/Button'
@@ -23,34 +24,42 @@ export interface HeroBannerProps {
     slide: HeroItem
 }
 
+function slideBackground(background: HeroItem['background']) {
+    if (!background) return undefined
+
+    return Array.isArray(background)
+        ? `linear-gradient(135deg, ${background[0]}, ${background[1]})`
+        : background
+}
+
 export default function HeroBanner({ slide }: HeroBannerProps) {
+    const background = slideBackground(slide.background)
+
     return (
         <div
             className={styles.heroBanner}
-            style={{
-                background: Array.isArray(slide.background)
-                    ? `linear-gradient(135deg, ${slide.background[0]}, ${slide.background[1]})`
-                    : slide.background
-            }}
+            style={
+                {
+                    ...(background ? { '--hero-banner-bg': background } : {}),
+                    ...(slide.markColor ? { '--hero-banner-mark-color': slide.markColor } : {}),
+                    ...(slide.titleColor ? { '--hero-banner-title-color': slide.titleColor } : {}),
+                    ...(slide.textColor ? { '--hero-banner-text-color': slide.textColor } : {})
+                } as CSSProperties
+            }
         >
             <div className={styles.heroBannerContent}>
                 {slide.mark && (
-                    <mark
-                        className={styles.heroBannerMark}
-                        style={{ color: slide.markColor }}
-                    >
+                    <mark className={styles.heroBannerMark}>
                         {slide.mark}
                     </mark>
                 )}
                 <h2
                     className={styles.heroBannerTitle}
-                    style={{ color: slide.titleColor }}
                     dangerouslySetInnerHTML={{ __html: slide.title }}
                 />
                 {slide.description && (
                     <div
                         className={styles.heroBannerDescription}
-                        style={{ color: slide.textColor }}
                         dangerouslySetInnerHTML={{ __html: slide.description }}
                     />
                 )}

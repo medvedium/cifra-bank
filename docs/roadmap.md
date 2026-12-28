@@ -6,9 +6,8 @@
 
 ## Next (что брать в работу)
 
-1. Accessibility — довести режим в Retail и Corporate по образцу Private: CSS-фоны и декор, контраст, анимации.
-2. Private Banking — перед публикацией заменить тестовые ссылки документов, демо-блок второго партнёра и `example.com`.
-3. Private FAQ — заменить повторяющийся макетный ответ утверждёнными вопросами и ответами для всех категорий.
+1. Private Banking — перед публикацией заменить тестовые ссылки документов, демо-блок второго партнёра и `example.com`.
+2. Private FAQ — заменить повторяющийся макетный ответ утверждёнными вопросами и ответами для всех категорий.
 
 Порядок можно менять; в чате явно скажи, если берёшь не первый пункт.
 
@@ -32,7 +31,7 @@
 | UI-kit (Button, Tabs, TextLink, Logo, Icons…) | `wip` | Shared Button без `glass`; Private kit в `ui/private` (Button / Field / Checkbox / Select / MoneyField, `glass` + `outlineOnDark`). Калькуляторный набор: ChipRadio, Toggle, Field, Select (RAC), RangeSlider, RangeField, Tooltip, Switch. AccordionItem и группа с одним открытым пунктом готовы; заголовок кликабелен по всей площади в Retail и Private, содержит шеврон, панель плавно раскрывается/сворачивается и учитывает `prefers-reduced-motion`; закрытый контент недоступен через `aria-hidden`/`inert`. RAC Tabs поддерживают вертикальную ориентацию, fade-переходы панелей и анимируемый TabPanels; `AccordionTabs` принимает данные извне, сохраняет состояние при переключении, скрывает scrollbar переполненного TabList и показывает градиентные стрелки по краям, подогнанные по высоте списка и скруглённые под его сегментный внешний радиус; горизонтальный overscroll ограничен списком. Private-вариант не выходит за ширину контейнера, а фокус вкладок прокручивает крайние элементы из-под стрелочных оверлеев. Компонент подключён на `/deposits` и в Private с отдельным оформлением. Стенд `/ui`. Helpers: `amountFormat`, `formatPeriod` |
 | Калькулятор вклада | `done` | `DepositCalculator` на главной; `content/common/depo.json` + тексты в `home.json`; расчёт LWD/ED; тогглер только `rub:cifra` |
 | Shared forms / mock API | `wip` | RHF + Zod + Zustand + IMask; SMS-переходы, экран результата и заглушки готовы. При смене модалок формы прокрутка страницы сохраняется. Серверный контракт и защищённая сессия не подключены. Ветка `feature/forms-rhf` |
-| Accessibility mode | `wip` | Zustand и раннее восстановление, общий toggle, focus ring и типографический минимум готовы; контентные HTML-изображения скрываются по `data-accessibility-image`. Private доведён по макету Figma: светлые поверхности вместо фото и градиентов, тёмный текст и логотипы, декор скрыт, анимации отключены. Retail и Corporate: контраст и CSS-фоны требуют проверки |
+| Accessibility mode | `done` | Zustand и раннее восстановление, общий toggle, focus ring и типографический минимум. Контентные HTML-изображения скрываются по `data-accessibility-image`. Private доведён по макету Figma. Retail и Corporate: Hero со светлым фоном, единым цветом текста и кнопками `primary`, сноска и телефоны без inline-стилей, Inform контрастнее, автопрокрутка слайдера останавливается, вторичный текст и зелёные ссылки усилены. Combo-баннер на `/service-packages` не меняли: его будут убирать. Ветка `feature/accessibility-retail-corporate` |
 | Cursor rules/skills | `done` | `.cursor/rules`, `.cursor/skills` |
 | Типографика | `done` | `fluid` 768–1440 в `:root`; line-height `1.3`; Header 6 Bold; caption desktop 14. Hero: заголовок h1, текст t1, бейдж t4 |
 | Static export (`build:static`) | `done` | Скрипт в `package.json` |
@@ -65,6 +64,7 @@
 
 ### 2026-12-28
 
+- Accessibility Retail и Corporate: в режиме для слабовидящих Hero получает фон `--background-secondary`, текст `--text-main` и кнопки `primary`; сноска и телефоны слайдов больше не держат размер и цвет в inline-стилях. Описания HeroInform становятся `--text-main`, автопрокрутка слайдера останавливается. Вторичный текст, приглушённые подписи и зелёные ссылки получают более контрастные цвета в светлой и тёмной теме. Combo-баннер на `/service-packages` не меняли.
 - Theme toggler: переключатель темы переведён на Zustand по образцу режима доступности. Store хранит `light` / `dark`, пишет `localStorage` и `data-theme`, кнопка поднимает сохранённую тему до отрисовки. Ранний скрипт в layout сохранён. Добавлены тесты store и кнопки.
 
 ### 2026-12-25

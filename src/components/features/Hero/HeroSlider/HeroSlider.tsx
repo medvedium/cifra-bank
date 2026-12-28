@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Swiper as SwiperType } from 'swiper'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import { Autoplay, Pagination, A11y, EffectFade } from 'swiper/modules'
@@ -13,6 +13,7 @@ import { HeroItem } from '@/lib/content/types'
 import styles from './HeroSlider.module.scss'
 import HeroBanner from '@/components/features/Hero/HeroBanner'
 import HeroInform from '@/components/features/Hero/HeroInform'
+import { useAccessibilityStore } from '@/lib/stores/accessibilityStore'
 
 const AUTOPLAY_DELAY_MS = 5000
 const SLIDE_SPEED_MS = 1000
@@ -30,6 +31,8 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
 
     const [isInView, setIsInView] = useState(true)
     const [bulletProgress, setBulletProgress] = useState(0)
+    const accessibilityEnabled = useAccessibilityStore((state) => state.enabled)
+    const initializeFromStorage = useAccessibilityStore((state) => state.initializeFromStorage)
 
     const syncInformToIndex = (realIndex: number) => {
         const informSwiper = informSwiperRef.current
@@ -51,10 +54,14 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
         autoplay.stop()
     }
 
+    const isAutoplayBlocked = () =>
+        useAccessibilityStore.getState().enabled ||
+        document.documentElement.getAttribute('data-accessibility') === 'on'
+
     const resumeAutoplayInView = () => {
         const swiper = bannerSwiperRef.current
         const autoplay = swiper?.autoplay
-        if (!swiper || !autoplay) return
+        if (!swiper || !autoplay || isAutoplayBlocked()) return
 
         // Сбрасываем «залипший» pause после fade-переходов Swiper.
         if (autoplay.running) {
@@ -73,6 +80,27 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
         restoreDelayOnSlideChangeRef.current = true
         autoplay.start()
     }
+
+    useLayoutEffect(() => {
+        initializeFromStorage()
+    }, [initializeFromStorage])
+
+    useEffect(() => {
+        const autoplay = bannerSwiperRef.current?.autoplay
+        if (!autoplay) return
+
+        if (accessibilityEnabled || isAutoplayBlocked()) {
+            if (autoplay.running) {
+                remainingMsRef.current = Math.max(autoplay.timeLeft || remainingMsRef.current, 0)
+                autoplay.stop()
+            }
+            return
+        }
+
+        if (isInView) {
+            resumeAutoplayInView()
+        }
+    }, [accessibilityEnabled, isInView])
 
     useEffect(() => {
         const node = swiperWrapperRef.current
@@ -121,6 +149,9 @@ export default function HeroSlider({ slides }: HeroSliderProps) {
                     }}
                     onSwiper={(swiper) => {
                         bannerSwiperRef.current = swiper
+                        if (isAutoplayBlocked()) {
+                            swiper.autoplay?.stop()
+                        }
                     }}
                     onAutoplayTimeLeft={(_swiper, timeLeft) => {
                         remainingMsRef.current = timeLeft

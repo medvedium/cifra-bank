@@ -42,4 +42,8 @@
 	font-size: var(--t1-size);
 	line-height: var(--t1-line-height);
 	color: var(--text-secondary);
+
+	html[data-accessibility='on'] & {
+		color: var(--text-main);
+	}
 }
