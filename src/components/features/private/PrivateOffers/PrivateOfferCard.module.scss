@@ -411,12 +411,6 @@
 	line-height: 18px;
 	white-space: pre-line;
 
-	html[data-accessibility="on"] & {
-		@include from(xl) {
-			min-width: max-content;
-		}
-	}
-
 	@include from(xl) {
 		flex: 1 1 auto;
 		width: auto;
@@ -425,7 +419,6 @@
 	}
 }
 
-// Три локальных класса перебивают дефолтный вид PrivateButton (ссылка-CTA в карточке).
 .cta.ctaFace.ctaLink {
 	height: auto;
 	padding: 0;

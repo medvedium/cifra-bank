@@ -220,6 +220,26 @@ html[data-accessibility="on"] {
         --pb-icon-secondary: var(--pb-a11y-secondary);
     }
 
+    // Retail и Corporate: вторичный и приглушённый текст темнее на светлых поверхностях.
+    // Подвал всегда тёмный, поэтому его приглушённый текст светлее, а не темнее.
+    &:not(:has([data-palette="private"])) {
+        --text-secondary: #4f5b66;
+        --text-third: #4f5b66;
+        --icons-secondary: #4f5b66;
+        --footer-text-muted: #c5d0d8;
+        --text-link: #016b2c;
+        --icons-dark-green: #016b2c;
+    }
+
+    &[data-theme="dark"]:not(:has([data-palette="private"])) {
+        --text-secondary: #c5d0d8;
+        --text-third: #c5d0d8;
+        --icons-secondary: #c5d0d8;
+        --footer-text-muted: #c5d0d8;
+        --text-link: #4ad67a;
+        --icons-dark-green: #4ad67a;
+    }
+
     [data-accessibility-image] {
         display: none;
     }
