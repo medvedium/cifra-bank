@@ -2,7 +2,7 @@
 
 > **Source of truth** для статуса работ. Любой новый чат: сначала прочитай этот файл (`@docs/roadmap.md`), бери задачу из **Next**, по завершении обнови статусы и **Changelog**.
 
-Обновлено: 2026-12-25
+Обновлено: 2026-12-28
 
 ## Next (что брать в работу)
 
@@ -28,7 +28,7 @@
 | Каркас Next (app router, layout, SEO helpers) | `done` | `next` / `eslint-config-next` 16.5.3; React / React DOM 19.3.1. См. `src/app`, `src/lib` |
 | Header / MobileMenu / Search в шапке | `done` | `src/components/layout/Header` |
 | Footer + city select | `done` | `src/components/layout/Footer` |
-| Theme toggler | `wip` | TODO в `src/app/layout.tsx` |
+| Theme toggler | `done` | Zustand-store, раннее восстановление из `localStorage`, кнопка в Retail и Corporate. Ветка `refactor/theme-zustand` |
 | UI-kit (Button, Tabs, TextLink, Logo, Icons…) | `wip` | Shared Button без `glass`; Private kit в `ui/private` (Button / Field / Checkbox / Select / MoneyField, `glass` + `outlineOnDark`). Калькуляторный набор: ChipRadio, Toggle, Field, Select (RAC), RangeSlider, RangeField, Tooltip, Switch. AccordionItem и группа с одним открытым пунктом готовы; заголовок кликабелен по всей площади в Retail и Private, содержит шеврон, панель плавно раскрывается/сворачивается и учитывает `prefers-reduced-motion`; закрытый контент недоступен через `aria-hidden`/`inert`. RAC Tabs поддерживают вертикальную ориентацию, fade-переходы панелей и анимируемый TabPanels; `AccordionTabs` принимает данные извне, сохраняет состояние при переключении, скрывает scrollbar переполненного TabList и показывает градиентные стрелки по краям, подогнанные по высоте списка и скруглённые под его сегментный внешний радиус; горизонтальный overscroll ограничен списком. Private-вариант не выходит за ширину контейнера, а фокус вкладок прокручивает крайние элементы из-под стрелочных оверлеев. Компонент подключён на `/deposits` и в Private с отдельным оформлением. Стенд `/ui`. Helpers: `amountFormat`, `formatPeriod` |
 | Калькулятор вклада | `done` | `DepositCalculator` на главной; `content/common/depo.json` + тексты в `home.json`; расчёт LWD/ED; тогглер только `rub:cifra` |
 | Shared forms / mock API | `wip` | RHF + Zod + Zustand + IMask; SMS-переходы, экран результата и заглушки готовы. При смене модалок формы прокрутка страницы сохраняется. Серверный контракт и защищённая сессия не подключены. Ветка `feature/forms-rhf` |
@@ -62,6 +62,10 @@
 | Private Banking `/private-banking` | `wip` | Hero: параллакс изображения и fade-in при входе; секции и карточки Services появляются при прокрутке (stagger 50 ms), эффекты учитывают `prefers-reduced-motion`. Desktop-сервисы: соседние карточки разъезжаются в стороны, выбранная раскрывается в освободившееся место. В карточке сервиса открывается видео; сейчас тестовый файл `/assets/video/placeholder.mp4`. Мобильное меню — полноэкранный слой по макету. Desktop-меню: при наведении соседние пункты приглушаются. Черта между stats в карточке вклада стоит по центру промежутка. Изображение карты плавно уменьшается от 404 px на `xl` до 280 px на `md`. Состав страницы: сервисы / `#deposits` / `#offers` / `#cards` / `#partners` / баннер / `#request` с RHF, SMS- и result-состояниями на заглушках; ссылки к форме прокручивают плавно, при открытии модалок формы страница остаётся на месте / `#faq` на `AccordionTabs` с Private-оформлением / `#documents` с действующим списком и архивом (пока тестовые данные); страницы партнёров адаптированы под одиночную и сгруппированную выдачу, header и Hero выровнены по макетам. Записи с одинаковым `slug` выводятся на общей странице партнёра, в JSON есть тестовый пример группировки; FAQ пока содержит повторяющийся макетный ответ. Адаптивный футер. До публикации заменить тестовые URL документов, демо-блок партнёра и `example.com` |
 
 ## Changelog (кратко, новые сверху)
+
+### 2026-12-28
+
+- Theme toggler: переключатель темы переведён на Zustand по образцу режима доступности. Store хранит `light` / `dark`, пишет `localStorage` и `data-theme`, кнопка поднимает сохранённую тему до отрисовки. Ранний скрипт в layout сохранён. Добавлены тесты store и кнопки.
 
 ### 2026-12-25
 

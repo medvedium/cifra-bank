@@ -101,7 +101,6 @@ export default function RootLayout({
 }: Readonly<{
     children: React.ReactNode
 }>) {
-    // TODO Переписать theme-toggler
     return (
         <html
             lang="ru"
@@ -109,10 +108,8 @@ export default function RootLayout({
             data-scroll-behavior="smooth"
             suppressHydrationWarning
         >
-            <head>
-                <AccessibilityInitScript />
-            </head>
             <body>
+                <AccessibilityInitScript />
                 <ThemeInitScript />
                 {children}
             </body>

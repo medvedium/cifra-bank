@@ -1,19 +1,22 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import styles from './ThemeToggler.module.scss'
-import { applyStoredTheme, toggleTheme } from '@/lib/theme'
+import { useThemeStore } from '@/lib/stores/themeStore'
 
 export default function ThemeToggler() {
-    useEffect(() => {
-        applyStoredTheme()
-    }, [])
+    const toggle = useThemeStore((state) => state.toggle)
+    const initializeFromStorage = useThemeStore((state) => state.initializeFromStorage)
+
+    useLayoutEffect(() => {
+        initializeFromStorage()
+    }, [initializeFromStorage])
 
     return (
         <button
             type="button"
             className={styles.modalToggle}
-            onClick={toggleTheme}
+            onClick={toggle}
             aria-label="Переключить тему"
         />
     )
