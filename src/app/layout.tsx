@@ -108,10 +108,8 @@ export default function RootLayout({
             data-scroll-behavior="smooth"
             suppressHydrationWarning
         >
-            <head>
-                <AccessibilityInitScript />
-            </head>
             <body>
+                <AccessibilityInitScript />
                 <ThemeInitScript />
                 {children}
             </body>
