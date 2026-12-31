@@ -63,6 +63,23 @@ npm run dev
 
 Сборка и линт: `npm run build`, `npm run lint`.
 
+## Сборка для стенда Bitrix
+
+Исходники Next кладутся в каталог `frontend/` репозитория Bitrix. Сборка и запуск выполняются на самом стенде:
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build
+pnpm start -H 127.0.0.1 -p 3003
+```
+
+Для форм задайте `BITRIX_ORIGIN=${адрес-дев-стенда}`.
+
+- `BITRIX_ORIGIN` — адрес Bitrix того же стенда для форм `/api/forms/*`.
+- `BITRIX_SESSION_PATH` — страница Bitrix для открытия сессии формы, по умолчанию `/`.
+- `FORMS_API_MODE=mock` — явно включает заглушки форм в production-сборке.
+- Проверка процесса: `GET /api/health/`.
+
 ## Дальше по миграции
 
 - Раздел для юридических лиц (corporate / `business`)
