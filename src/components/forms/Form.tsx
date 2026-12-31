@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { FormProvider, useForm, useWatch, type Path, type SubmitHandler } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { z } from 'zod'
@@ -150,6 +150,10 @@ export default function Form({
     }, [ensureSession, removeSession, sessionId])
 
     useEffect(() => {
+        if (def.sms) void formClient.openSession()
+    }, [def.sms])
+
+    useEffect(() => {
         if (session?.step !== 'sms') return
         const id = setInterval(() => setTimerNow(getCurrentTime()), 1000)
         return () => clearInterval(id)
@@ -207,7 +211,7 @@ export default function Form({
     }
 
     const submitApplication = async (fields: FormApiValues, id: number) => {
-        const submitted = await formClient.submit({ formId, fields })
+        const submitted = await formClient.submit(def.sms ? { formId, fields, code } : { formId, fields })
         if (isCurrentRequest(id)) applySubmitResult(submitted)
     }
 

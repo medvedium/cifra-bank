@@ -1,13 +1,14 @@
 'use client'
 
 import { useEffect, useId, useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { usePathname } from 'next/navigation'
 import LogoPrivate from '@/components/ui/LogoPrivate'
 import { PrivateButton } from '@/components/ui/private'
 import TextLink from '@/components/ui/TextLink'
 import styles from './HeaderPrivate.module.scss'
 import { ArrowRightLongIcon } from '@/components/ui/Icons'
+import { withoutTrailingSlash } from '@/lib/helpers/siteUrl'
 
 /** light — светлый хром на тёмном фоне (overlay); dark — тёмный хром на светлом. */
 export type HeaderPrivateTone = 'light' | 'dark'
@@ -27,7 +28,7 @@ export default function HeaderPrivate({ menuItems, tone = 'dark' }: HeaderPrivat
     const panelId = useId()
     const pathname = usePathname()
     const [open, setOpen] = useState(false)
-    const isLight = tone === 'light' && pathname === '/private-banking'
+    const isLight = tone === 'light' && withoutTrailingSlash(pathname) === '/private-banking'
 
     useEffect(() => {
         document.documentElement.classList.toggle('is-mobile-open', open)

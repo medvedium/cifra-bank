@@ -49,4 +49,6 @@ export type CheckSmsPayload = SmsPhonePayload & {
 export type SubmitFormPayload = {
     formId: FormId
     fields: FormValues
+    /** Подтверждённый код из СМС: Bitrix сверяет его повторно при отправке заявки. */
+    code?: string
 }

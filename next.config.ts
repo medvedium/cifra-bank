@@ -1,11 +1,13 @@
 import path from 'path'
 import type { NextConfig } from 'next'
 
-const srcDir = path.join(__dirname, 'src')
+const projectDir = __dirname
+const srcDir = path.join(projectDir, 'src')
 const stylesDir = path.join(srcDir, 'styles')
 const isStaticExport = process.env.STATIC_EXPORT === '1'
 
 const nextConfig: NextConfig = {
+    trailingSlash: true,
     ...(isStaticExport
         ? {
               output: 'export' as const,
@@ -18,6 +20,7 @@ const nextConfig: NextConfig = {
         loadPaths: [stylesDir]
     },
     turbopack: {
+        root: projectDir,
         resolveAlias: {
             '@': './src',
             '@/*': './src/*'

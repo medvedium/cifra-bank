@@ -2,10 +2,18 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ReactNode } from 'react'
 import type { CookieNoticeContent } from '@/lib/content/types/shared'
+import { BitrixIntegrationProvider } from '@/components/ui/SiteLink'
 import CookieNotice from './CookieNotice'
 
 vi.mock('next/link', () => ({
-    default: ({ children, href }: { children: ReactNode; href: string }) => <a href={href}>{children}</a>
+    default: ({ children, href }: { children: ReactNode; href: string }) => (
+        <a
+            href={href}
+            data-next-link=""
+        >
+            {children}
+        </a>
+    )
 }))
 
 beforeEach(() => {
@@ -58,6 +66,21 @@ describe('CookieNotice', () => {
         const notice = screen.getByText(content.title).closest('[data-appearance]')
 
         expect(notice).toHaveAttribute('data-appearance', 'private')
+    })
+
+    it('в разделе с интеграцией ведёт на правила обычной ссылкой', () => {
+        render(
+            <BitrixIntegrationProvider>
+                <CookieNotice
+                    content={content}
+                    appearance="private"
+                />
+            </BitrixIntegrationProvider>
+        )
+
+        const link = screen.getByRole('link', { name: content.content.link.label })
+        expect(link).toHaveAttribute('href', '/site_get_file/cifra_cookies/')
+        expect(link).not.toHaveAttribute('data-next-link')
     })
 
     it('сохраняет согласие на сервере и скрывает уведомление после подтверждения', async () => {

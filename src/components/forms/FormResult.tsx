@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { useId } from 'react'
 import FormDialog from '@/components/forms/FormDialog'
 import dialogStyles from './FormDialog.module.scss'
