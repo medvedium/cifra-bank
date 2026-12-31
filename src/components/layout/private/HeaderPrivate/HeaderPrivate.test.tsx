@@ -9,13 +9,16 @@ vi.mock('next/navigation', () => ({
 }))
 
 describe('HeaderPrivate', () => {
-    it('uses the light overlay tone only on the Private Banking home page', () => {
-        vi.mocked(usePathname).mockReturnValue('/private-banking')
+    it.each(['/private-banking', '/private-banking/'])(
+        'uses the light overlay tone only on the Private Banking home page %s',
+        (pathname) => {
+            vi.mocked(usePathname).mockReturnValue(pathname)
 
-        render(<HeaderPrivate menuItems={[]} tone="light" />)
+            render(<HeaderPrivate menuItems={[]} tone="light" />)
 
-        expect(screen.getByRole('banner')).toHaveClass(styles.toneLight, styles.overlay)
-    })
+            expect(screen.getByRole('banner')).toHaveClass(styles.toneLight, styles.overlay)
+        }
+    )
 
     it('uses the dark in-flow tone on partner pages', () => {
         vi.mocked(usePathname).mockReturnValue('/partners/auto')

@@ -3,7 +3,7 @@
 import styles from './CookieNotice.module.scss'
 import { CloseIcon } from '@/components/ui/Icons'
 import Button from '@/components/ui/Button'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import type { CookieNoticeContent } from '@/lib/content/types/shared'
 import { useState, useSyncExternalStore } from 'react'
 import { ENDPOINTS } from '@/lib/endpoints'

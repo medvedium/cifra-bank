@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 import { getFooter } from '@/lib/content/loader'
 import LogoPrivate from '@/components/ui/LogoPrivate'
 import { PrivateButton } from '@/components/ui/private'

@@ -2,7 +2,7 @@
 
 import styles from './Button.module.scss'
 import React from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 
 type ButtonColor = 'primary' | 'secondary' | 'white' | 'dark' | 'error'
 type ButtonVariant = 'contained' | 'text' | 'outline'

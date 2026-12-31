@@ -1,6 +1,6 @@
 import styles from './Breadcrumbs.module.scss'
 import { BreadcrumbItem } from '@/lib/content/types'
-import Link from 'next/link'
+import Link from '@/components/ui/SiteLink'
 
 interface BreadcrumbsProps {
     items: BreadcrumbItem[]
