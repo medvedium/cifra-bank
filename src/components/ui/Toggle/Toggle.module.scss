@@ -36,27 +36,39 @@
 	}
 
 	&Visual {
+		position: relative;
 		display: inline-flex;
+		flex: 0 0 auto;
 		width: 52px;
 		height: 28px;
 		border-radius: 360px;
 		background-color: var(--background-switch);
-		transition: all .4s ease-in-out;
-		flex-shrink: 0;
+		transition: background-color 250ms ease;
 
 		&::before {
-			content: '';
-			display: block;
+			position: absolute;
+			inset: 2px auto auto 2px;
 			width: 24px;
 			height: 24px;
-			border-radius: 360px;
+			border-radius: 50%;
 			background-color: var(--background-main);
-			margin: 2px;
+			content: '';
+			transition: transform 250ms ease;
 		}
 
 		.toggle.checked & {
 			background-color: var(--background-primary);
-			justify-content: flex-end;
+
+			&::before {
+				transform: translateX(24px);
+			}
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.toggleVisual,
+		.toggleVisual::before {
+			transition: none;
 		}
 	}
 
