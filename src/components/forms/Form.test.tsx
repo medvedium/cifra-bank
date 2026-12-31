@@ -1,12 +1,13 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { useState } from 'react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import contentJson from '../../../content/forms/private-request.json'
 import { formClient } from '@/lib/forms/client'
 import type { FormContent } from '@/lib/forms/types'
 import { privateRequestSchema } from '@/lib/forms/schemas/private-request'
 import { submitForm } from '@/lib/forms/mockSms'
 import type { FormAdditionalStepProps } from '@/components/forms/kit'
+import { BitrixIntegrationProvider } from '@/components/ui/SiteLink'
 import Form from './Form'
 
 const content = contentJson as FormContent
@@ -43,6 +44,10 @@ function AdditionalStep({ onSubmit, Button }: FormAdditionalStepProps) {
     )
 }
 
+beforeEach(() => {
+    vi.spyOn(formClient, 'openSession').mockResolvedValue({ status: 'ok' })
+})
+
 afterEach(async () => {
     vi.restoreAllMocks()
     vi.useRealTimers()
@@ -50,6 +55,23 @@ afterEach(async () => {
 })
 
 describe('Form', () => {
+    it('открывает сессию формы и ведёт согласия на страницы Bitrix со слэшем', () => {
+        render(
+            <BitrixIntegrationProvider>
+                <Form
+                    formId="private-request"
+                    propsForm={content}
+                />
+            </BitrixIntegrationProvider>
+        )
+
+        expect(formClient.openSession).toHaveBeenCalled()
+        expect(screen.getByRole('link', { name: 'политику конфиденциальности' })).toHaveAttribute(
+            'href',
+            '/personal-data-policy/'
+        )
+    })
+
     it('показывает сообщение об обязательном email раньше ошибки формата', () => {
         const result = privateRequestSchema.safeParse({
             firstname: 'Иван',
@@ -294,6 +316,7 @@ describe('Form', () => {
             await Promise.resolve()
         })
         await waitFor(() => expect(submit).toHaveBeenCalledTimes(1))
+        expect(submit.mock.calls[0][0].code).toBe('123456')
         expect(submit.mock.calls[0][0].fields).toMatchObject({
             firstname: 'Иван',
             email: 'ivan@example.com',

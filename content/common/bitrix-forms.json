@@ -1,0 +1,17 @@
+{
+    "sessionPath": "/",
+    "forms": {
+        "private-request": {
+            "formId": "private-banking",
+            "partnerFormId": "partners",
+            "pagePath": "/private-banking/",
+            "fields": {
+                "firstname": ["fullname"],
+                "tel": ["tel"],
+                "email": ["email"],
+                "privacy": ["confirm_data", "confirm_policy"],
+                "marketing": ["confirm_info", "confirm_subsc"]
+            }
+        }
+    }
+}
